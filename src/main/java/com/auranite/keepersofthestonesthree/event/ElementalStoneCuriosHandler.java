@@ -42,7 +42,10 @@ public class ElementalStoneCuriosHandler {
                 Kots3Items.EARTH_ARMOR_LEGGINGS, Kots3Items.EARTH_ARMOR_BOOTS),
         WATER("Kots3WaterSetGranted", "Kots3WaterOriginalArmor", Kots3Items.WATER_STONE, Kots3Items.WATER_KATANA,
                 Kots3Items.WATER_ARMOR_HELMET, Kots3Items.WATER_ARMOR_CHESTPLATE,
-                Kots3Items.WATER_ARMOR_LEGGINGS, Kots3Items.WATER_ARMOR_BOOTS);
+                Kots3Items.WATER_ARMOR_LEGGINGS, Kots3Items.WATER_ARMOR_BOOTS),
+        ETHER("Kots3EtherSetGranted", "Kots3EtherOriginalArmor", Kots3Items.ETHER_STONE, Kots3Items.ETHER_GLAIVE,
+                Kots3Items.ETHER_ARMOR_HELMET, Kots3Items.ETHER_ARMOR_CHESTPLATE,
+                Kots3Items.ETHER_ARMOR_LEGGINGS, Kots3Items.ETHER_ARMOR_BOOTS);
 
         final String grantedTag;
         final String armorTag;
@@ -80,6 +83,10 @@ public class ElementalStoneCuriosHandler {
         return player.getPersistentData().getBoolean(StoneSet.WATER.grantedTag);
     }
 
+    public static boolean hasEtherSetGranted(ServerPlayer player) {
+        return player.getPersistentData().getBoolean(StoneSet.ETHER.grantedTag);
+    }
+
     public static boolean hasFireStoneEquipped(ServerPlayer player) {
         return hasStoneEquipped(player, StoneSet.FIRE);
     }
@@ -96,6 +103,10 @@ public class ElementalStoneCuriosHandler {
         return hasStoneEquipped(player, StoneSet.WATER);
     }
 
+    public static boolean hasEtherStoneEquipped(ServerPlayer player) {
+        return hasStoneEquipped(player, StoneSet.ETHER);
+    }
+
     private static boolean hasStoneEquipped(ServerPlayer player, StoneSet set) {
         return CuriosApi.getCuriosInventory(player).flatMap(handler -> handler.getStacksHandler("stone"))
                 .map(handler -> {
@@ -109,7 +120,8 @@ public class ElementalStoneCuriosHandler {
 
     public static boolean isBoundWeapon(ItemStack stack) {
         return stack.is(Kots3Items.FIRE_SWORD.get()) || stack.is(Kots3Items.AIR_RAPIER.get())
-                || stack.is(Kots3Items.EARTH_HAMMER.get()) || stack.is(Kots3Items.WATER_KATANA.get());
+                || stack.is(Kots3Items.EARTH_HAMMER.get()) || stack.is(Kots3Items.WATER_KATANA.get())
+                || stack.is(Kots3Items.ETHER_GLAIVE.get());
     }
 
     @SubscribeEvent

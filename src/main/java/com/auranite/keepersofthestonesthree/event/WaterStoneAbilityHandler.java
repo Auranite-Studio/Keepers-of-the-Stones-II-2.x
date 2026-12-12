@@ -14,11 +14,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
@@ -27,6 +32,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -150,29 +156,63 @@ public class WaterStoneAbilityHandler {
     }
 
     public static boolean tryUseHealing(ServerPlayer player) {
+        return tryUseHealing(player, player);
+    }
+
+    public static boolean tryUseHealing(ServerPlayer player, LivingEntity target) {
         if (!player.getMainHandItem().is(Kots3Items.WATER_KATANA.get())
-                || HEALING_PLAYERS.contains(player.getUUID())) return false;
+                || HEALING_PLAYERS.contains(player.getUUID()) || !target.isAlive() || target.isSpectator()
+                || target instanceof ArmorStand || target.level() != player.level()
+                || (target != player && !player.canInteractWithEntity(target.getBoundingBox(), 0.0))) return false;
         WaterStoneState state = updateActivation(player, false);
-        float health = player.getHealth();
-        float healing = player.getMaxHealth() * WaterStoneState.HEALING_FRACTION;
-        if (health >= player.getMaxHealth() || !Float.isFinite(healing) || healing <= 0
+        float health = target.getHealth();
+        float healing = target.getMaxHealth() * WaterStoneState.HEALING_FRACTION;
+        if (health >= target.getMaxHealth() || !Float.isFinite(healing) || healing <= 0
                 || !state.spendPureWater()) return false;
         boolean healed = false;
         HEALING_PLAYERS.add(player.getUUID());
         try {
-            player.heal(healing);
-            healed = player.getHealth() > health;
+            target.heal(healing);
+            healed = target.getHealth() > health;
         } finally {
             if (!healed) state.grantPureWater();
             saveState(player, state);
             HEALING_PLAYERS.remove(player.getUUID());
         }
         if (!healed) return false;
-        player.serverLevel().sendParticles(ParticleTypes.FALLING_WATER, player.getX(), player.getY() + 1,
-                player.getZ(), 12, 0.35, 0.5, 0.35, 0.02);
-        player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.BOTTLE_EMPTY,
+        player.serverLevel().sendParticles(ParticleTypes.FALLING_WATER, target.getX(), target.getY() + 1,
+                target.getZ(), 12, 0.35, 0.5, 0.35, 0.02);
+        player.serverLevel().playSound(null, target.blockPosition(), SoundEvents.BOTTLE_EMPTY,
                 SoundSource.PLAYERS, 0.8F, 1.2F);
         return true;
+    }
+
+    private static boolean handleHealingInteraction(Player player, InteractionHand hand, Entity entity) {
+        if (hand != InteractionHand.MAIN_HAND || !player.getMainHandItem().is(Kots3Items.WATER_KATANA.get())
+                || !player.isAlive() || player.isSpectator() || !(entity instanceof LivingEntity target)
+                || !target.isAlive() || target.isSpectator() || target instanceof ArmorStand) return false;
+        // Consume even a failed targeted heal so the click cannot fall through to self-healing or mob interactions.
+        if (!player.isUsingItem()) {
+            player.startUsingItem(hand);
+            if (player instanceof ServerPlayer serverPlayer) tryUseHealing(serverPlayer, target);
+        }
+        return true;
+    }
+
+    @SubscribeEvent
+    public void onEntityInteractSpecific(PlayerInteractEvent.EntityInteractSpecific event) {
+        if (handleHealingInteraction(event.getEntity(), event.getHand(), event.getTarget())) {
+            event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        if (handleHealingInteraction(event.getEntity(), event.getHand(), event.getTarget())) {
+            event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+            event.setCanceled(true);
+        }
     }
 
     private static boolean canHit(ServerPlayer player, LivingEntity target) {

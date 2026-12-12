@@ -16,7 +16,10 @@
     "EarthResonanceMixin",
     "EarthquakeResistanceMixin",
     "EarthquakeDamageDisplayMixin",
-    "WaterResonanceMixin"
+    "WaterResonanceMixin",
+    "EtherDamageMixin",
+    "EtherResonanceMixin",
+    "EtherStrikeResistanceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

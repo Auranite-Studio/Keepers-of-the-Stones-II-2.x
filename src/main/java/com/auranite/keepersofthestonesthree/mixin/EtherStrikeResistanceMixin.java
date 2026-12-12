@@ -1,0 +1,27 @@
+package com.auranite.keepersofthestonesthree.mixin;
+
+import com.auranite.abloom.util.ElementType;
+import com.auranite.abloom.util.IElementalType;
+import com.auranite.keepersofthestonesthree.event.EtherStoneAbilityHandler;
+import net.minecraft.world.entity.LivingEntity;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(targets = "com.auranite.abloom.handler.ElementDamageAttributes", remap = false)
+public class EtherStrikeResistanceMixin {
+    @Shadow
+    static float getEventResistance(LivingEntity target, LivingEntity attacker, IElementalType type, boolean purePrismatic) {
+        throw new AssertionError();
+    }
+
+    @Inject(method = "getDirectResistance", at = @At("HEAD"), cancellable = true)
+    private static void kots$useEtherTargetResistance(LivingEntity target, LivingEntity attacker, IElementalType type,
+                                                     CallbackInfoReturnable<Float> cir) {
+        if (type == ElementType.ETHER && EtherStoneAbilityHandler.isApplyingEtherStrike(target, attacker)) {
+            cir.setReturnValue(getEventResistance(target, attacker, type, false));
+        }
+    }
+}

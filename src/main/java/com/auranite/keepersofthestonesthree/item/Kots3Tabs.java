@@ -21,6 +21,7 @@ public class Kots3Tabs {
                         tabData.accept(Kots3Items.AIR_STONE.get());
                         tabData.accept(Kots3Items.EARTH_STONE.get());
                         tabData.accept(Kots3Items.WATER_STONE.get());
+                        tabData.accept(Kots3Items.ETHER_STONE.get());
                     })
                     .build());
 }

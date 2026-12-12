@@ -1,0 +1,7 @@
+{
+  "parent": "kots:custom/ether_glaive",
+  "textures": {
+    "0": "kots:block/ether_glaive",
+    "particle": "kots:item/ether_glaive"
+  }
+}

@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -35,6 +36,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
@@ -59,7 +61,11 @@ public class WaterStoneGameTests {
     private static final ElementalStoneCuriosHandler EQUIPMENT = new ElementalStoneCuriosHandler();
 
     private static ServerPlayer createPlayer(GameTestHelper helper) {
-        ServerPlayer player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "Kots-Water-Test"));
+        return createPlayer(helper, "Kots-Water-Test");
+    }
+
+    private static ServerPlayer createPlayer(GameTestHelper helper, String name) {
+        ServerPlayer player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), name));
         player.setPos(helper.absoluteVec(new Vec3(1.5, 1.5, 1.5)));
         player.setNoGravity(true);
         WindStoneGameTests.setStone(player, Kots3Items.WATER_STONE.get());
@@ -306,6 +312,192 @@ public class WaterStoneGameTests {
             helper.succeed();
         } finally {
             removePlayer(player);
+        }
+    }
+
+    @GameTest(template = "empty", batch = "water_stone", skyAccess = true)
+    public static void rightClickHealsPlayerWithoutATeamUsingTargetsMaximumHealthAndOwnersPoint(GameTestHelper helper) {
+        ServerPlayer player = createPlayer(helper);
+        ServerPlayer other = createPlayer(helper, "Kots-Water-Other");
+        try {
+            helper.assertTrue(player.getTeam() == null && other.getTeam() == null, "healing needs no team");
+            other.setPos(player.position().add(1, 0, 0));
+            other.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
+            other.setHealth(10);
+            player.setHealth(10);
+            helper.assertTrue(player.interactOn(other, InteractionHand.MAIN_HAND).consumesAction(), "targeted right-click consumed");
+            assertClose(helper, other.getHealth(), 14, "10% of the target's 40 maximum HP");
+            assertClose(helper, player.getHealth(), 10, "owner is not healed by the same click");
+            helper.assertValueEqual(points(player), 0, "owner spends one point");
+            helper.assertValueEqual(points(other), 1, "target's own reserve is preserved");
+            helper.assertTrue(player.isUsingItem(), "targeted healing starts the same one-press use action");
+            helper.succeed();
+        } finally {
+            removePlayer(player);
+            removePlayer(other);
+        }
+    }
+
+    @GameTest(template = "empty", batch = "water_stone", skyAccess = true)
+    public static void rightClickHealsNeutralHostileMobsAndOtherPlayersPets(GameTestHelper helper) {
+        ServerPlayer player = createPlayer(helper);
+        ServerPlayer other = createPlayer(helper, "Kots-Water-Pet-Owner");
+        try {
+            Villager villager = createTarget(helper);
+            for (int resonance = 0; resonance < 4; resonance++) grantByResonance(player, villager);
+            villager.setPos(player.position().add(1, 0, 0));
+            villager.setHealth(500);
+            var zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 1));
+            zombie.setNoAi(true);
+            zombie.setNoGravity(true);
+            zombie.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
+            zombie.setHealth(10);
+            var pet = helper.spawn(EntityType.WOLF, new BlockPos(2, 1, 2));
+            pet.setNoAi(true);
+            pet.setNoGravity(true);
+            pet.tame(other);
+            pet.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
+            pet.setHealth(10);
+            player.setHealth(10);
+            helper.assertTrue(player.interactOn(villager, InteractionHand.MAIN_HAND).consumesAction(), "neutral mob interaction consumed");
+            assertClose(helper, villager.getHealth(), 600, "neutral mob receives 10% of its maximum HP");
+            helper.assertTrue(villager.getTradingPlayer() == null, "healing does not open trading");
+            player.releaseUsingItem();
+            InteractionResult result = CommonHooks.onInteractEntityAt(player, zombie, Vec3.ZERO, InteractionHand.MAIN_HAND);
+            helper.assertTrue(result != null && result.consumesAction(), "hostile mob specific interaction consumed");
+            assertClose(helper, zombie.getHealth(), 14, "hostile mob receives healing");
+            player.releaseUsingItem();
+            helper.assertTrue(player.interactOn(pet, InteractionHand.MAIN_HAND).consumesAction(), "other player's pet interaction consumed");
+            assertClose(helper, pet.getHealth(), 14, "other player's pet receives healing");
+            helper.assertValueEqual(points(player), 2, "each successful targeted heal spends one point");
+            helper.assertValueEqual(points(other), 1, "pet owner's reserve is preserved");
+            assertClose(helper, player.getHealth(), 10, "targeted healing never heals the caster too");
+            helper.succeed();
+        } finally {
+            removePlayer(player);
+            removePlayer(other);
+        }
+    }
+
+    @GameTest(template = "empty", batch = "water_stone", skyAccess = true)
+    public static void specificRightClickHealsOwnPetOnceWithoutSittingOrSelfHealing(GameTestHelper helper) {
+        ServerPlayer player = createPlayer(helper);
+        try {
+            Villager enemy = createTarget(helper);
+            for (int resonance = 0; resonance < 4; resonance++) grantByResonance(player, enemy);
+            var pet = helper.spawn(EntityType.WOLF, new BlockPos(2, 1, 1));
+            pet.setNoAi(true);
+            pet.setNoGravity(true);
+            pet.tame(player);
+            pet.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
+            pet.setHealth(10);
+            pet.setOrderedToSit(false);
+            player.setHealth(10);
+            InteractionResult result = CommonHooks.onInteractEntityAt(player, pet, Vec3.ZERO, InteractionHand.MAIN_HAND);
+            helper.assertTrue(result != null && result.consumesAction(), "specific interaction consumed");
+            for (int repeat = 0; repeat < 40; repeat++) {
+                CommonHooks.onInteractEntityAt(player, pet, Vec3.ZERO, InteractionHand.MAIN_HAND);
+                player.interactOn(pet, InteractionHand.MAIN_HAND);
+                player.getMainHandItem().use(player.level(), player, InteractionHand.MAIN_HAND);
+            }
+            assertClose(helper, pet.getHealth(), 14, "held click heals the pet once");
+            assertClose(helper, player.getHealth(), 10, "held click cannot fall through to self-healing");
+            helper.assertValueEqual(points(player), 4, "both interaction paths spend only one point");
+            helper.assertFalse(pet.isOrderedToSit(), "healing does not issue the pet's sit command");
+            player.releaseUsingItem();
+            player.interactOn(pet, InteractionHand.MAIN_HAND);
+            assertClose(helper, pet.getHealth(), 18, "next press heals the pet again");
+            helper.assertValueEqual(points(player), 3, "next press spends one more point");
+            player.releaseUsingItem();
+            pet.setHealth(39.9F);
+            player.interactOn(pet, InteractionHand.MAIN_HAND);
+            assertClose(helper, pet.getHealth(), 40, "targeted healing cannot exceed maximum HP");
+            helper.assertValueEqual(points(player), 2, "partial targeted healing costs one point");
+            player.releaseUsingItem();
+            player.interactOn(pet, InteractionHand.MAIN_HAND);
+            player.getMainHandItem().use(player.level(), player, InteractionHand.MAIN_HAND);
+            helper.assertValueEqual(points(player), 2, "full target preserves the point");
+            assertClose(helper, player.getHealth(), 10, "full target does not redirect healing to the owner");
+            helper.succeed();
+        } finally {
+            removePlayer(player);
+        }
+    }
+
+    @GameTest(template = "empty", batch = "water_stone", skyAccess = true)
+    public static void cancelledTargetedHealingRefundsTheChargeAndBlocksRecursiveAndFallbackHealing(GameTestHelper helper) {
+        ServerPlayer player = createPlayer(helper);
+        try {
+            var pet = helper.spawn(EntityType.WOLF, new BlockPos(2, 1, 1));
+            pet.setNoAi(true);
+            pet.setNoGravity(true);
+            pet.tame(player);
+            pet.setHealth(10);
+            player.setHealth(10);
+            Consumer<LivingHealEvent> cancelHealing = event -> {
+                if (event.getEntity() != pet) return;
+                helper.assertFalse(WaterStoneAbilityHandler.tryUseHealing(player, pet), "targeted heal cannot recurse");
+                helper.assertFalse(WaterStoneAbilityHandler.tryUseHealing(player), "targeted heal cannot recursively heal owner");
+                event.setCanceled(true);
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, cancelHealing);
+            try {
+                helper.assertTrue(player.interactOn(pet, InteractionHand.MAIN_HAND).consumesAction(), "cancelled healing consumes interaction");
+                helper.assertValueEqual(points(player), 1, "cancelled targeted healing refunds the point");
+                assertClose(helper, pet.getHealth(), 10, "cancelled target health");
+                player.getMainHandItem().use(player.level(), player, InteractionHand.MAIN_HAND);
+                assertClose(helper, player.getHealth(), 10, "cancelled targeted heal cannot fall through to owner");
+                helper.assertValueEqual(points(player), 1, "fallback cannot spend the refunded point");
+            } finally {
+                NeoForge.EVENT_BUS.unregister(cancelHealing);
+            }
+            player.releaseUsingItem();
+            player.interactOn(pet, InteractionHand.MAIN_HAND);
+            assertClose(helper, pet.getHealth(), 10 + pet.getMaxHealth() * 0.1, "next press after cancellation heals target");
+            helper.assertValueEqual(points(player), 0, "successful retry spends one point");
+            helper.succeed();
+        } finally {
+            removePlayer(player);
+        }
+    }
+
+    @GameTest(template = "empty", batch = "water_stone", skyAccess = true)
+    public static void targetedHealingRequiresAnActiveStoneMainHandLivingTargetAndInteractionRange(GameTestHelper helper) {
+        ServerPlayer player = createPlayer(helper);
+        ServerPlayer other = createPlayer(helper, "Kots-Water-Other");
+        try {
+            other.setPos(player.position().add(1, 0, 0));
+            other.setHealth(10);
+            other.setGameMode(GameType.SPECTATOR);
+            helper.assertFalse(WaterStoneAbilityHandler.tryUseHealing(player, other), "spectator cannot be healed");
+            other.setGameMode(GameType.SURVIVAL);
+            other.setPos(player.position().add(20, 0, 0));
+            helper.assertFalse(WaterStoneAbilityHandler.tryUseHealing(player, other), "distant target cannot be healed");
+            other.setPos(player.position().add(1, 0, 0));
+            other.setHealth(0);
+            helper.assertFalse(WaterStoneAbilityHandler.tryUseHealing(player, other), "dead target cannot be healed");
+            other.setHealth(10);
+            var stand = helper.spawn(EntityType.ARMOR_STAND, new BlockPos(2, 1, 1));
+            stand.setHealth(10);
+            helper.assertFalse(WaterStoneAbilityHandler.tryUseHealing(player, stand), "armor stand cannot receive healing");
+            ItemStack katana = player.getMainHandItem();
+            player.setItemSlot(EquipmentSlot.OFFHAND, katana);
+            player.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            helper.assertTrue(CommonHooks.onInteractEntity(player, other, InteractionHand.OFF_HAND) == null, "offhand interaction is unchanged");
+            helper.assertFalse(WaterStoneAbilityHandler.tryUseHealing(player, other), "offhand katana cannot heal target");
+            helper.assertValueEqual(points(player), 1, "invalid targets and hand preserve reserve");
+            player.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+            player.setItemSlot(EquipmentSlot.MAINHAND, katana);
+            WindStoneGameTests.setStone(player, Items.AIR);
+            helper.assertFalse(WaterStoneAbilityHandler.tryUseHealing(player, other), "targeted healing requires active stone");
+            WindStoneGameTests.setStone(player, Kots3Items.WATER_STONE.get());
+            helper.assertTrue(WaterStoneAbilityHandler.tryUseHealing(player, other), "valid nearby target can be healed");
+            assertClose(helper, other.getHealth(), 12, "valid target receives healing");
+            helper.assertFalse(WaterStoneAbilityHandler.tryUseHealing(player, other), "targeted healing requires a point");
+            helper.succeed();
+        } finally {
+            removePlayer(player);
+            removePlayer(other);
         }
     }
 

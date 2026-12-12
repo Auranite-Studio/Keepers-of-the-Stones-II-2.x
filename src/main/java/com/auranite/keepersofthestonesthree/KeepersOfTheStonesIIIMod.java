@@ -6,11 +6,13 @@ import com.auranite.keepersofthestonesthree.event.FireStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.event.WindStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.event.EarthStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.event.WaterStoneAbilityHandler;
+import com.auranite.keepersofthestonesthree.event.EtherStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.item.Kots3Items;
 import com.auranite.keepersofthestonesthree.item.Kots3Tabs;
 import com.auranite.keepersofthestonesthree.network.SyncFlamePointsPayload;
 import com.auranite.keepersofthestonesthree.network.SyncCrushingPayload;
 import com.auranite.keepersofthestonesthree.network.SyncPureWaterPayload;
+import com.auranite.keepersofthestonesthree.network.SyncEtherEnergyPayload;
 import net.neoforged.fml.ModContainer;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
@@ -50,6 +52,7 @@ public class KeepersOfTheStonesIIIMod {
         NeoForge.EVENT_BUS.register(new WindStoneAbilityHandler());
         NeoForge.EVENT_BUS.register(new EarthStoneAbilityHandler());
         NeoForge.EVENT_BUS.register(new WaterStoneAbilityHandler());
+        NeoForge.EVENT_BUS.register(new EtherStoneAbilityHandler());
         modEventBus.addListener(this::registerNetworking);
 
         // Register mod items and tabs
@@ -80,6 +83,8 @@ public class KeepersOfTheStonesIIIMod {
         registrar.playToClient(SyncCrushingPayload.TYPE, SyncCrushingPayload.STREAM_CODEC,
                 (payload, context) -> payload.handle(context));
         registrar.playToClient(SyncPureWaterPayload.TYPE, SyncPureWaterPayload.STREAM_CODEC,
+                (payload, context) -> payload.handle(context));
+        registrar.playToClient(SyncEtherEnergyPayload.TYPE, SyncEtherEnergyPayload.STREAM_CODEC,
                 (payload, context) -> payload.handle(context));
         MESSAGES.forEach((id, networkMessage) -> registrar.playBidirectional(id, ((NetworkMessage) networkMessage).reader(), ((NetworkMessage) networkMessage).handler()));
 

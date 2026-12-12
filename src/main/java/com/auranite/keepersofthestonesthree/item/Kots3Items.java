@@ -37,6 +37,12 @@ public class Kots3Items {
     public static final DeferredItem<Item> WATER_ARMOR_CHESTPLATE;
     public static final DeferredItem<Item> WATER_ARMOR_LEGGINGS;
     public static final DeferredItem<Item> WATER_ARMOR_BOOTS;
+    public static final DeferredItem<Item> ETHER_STONE;
+    public static final DeferredItem<Item> ETHER_GLAIVE;
+    public static final DeferredItem<Item> ETHER_ARMOR_HELMET;
+    public static final DeferredItem<Item> ETHER_ARMOR_CHESTPLATE;
+    public static final DeferredItem<Item> ETHER_ARMOR_LEGGINGS;
+    public static final DeferredItem<Item> ETHER_ARMOR_BOOTS;
 
     private static final Item.Properties STONE_PROPS = new Item.Properties()
             .stacksTo(1)
@@ -70,6 +76,13 @@ public class Kots3Items {
         WATER_ARMOR_CHESTPLATE = REGISTRY.register("water_armor_chestplate", WaterArmorItem.Chestplate::new);
         WATER_ARMOR_LEGGINGS = REGISTRY.register("water_armor_leggings", WaterArmorItem.Leggings::new);
         WATER_ARMOR_BOOTS = REGISTRY.register("water_armor_boots", WaterArmorItem.Boots::new);
+        ETHER_STONE = REGISTRY.register("ether_stone", () -> new ElementalStoneItem(
+                new Item.Properties().stacksTo(1).rarity(Rarity.RARE), "ether", "ether_strike"));
+        ETHER_GLAIVE = REGISTRY.register("ether_glaive", EtherGlaiveItem::new);
+        ETHER_ARMOR_HELMET = REGISTRY.register("ether_armor_helmet", EtherArmorItem.Helmet::new);
+        ETHER_ARMOR_CHESTPLATE = REGISTRY.register("ether_armor_chestplate", EtherArmorItem.Chestplate::new);
+        ETHER_ARMOR_LEGGINGS = REGISTRY.register("ether_armor_leggings", EtherArmorItem.Leggings::new);
+        ETHER_ARMOR_BOOTS = REGISTRY.register("ether_armor_boots", EtherArmorItem.Boots::new);
     }
 
     private static DeferredItem<Item> block(DeferredHolder<Block, Block> block) {

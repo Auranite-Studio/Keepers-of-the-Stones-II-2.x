@@ -107,7 +107,16 @@
   "item.kots.water_armor_leggings": "Water Leggings",
   "item.kots.water_armor_boots": "Water Boots",
   "ability.kots.healing": "Healing",
-  "tooltip.kots.water_stone_passive": "Activating the Water Stone grants 1 Pure Water point. Up to 5 points can be stored and are displayed above the hotbar. Each point can be spent to restore 10% of the player's maximum health. Triggering a water resonance explosion grants 1 Pure Water point.",
+  "tooltip.kots.water_stone_passive": "Activating the Water Stone grants 1 Pure Water point. Up to 5 points can be stored and are displayed above the hotbar. Each point can be spent to restore 10% of your or any living entity's maximum health. Triggering a water resonance explosion grants 1 Pure Water point.",
   "tooltip.kots.water_stone_environment": "While in water or within 8 blocks of water, the player gains 30% water damage and 25% resonance buildup efficiency.",
-  "tooltip.kots.water_stone_ability": "Right-click with the Water Katana to spend 1 Pure Water point and restore 10% of maximum health. Points are preserved at full health. Release right-click and press again to use the ability again."
+  "tooltip.kots.water_stone_ability": "Right-click with the Water Katana in your main hand to spend 1 Pure Water point and restore 10% of maximum health. Right-click any living entity or player to heal them instead, regardless of team or pet ownership. Points are preserved when the target is at full health. Release right-click and press again to use the ability again.",
+  "item.kots.ether_glaive": "Ether Glaive",
+  "item.kots.ether_armor_helmet": "Ether Helmet",
+  "item.kots.ether_armor_chestplate": "Ether Chestplate",
+  "item.kots.ether_armor_leggings": "Ether Leggings",
+  "item.kots.ether_armor_boots": "Ether Boots",
+  "ability.kots.ether_strike": "Ether Strike",
+  "tooltip.kots.ether_stone_passive": "Activating the Ether Stone grants 45 resonance frequency and 100 Ether Energy, up to a maximum of 120 energy. Ordinary successful ether hits restore 10 energy, and triggering an ether resonance explosion restores another 50. A prepared Ether Strike clears the entire reserve and does not restore energy from its own hit or resonance.",
+  "tooltip.kots.ether_stone_environment": "In the Overworld, ether damage increases by 20% and resonance buildup efficiency by 40%. In other dimensions, ether damage increases by 40% and critical hit chance by 12%.",
+  "tooltip.kots.ether_stone_ability": "Right-click with the Ether Glaive in your main hand and at least 100 energy to prepare Ether Strike. Release and press right-click again to cancel without spending energy. The next successful ether hit with the glaive triggers shattered resonance, preserves the target's RP and clears all energy. Zero or fully absorbed damage preserves both energy and preparation. The energy bar above the hotbar has a gold border while the strike is prepared."
 }

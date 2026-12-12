@@ -125,9 +125,9 @@ public class FireStoneGameTests {
 
     @GameTest(template = "empty", batch = "fire_stone")
     public static void elementalWeaponsHaveTheRequestedDamageAndAttackSpeed(GameTestHelper helper) {
-        var weapons = List.of(Kots3Items.FIRE_SWORD.get(), Kots3Items.AIR_RAPIER.get(), Kots3Items.EARTH_HAMMER.get(), Kots3Items.WATER_KATANA.get());
-        double[] damage = {9.0, 6.0, 12.0, 9.0};
-        double[] speed = {1.6, 2.0, 0.9, 1.6};
+        var weapons = List.of(Kots3Items.FIRE_SWORD.get(), Kots3Items.AIR_RAPIER.get(), Kots3Items.EARTH_HAMMER.get(), Kots3Items.WATER_KATANA.get(), Kots3Items.ETHER_GLAIVE.get());
+        double[] damage = {9.0, 6.0, 12.0, 9.0, 11.0};
+        double[] speed = {1.6, 2.0, 0.9, 1.6, 1.05};
         for (int index = 0; index < weapons.size(); index++) {
             ItemStack stack = new ItemStack(weapons.get(index));
             AttributeMap attributes = new AttributeMap(Player.createAttributes().build());
