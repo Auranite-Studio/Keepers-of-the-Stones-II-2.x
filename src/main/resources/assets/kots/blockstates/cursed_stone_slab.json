@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "kots:block/cursed_stone_slab"
+    },
+    "type=double": {
+      "model": "kots:block/cursed_stone"
+    },
+    "type=top": {
+      "model": "kots:block/cursed_stone_slab_top"
+    }
+  }
+}

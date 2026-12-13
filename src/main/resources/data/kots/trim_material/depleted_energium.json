@@ -1,0 +1,9 @@
+{
+  "asset_name": "depleted_energium",
+  "ingredient": "kots:depleted_energium_ingot",
+  "item_model_index": 0.914,
+  "description": {
+    "translate": "item.kots.depleted_energium_ingot",
+    "color": "#898EA0"
+  }
+}

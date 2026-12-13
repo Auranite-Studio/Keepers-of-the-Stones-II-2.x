@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "kots:block/keepers_box"
+    }
+  }
+}

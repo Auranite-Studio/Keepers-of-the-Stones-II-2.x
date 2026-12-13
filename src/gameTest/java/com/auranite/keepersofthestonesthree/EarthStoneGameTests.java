@@ -9,6 +9,7 @@ import com.auranite.abloom.util.ElementType;
 import com.auranite.keepersofthestonesthree.elements.earth.server.EarthStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
+import com.auranite.keepersofthestonesthree.materials.PowerLock;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -278,6 +279,24 @@ public class EarthStoneGameTests {
             helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.PHYSICAL), 8, "next hit returns to stage one");
             for (int stage = 0; stage < 3; stage++) hit(player, target);
             assertClose(helper, 1000 - nearby.getHealth(), 28.8, "next fourth hit must not repeat the quake");
+            helper.succeed();
+        } finally {
+            removePlayer(player);
+        }
+    }
+
+    @GameTest(template = "empty", batch = "earth_stone", skyAccess = true)
+    public static void powerLockReducesHammerAndQuakeOnceEach(GameTestHelper helper) {
+        ServerPlayer player = createPlayer(helper);
+        try {
+            Villager target = createTarget(helper, player, 0, 0, 3);
+            Villager nearby = createTarget(helper, player, 6, 0, 0);
+            grantByStun(player, target);
+            PowerLock.apply(player, 200);
+            helper.assertTrue(EarthStoneAbilityHandler.tryToggleEarthquake(player), "quake prepares");
+            for (int stage = 0; stage < 4; stage++) hit(player, target);
+            assertClose(helper, 1000 - target.getHealth(), (3.6 + 38.4) * 0.25, "hammer and quake");
+            assertClose(helper, 1000 - nearby.getHealth(), 38.4 * 0.25, "quake only");
             helper.succeed();
         } finally {
             removePlayer(player);

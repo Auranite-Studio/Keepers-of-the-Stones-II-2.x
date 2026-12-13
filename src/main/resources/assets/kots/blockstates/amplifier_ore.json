@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "kots:block/amplifier_ore"
+    }
+  }
+}

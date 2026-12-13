@@ -1,0 +1,9 @@
+{
+  "asset_name": "energium",
+  "ingredient": "kots:energium_ingot",
+  "item_model_index": 0.918,
+  "description": {
+    "translate": "item.kots.energium_ingot",
+    "color": "#53E1BD"
+  }
+}

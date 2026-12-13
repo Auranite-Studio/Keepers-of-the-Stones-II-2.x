@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "kots:energium_block"
+    },
+    {
+      "item": "kots:energium_core"
+    }
+  ],
+  "result": {
+    "id": "kots:energium_controller",
+    "count": 1
+  }
+}

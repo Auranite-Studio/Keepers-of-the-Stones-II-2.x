@@ -1,0 +1,215 @@
+{
+  "stone_activation": {
+    "subtitle": "subtitles.stone_activation",
+    "sounds": [
+      {
+        "name": "power:stone_activation",
+        "stream": false
+      }
+    ]
+  },
+  "stone_deactivation": {
+    "subtitle": "subtitles.stone_deactivation",
+    "sounds": [
+      {
+        "name": "power:stone_deactivation",
+        "stream": false
+      }
+    ]
+  },
+  "electric_spark": {
+    "subtitle": "subtitles.electric_spark",
+    "sounds": [
+      {
+        "name": "power:electric_spark",
+        "stream": false
+      }
+    ]
+  },
+  "ear_ringing": {
+    "subtitle": "subtitles.ear_ringing",
+    "sounds": [
+      {
+        "name": "power:ear_ringing",
+        "stream": false
+      }
+    ]
+  },
+  "magnetic_waves": {
+    "subtitle": "subtitles.magnetic_waves",
+    "sounds": [
+      {
+        "name": "power:magnetic_waves",
+        "stream": false
+      }
+    ]
+  },
+  "record.call_of_the_past": {
+    "sounds": [
+      {
+        "name": "kots:call_of_the_past_record",
+        "stream": true
+      }
+    ]
+  },
+  "record.ancient_mood": {
+    "sounds": [
+      {
+        "name": "kots:ancient_mood_record",
+        "stream": true
+      }
+    ]
+  },
+  "time_ability_effect": {
+    "subtitle": "subtitles.time_ability_effect",
+    "sounds": [
+      {
+        "name": "power:time_ability_effect",
+        "stream": false
+      }
+    ]
+  },
+  "musket": {
+    "subtitle": "subtitles.musket",
+    "sounds": [
+      {
+        "name": "power:musket",
+        "stream": false
+      }
+    ]
+  },
+  "cursed_knight.attack": {
+    "sounds": [
+      {
+        "name": "power:cursed_knight.attack",
+        "stream": false
+      }
+    ]
+  },
+  "cursed_knight.death": {
+    "sounds": [
+      {
+        "name": "power:cursed_knight.death",
+        "stream": false
+      }
+    ]
+  },
+  "cursed_knight.hurt": {
+    "sounds": [
+      {
+        "name": "power:cursed_knight.hurt",
+        "stream": false
+      }
+    ]
+  },
+  "cursed_knight.walk": {
+    "sounds": [
+      {
+        "name": "power:cursed_knight.step_1",
+        "stream": false
+      },
+      {
+        "name": "power:cursed_knight.step_2",
+        "stream": false
+      },
+      {
+        "name": "power:cursed_knight.step_3",
+        "stream": false
+      }
+    ]
+  },
+  "cursed_squire.death": {
+    "sounds": [
+      {
+        "name": "power:cursed_squire.death",
+        "stream": false
+      }
+    ]
+  },
+  "cursed_squire.hurt": {
+    "sounds": [
+      {
+        "name": "power:cursed_squire.hurt",
+        "stream": false
+      }
+    ]
+  },
+  "cursed_squire.attack": {
+    "sounds": [
+      {
+        "name": "power:cursed_squire.attack",
+        "stream": false
+      }
+    ]
+  },
+  "cursed_squire.walk": {
+    "sounds": [
+      {
+        "name": "power:cursed_squire.step_1",
+        "stream": false
+      },
+      {
+        "name": "power:cursed_squire.step_2",
+        "stream": false
+      },
+      {
+        "name": "power:cursed_squire.step_3",
+        "stream": false
+      }
+    ]
+  },
+  "ambient.biome.cursed_forest": {
+    "sounds": [
+      {
+        "name": "power:cursed_forest_ambient_1",
+        "stream": false
+      },
+      {
+        "name": "power:cursed_forest_ambient_2",
+        "stream": false
+      }
+    ]
+  },
+  "music.mystery_of_the_cursed_forest": {
+    "sounds": [
+      {
+        "name": "power:music.mystery_of_the_cursed_forest",
+        "stream": true
+      }
+    ]
+  },
+  "electricity": {
+    "subtitle": "subtitles.electricity",
+    "sounds": [
+      {
+        "name": "power:electricity",
+        "stream": false
+      }
+    ]
+  },
+  "power.level_up": {
+    "sounds": [
+      {
+        "name": "power:level_up",
+        "stream": false
+      }
+    ]
+  },
+  "record.hope": {
+    "sounds": [
+      {
+        "name": "kots:hope_record",
+        "stream": true
+      }
+    ]
+  },
+  "shockwave_impact": {
+    "subtitle": "subtitles.shockwave_impact",
+    "sounds": [
+      {
+        "name": "power:shockwave_impact",
+        "stream": false
+      }
+    ]
+  }
+}

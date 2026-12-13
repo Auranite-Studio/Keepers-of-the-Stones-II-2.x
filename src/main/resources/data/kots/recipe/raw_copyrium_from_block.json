@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "kots:raw_copyrium_block"
+    }
+  ],
+  "result": {
+    "id": "kots:raw_copyrium",
+    "count": 9
+  }
+}

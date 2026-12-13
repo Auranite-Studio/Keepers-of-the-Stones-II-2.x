@@ -1,0 +1,9 @@
+{
+  "asset_name": "copyrium",
+  "ingredient": "kots:copyrium_ingot",
+  "item_model_index": 0.926,
+  "description": {
+    "translate": "item.kots.copyrium_ingot",
+    "color": "#85C6FB"
+  }
+}

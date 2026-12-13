@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/template_vault",
+  "textures": {
+    "bottom": "kots:block/cursed_vault_bottom",
+    "front": "kots:block/cursed_vault_front_ejecting",
+    "side": "kots:block/cursed_vault_side_on",
+    "top": "kots:block/cursed_vault_top_ejecting"
+  },
+  "render_type": "minecraft:cutout"
+}

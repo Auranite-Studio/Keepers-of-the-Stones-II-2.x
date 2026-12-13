@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DTD",
+    "DBD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "T": {
+      "item": "kots:energium_upgrade_smithing_template"
+    },
+    "B": {
+      "item": "kots:depleted_energium_block"
+    }
+  },
+  "result": {
+    "id": "kots:energium_upgrade_smithing_template",
+    "count": 2
+  }
+}

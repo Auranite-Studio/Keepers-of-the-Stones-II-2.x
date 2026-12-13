@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "minecraft.mixin.SlotMixin",
+    "abloom.mixin.PowerLockDamageMixin",
     "abloom.mixin.fire.FireResonanceMixin",
     "abloom.mixin.fire.FlameTongueResistanceMixin",
     "abloom.mixin.wind.WindWeaponDamageMixin",

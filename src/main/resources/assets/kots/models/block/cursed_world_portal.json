@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/nether_portal_ns",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "kots:block/cursed_world_portal",
+    "portal": "kots:block/cursed_world_portal"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "kots:block/raw_depleted_energium_block"
+    }
+  }
+}

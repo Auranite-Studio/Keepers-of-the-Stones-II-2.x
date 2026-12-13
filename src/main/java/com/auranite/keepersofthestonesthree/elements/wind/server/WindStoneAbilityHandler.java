@@ -169,6 +169,13 @@ public class WindStoneAbilityHandler {
         return effect;
     }
 
+    public static void resetGustCooldown(ServerPlayer player) {
+        WindStoneState state = getState(player);
+        state.resetGustCooldown();
+        player.getCooldowns().removeCooldown(Kots3Items.AIR_RAPIER.get());
+        saveState(player, state);
+    }
+
     public static boolean tryUseWindGust(ServerPlayer player) {
         if (!player.getMainHandItem().is(Kots3Items.AIR_RAPIER.get())) return false;
         WindStoneState state = updateActivation(player);

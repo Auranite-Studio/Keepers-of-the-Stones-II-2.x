@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "kots:block/energium_controller"
+    },
+    "powered=true": {
+      "model": "kots:block/energium_controller_on"
+    }
+  }
+}

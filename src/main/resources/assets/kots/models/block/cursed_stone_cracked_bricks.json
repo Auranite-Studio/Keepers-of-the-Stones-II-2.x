@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "kots:block/cursed_stone_cracked_bricks"
+  }
+}

@@ -8,6 +8,7 @@ import com.auranite.abloom.util.ElementType;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
 import com.auranite.keepersofthestonesthree.elements.ether.server.EtherStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
+import com.auranite.keepersofthestonesthree.materials.PowerLock;
 import com.auranite.keepersofthestonesthree.elements.ether.network.SyncEtherEnergyPayload;
 import com.mojang.authlib.GameProfile;
 import io.netty.buffer.Unpooled;
@@ -263,6 +264,37 @@ public class EtherStoneGameTests {
             helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.PHYSICAL), 3, "direct API did not advance glaive stages");
             helper.succeed();
         } finally { removePlayer(player); }
+    }
+
+    @GameTest(template = "empty", batch = "ether_stone", skyAccess = true)
+    public static void powerLockReducesBothEtherStrikePathsOnce(GameTestHelper helper) {
+        for (boolean direct : new boolean[]{true, false}) {
+            float normal = strikeDamage(helper, direct, false);
+            helper.assertTrue(normal > 0, "strike deals damage");
+            assertClose(helper, strikeDamage(helper, direct, true), normal * 0.25, "locked strike, direct=" + direct);
+        }
+        helper.succeed();
+    }
+
+    private static float strikeDamage(GameTestHelper helper, boolean direct, boolean locked) {
+        ServerPlayer player = createPlayer(helper);
+        Villager target = createTarget(helper);
+        try {
+            prepareStrike(helper, player);
+            if (!direct) {
+                hit(player, target);
+                hit(player, target);
+            }
+            if (locked) PowerLock.apply(player, 200);
+            float before = target.getHealth();
+            if (direct) directHit(player, target, 0);
+            else hit(player, target);
+            helper.assertValueEqual(energy(player), 0, "strike consumed");
+            return before - target.getHealth();
+        } finally {
+            target.discard();
+            removePlayer(player);
+        }
     }
 
     @GameTest(template = "empty", batch = "ether_stone", skyAccess = true)

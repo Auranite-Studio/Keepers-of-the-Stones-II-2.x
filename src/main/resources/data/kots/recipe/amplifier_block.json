@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "kots:amplifier_drop"
+    }
+  },
+  "result": {
+    "id": "kots:amplifier_block",
+    "count": 1
+  }
+}

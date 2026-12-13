@@ -1,6 +1,7 @@
 package com.auranite.keepersofthestonesthree.equipment;
 
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
+import com.auranite.keepersofthestonesthree.materials.TemporaryPowers;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -108,6 +109,10 @@ public class ElementalStoneCuriosHandler {
     }
 
     private static boolean hasStoneEquipped(ServerPlayer player, StoneSet set) {
+        return TemporaryPowers.active(player, set.stone.get()) || hasCurio(player, set);
+    }
+
+    private static boolean hasCurio(ServerPlayer player, StoneSet set) {
         return CuriosApi.getCuriosInventory(player).flatMap(handler -> handler.getStacksHandler("stone"))
                 .map(handler -> {
                     var stacks = handler.getStacks();
@@ -150,22 +155,31 @@ public class ElementalStoneCuriosHandler {
         if (!(event.getEntity() instanceof ServerPlayer player) || !player.isAlive()) return;
 
         // Always restore an outgoing set before saving the armor for an incoming set.
+        TemporaryPowers.reconcile(player, false);
         for (StoneSet set : StoneSet.values()) {
-            if (!hasStoneEquipped(player, set) && hasSetState(player, set)) removeSet(player, set);
+            if (!hasCurio(player, set) && hasSetState(player, set)) removeSet(player, set);
         }
         for (StoneSet set : StoneSet.values()) {
-            if (hasStoneEquipped(player, set)) grantSet(player, set);
+            if (hasCurio(player, set)) {
+                grantSet(player, set);
+            } else if (TemporaryPowers.needsWeapon(player, set.stone.get()) && player.getInventory().getFreeSlot() >= 0) {
+                if (player.getInventory().contains(stack -> stack.is(set.weapon.get()))
+                        || player.getInventory().add(createBoundStack(player, set.weapon.get()))) {
+                    TemporaryPowers.markGranted(player, set.stone.get());
+                }
+            }
         }
     }
 
     @SubscribeEvent
     public void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        TemporaryPowers.reconcile(player, true);
         for (StoneSet set : StoneSet.values()) {
-            if (!hasStoneEquipped(player, set)) removeSet(player, set);
+            if (!hasCurio(player, set)) removeSet(player, set);
         }
         for (StoneSet set : StoneSet.values()) {
-            if (!hasStoneEquipped(player, set)) continue;
+            if (!hasCurio(player, set)) continue;
             CompoundTag data = player.getPersistentData();
             if (data.getBoolean(set.grantedTag) && !data.contains(set.armorTag) && hasArmorEquipped(player, set)) {
                 removeArmor(player, set);
@@ -262,7 +276,9 @@ public class ElementalStoneCuriosHandler {
         for (int slot = 0; slot < ARMOR_SLOTS.length; slot++) {
             player.setItemSlot(ARMOR_SLOTS[slot], createBoundStack(player, set.armor.get(slot).get()));
         }
-        player.getInventory().add(createBoundStack(player, set.weapon.get()));
+        if (!player.getInventory().contains(stack -> stack.is(set.weapon.get()))) {
+            player.getInventory().add(createBoundStack(player, set.weapon.get()));
+        }
     }
 
     private static ItemStack createBoundStack(ServerPlayer player, Item item) {

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "kots:raw_depleted_energium_block"
+    }
+  ],
+  "result": {
+    "id": "kots:raw_depleted_energium",
+    "count": 9
+  }
+}

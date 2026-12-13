@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "top": "kots:block/cursed_stone_bricks",
+    "side": "kots:block/cursed_stone_bricks",
+    "bottom": "kots:block/cursed_stone_bricks"
+  }
+}

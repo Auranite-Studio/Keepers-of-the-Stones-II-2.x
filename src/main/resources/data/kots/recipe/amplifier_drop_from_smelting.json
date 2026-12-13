@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": [
+    {
+      "item": "kots:raw_amplifier"
+    },
+    {
+      "item": "kots:amplifier_ore"
+    }
+  ],
+  "result": {
+    "id": "kots:amplifier_drop",
+    "count": 1
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

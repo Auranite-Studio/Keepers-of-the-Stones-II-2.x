@@ -1,0 +1,6 @@
+{
+  "sound_event": "kots:record.hope",
+  "description": { "translate": "jukebox_song.kots.hope" },
+  "length_in_seconds": 237.69,
+  "comparator_output": 2
+}

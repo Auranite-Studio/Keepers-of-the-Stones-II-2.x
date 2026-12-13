@@ -1,0 +1,55 @@
+{
+  "type": "minecraft:vault",
+  "pools": [
+    {
+      "rolls": 5,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "kots:depleted_energium_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kots:depleted_energium_block"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kots:energium_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kots:energium_upgrade_smithing_template"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kots:music_disc_call_of_the_past"
+        }
+      ]
+    }
+  ]
+}

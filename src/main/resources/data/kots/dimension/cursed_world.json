@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:overworld",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        { "biome": "kots:cursed_forest", "parameters": { "temperature": 0, "humidity": 0.5, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0, "offset": 0 } },
+        { "biome": "kots:cursed_plains", "parameters": { "temperature": 0, "humidity": -0.5, "continentalness": 0, "erosion": 0, "weirdness": 0, "depth": 0, "offset": 0 } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "sound_event": "kots:record.ancient_mood",
+  "description": { "translate": "jukebox_song.kots.ancient_mood" },
+  "length_in_seconds": 202.68,
+  "comparator_output": 1
+}

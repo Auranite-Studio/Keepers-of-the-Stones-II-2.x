@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BWB",
+    "WAW",
+    "BWB"
+  ],
+  "key": {
+    "B": {
+      "item": "kots:cursed_stone_bricks"
+    },
+    "W": {
+      "item": "minecraft:white_stained_glass_pane"
+    },
+    "A": {
+      "item": "kots:amplifier_block"
+    }
+  },
+  "result": {
+    "id": "kots:cursed_lamp",
+    "count": 4
+  }
+}

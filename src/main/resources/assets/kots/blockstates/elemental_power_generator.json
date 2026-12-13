@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "kots:block/elemental_power_generator"
+    },
+    "powered=true": {
+      "model": "kots:block/elemental_power_generator_on"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "kots:freaking_parsnip"
+    },
+    {
+      "item": "kots:freaking_parsnip"
+    },
+    {
+      "item": "minecraft:salmon"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "kots:freaking_parsnip_soup",
+    "count": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "kots:cursed_stone_slab",
+    "kots:polished_cursed_stone_slab",
+    "kots:cursed_stone_bricks_slab",
+    "kots:cursed_stone_cracked_bricks_slab"
+  ]
+}

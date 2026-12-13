@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "kots:raw_energium_block"
+    }
+  ],
+  "result": {
+    "id": "kots:raw_energium",
+    "count": 9
+  }
+}

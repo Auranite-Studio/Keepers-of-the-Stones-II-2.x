@@ -1,0 +1,58 @@
+{
+  "type": "minecraft:vault",
+  "pools": [
+    {
+      "rolls": 5,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "kots:amplifier_drop"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kots:amplifier_ring"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kots:depleted_energium_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_golden_apple"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:totem_of_undying"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:honey_bottle"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kots:music_disc_ancient_mood"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kots:music_disc_hope"
+        }
+      ]
+    }
+  ]
+}

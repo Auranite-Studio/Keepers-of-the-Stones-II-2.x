@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "kots:block/cursed_stone_pillar_side",
+    "end": "kots:block/cursed_stone_pillar_top"
+  }
+}

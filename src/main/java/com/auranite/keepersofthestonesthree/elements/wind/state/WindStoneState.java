@@ -45,6 +45,10 @@ public final class WindStoneState {
         return buildupUntilTick;
     }
 
+    public void resetGustCooldown() {
+        nextGustTick = 0;
+    }
+
     public long getNextGustTick() {
         return nextGustTick;
     }

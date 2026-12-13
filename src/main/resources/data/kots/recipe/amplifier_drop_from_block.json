@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "kots:amplifier_block"
+    }
+  ],
+  "result": {
+    "id": "kots:amplifier_drop",
+    "count": 9
+  }
+}

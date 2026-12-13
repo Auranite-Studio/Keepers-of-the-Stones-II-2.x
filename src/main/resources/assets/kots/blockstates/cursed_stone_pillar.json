@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "kots:block/cursed_stone_pillar"
+    },
+    "axis=x": {
+      "model": "kots:block/cursed_stone_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "kots:block/cursed_stone_pillar",
+      "x": 90
+    }
+  }
+}

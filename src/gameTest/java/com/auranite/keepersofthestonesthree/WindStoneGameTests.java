@@ -8,6 +8,7 @@ import com.auranite.abloom.util.ElementType;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
 import com.auranite.keepersofthestonesthree.elements.wind.server.WindStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
+import com.auranite.keepersofthestonesthree.materials.PowerLock;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -183,6 +184,21 @@ public class WindStoneGameTests {
             target.invulnerableTime = 0;
             ElementDamageHandler.dealElementDamage(target, ElementType.WIND, 1, 100.0F, player, false);
             helper.assertValueEqual(target.getEffect(AbloomModEffects.WINDSWEPT).getDuration(), 300, "duration without stone");
+            helper.succeed();
+        } finally {
+            removePlayer(player);
+        }
+    }
+
+    @GameTest(template = "empty", batch = "wind_stone", skyAccess = true)
+    public static void powerLockReducesGustDamageButKeepsKnockback(GameTestHelper helper) {
+        ServerPlayer player = createPlayer(helper);
+        try {
+            Villager target = createTarget(helper);
+            PowerLock.apply(player, 200);
+            helper.assertTrue(WindStoneAbilityHandler.tryUseWindGust(player), "gust starts");
+            assertClose(helper, 200 - target.getHealth(), 6 * 2.4 * 1.2 * 0.25, "locked gust");
+            helper.assertTrue(target.getDeltaMovement().z > 0, "gust still pushes");
             helper.succeed();
         } finally {
             removePlayer(player);

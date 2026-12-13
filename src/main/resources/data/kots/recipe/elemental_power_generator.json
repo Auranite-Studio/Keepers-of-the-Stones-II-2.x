@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ACA",
+    "CCC",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "kots:amplifier_drop"
+    },
+    "C": {
+      "item": "kots:copyrium_ingot"
+    }
+  },
+  "result": {
+    "id": "kots:elemental_power_generator",
+    "count": 1
+  }
+}

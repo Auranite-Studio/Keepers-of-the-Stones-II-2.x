@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "W",
+    "A"
+  ],
+  "key": {
+    "S": {
+      "item": "kots:cursed_stone"
+    },
+    "W": {
+      "item": "minecraft:white_stained_glass_pane"
+    },
+    "A": {
+      "item": "kots:amplifier_drop"
+    }
+  },
+  "result": {
+    "id": "kots:cursed_lantern",
+    "count": 1
+  }
+}

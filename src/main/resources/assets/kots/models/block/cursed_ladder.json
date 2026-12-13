@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/ladder",
+  "textures": {
+    "texture": "kots:block/cursed_ladder",
+    "particle": "kots:block/cursed_ladder"
+  },
+  "render_type": "minecraft:cutout"
+}

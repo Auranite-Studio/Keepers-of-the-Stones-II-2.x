@@ -6,6 +6,15 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class WindStoneStateTest {
     @Test
+    void amplifierRingClearsOnlyTheGustCooldown() {
+        WindStoneState state = new WindStoneState(true, 160, 240);
+        state.resetGustCooldown();
+        assertTrue(state.tryUseGust(101));
+        assertEquals(160, state.getBuildupUntilTick());
+        assertFalse(state.tryUseGust(102));
+    }
+
+    @Test
     void windHitsRefreshOneThreeSecondWindow() {
         WindStoneState state = new WindStoneState(true, 0, 0);
         state.recordWindHit(100);

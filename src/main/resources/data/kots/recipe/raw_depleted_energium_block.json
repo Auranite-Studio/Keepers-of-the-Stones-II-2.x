@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "kots:raw_depleted_energium"
+    }
+  },
+  "result": {
+    "id": "kots:raw_depleted_energium_block",
+    "count": 1
+  }
+}

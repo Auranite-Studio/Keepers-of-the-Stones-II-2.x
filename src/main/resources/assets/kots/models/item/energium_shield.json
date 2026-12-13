@@ -1,0 +1,8 @@
+{
+  "parent": "kots:custom/power_shield",
+  "textures": {
+    "layer0": "kots:block/energium_shield",
+    "particle": "kots:item/energium_shield"
+  },
+  "overrides": [{"predicate":{"blocking":1},"model":"kots:item/energium_shield_blocking"}]
+}

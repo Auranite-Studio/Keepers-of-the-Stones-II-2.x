@@ -14,11 +14,18 @@ import com.auranite.keepersofthestonesthree.elements.ether.item.EtherGlaiveItem;
 import com.auranite.keepersofthestonesthree.elements.ether.item.EtherArmorItem;
 
 import com.auranite.keepersofthestonesthree.KeepersOfTheStonesIIIMod;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import com.auranite.keepersofthestonesthree.materials.MaterialItem;
+import net.minecraft.world.item.*;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.crafting.Ingredient;
+import java.util.List;
+import java.util.Map;
+import java.util.ArrayList;
+import java.util.function.Supplier;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -97,11 +104,51 @@ public class Kots3Items {
         ETHER_ARMOR_BOOTS = REGISTRY.register("ether_armor_boots", EtherArmorItem.Boots::new);
     }
 
-    private static DeferredItem<Item> block(DeferredHolder<Block, Block> block) {
-        return block(block, new Item.Properties());
+    public static final DeferredRegister<ArmorMaterial> ARMOR = DeferredRegister.create(Registries.ARMOR_MATERIAL, "kots");
+    public static final List<DeferredItem<Item>> MATERIALS = new ArrayList<>();
+    public static final List<String> ELEMENTS = List.of("fire", "air", "earth", "water", "ether");
+
+    static {
+        for (var block : Kots3Blocks.REGISTRY.getEntries()) {
+            if (block != Kots3Blocks.CURSED_PORTAL) {
+                material(block.getId().getPath(), () -> new BlockItem(block.get(), new Item.Properties()));
+            }
+        }
+        for (String id : List.of("raw_depleted_energium", "depleted_energium_ingot", "raw_energium", "energium_ingot",
+                "raw_amplifier", "amplifier_drop", "raw_copyrium", "copyrium_ingot", "energium_core", "energium_dust",
+                "energium_upgrade_smithing_template", "energium_key", "cursed_key")) {
+            material(id, () -> new Item(new Item.Properties()));
+        }
+        for (String song : Kots3Sounds.SONGS) {
+            var songKey = ResourceKey.create(Registries.JUKEBOX_SONG,
+                    ResourceLocation.fromNamespaceAndPath(KeepersOfTheStonesIIIMod.MODID, song));
+            material("music_disc_" + song, () -> new Item(new Item.Properties()
+                    .stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(songKey)));
+        }
+        material("empty_characteristics_card", () -> new MaterialItem(new Item.Properties()));
+        material("characteristics_card", () -> new MaterialItem(new Item.Properties().stacksTo(1)));
+        material("amplifier_ring", () -> new MaterialItem(new Item.Properties().durability(3)));
+        material("cursed_world", () -> new MaterialItem(new Item.Properties().durability(64)));
+        material("freaking_parsnip", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).build())));
+        material("freaking_parsnip_soup", () -> new Item(new Item.Properties().stacksTo(1).food(new FoodProperties.Builder()
+                .nutrition(10).saturationModifier(0.6F).usingConvertsTo(Items.BOWL).build())));
+        var armor = ARMOR.register("energium", () -> new ArmorMaterial(Map.of(ArmorItem.Type.HELMET, 3,
+                ArmorItem.Type.CHESTPLATE, 8, ArmorItem.Type.LEGGINGS, 6, ArmorItem.Type.BOOTS, 3, ArmorItem.Type.BODY, 8),
+                10, SoundEvents.ARMOR_EQUIP_DIAMOND, () -> Ingredient.of(MaterialItem.item("energium_ingot")),
+                List.of(new ArmorMaterial.Layer(ResourceLocation.parse("kots:energium"))), 2, 0));
+        for (var type : List.of(ArmorItem.Type.HELMET, ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS, ArmorItem.Type.BOOTS)) {
+            material("energium_armor_" + type.getName(), () -> new ArmorItem(armor, type, new Item.Properties().durability(type.getDurability(33))));
+        }
+        var tier = Tiers.DIAMOND;
+        material("energium_pickaxe", () -> new PickaxeItem(tier, new Item.Properties().attributes(PickaxeItem.createAttributes(tier, 1, -2.8F))));
+        material("energium_axe", () -> new AxeItem(tier, new Item.Properties().attributes(AxeItem.createAttributes(tier, 5, -3))));
+        material("energium_hoe", () -> new HoeItem(tier, new Item.Properties().attributes(HoeItem.createAttributes(tier, -3, 0))));
+        material("energium_shovel", () -> new ShovelItem(tier, new Item.Properties().attributes(ShovelItem.createAttributes(tier, 1.5F, -3))));
+        material("energium_sword", () -> new SwordItem(tier, new Item.Properties().attributes(SwordItem.createAttributes(tier, 3, -2.4F))));
+        material("energium_shield", () -> new ShieldItem(new Item.Properties().durability(672)));
     }
 
-    private static DeferredItem<Item> block(DeferredHolder<Block, Block> block, Item.Properties properties) {
-        return REGISTRY.register(block.getId().getPath(), () -> new BlockItem(block.get(), properties));
+    private static void material(String id, Supplier<Item> factory) {
+        MATERIALS.add(REGISTRY.register(id, factory));
     }
 }

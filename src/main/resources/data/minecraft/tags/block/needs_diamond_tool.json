@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "kots:depleted_energium_ore",
+    "kots:deepslate_depleted_energium_ore",
+    "kots:raw_depleted_energium_block",
+    "kots:depleted_energium_block",
+    "kots:energium_ore",
+    "kots:deepslate_energium_ore",
+    "kots:raw_energium_block",
+    "kots:energium_block",
+    "kots:energium_controller"
+  ]
+}

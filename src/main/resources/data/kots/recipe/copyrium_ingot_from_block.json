@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "kots:copyrium_block"
+    }
+  ],
+  "result": {
+    "id": "kots:copyrium_ingot",
+    "count": 9
+  }
+}

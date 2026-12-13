@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "I I",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "kots:energium_ingot"
+    }
+  },
+  "result": {
+    "id": "kots:energium_armor_leggings",
+    "count": 1
+  }
+}

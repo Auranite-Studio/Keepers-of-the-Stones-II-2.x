@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "axis=z": { "model": "kots:block/cursed_world_portal", "y": 90 },
+    "axis=x": {
+      "model": "kots:block/cursed_world_portal"
+    }
+  }
+}

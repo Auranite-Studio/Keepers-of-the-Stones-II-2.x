@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "kots:block/cursed_stone_cracked_bricks"
+  }
+}

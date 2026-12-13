@@ -9,6 +9,7 @@ import com.auranite.keepersofthestonesthree.registry.Kots3Effects;
 import com.auranite.keepersofthestonesthree.elements.fire.server.FireStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
+import com.auranite.keepersofthestonesthree.materials.PowerLock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -159,6 +160,33 @@ public class FireStoneGameTests {
             helper.assertValueEqual(flamePoints(player), 8, "shattered FIRE resonance on an already burning target");
             ElementDamageHandler.triggerShatteredResonanceExplosion(target, ElementType.PHYSICAL, 1, 0, player);
             helper.assertValueEqual(flamePoints(player), 8, "non-fire resonance");
+            helper.succeed();
+        } finally {
+            removePlayer(player);
+        }
+    }
+
+    @GameTest(template = "empty", batch = "fire_stone")
+    public static void powerLockAffectsOnlyActiveFlamePulses(GameTestHelper helper) {
+        ServerPlayer player = createPlayer(helper);
+        try {
+            Villager target = createTarget(helper);
+            helper.assertTrue(FireStoneAbilityHandler.tryUseFlameTongue(player), "stream starts");
+            float previous = target.getHealth();
+            float first = 0;
+            for (int tick = 1; tick <= 60; tick++) {
+                if (tick == 21) PowerLock.apply(player, 200);
+                if (tick == 41) player.removeEffect(Kots3Effects.LOCK);
+                player.tickCount = tick;
+                target.invulnerableTime = 0;
+                HANDLER.onPlayerTick(new PlayerTickEvent.Post(player));
+                if (tick % 20 != 0) continue;
+                float damage = previous - target.getHealth();
+                if (tick == 20) first = damage;
+                helper.assertTrue(first > 0 && Math.abs(damage - first * (tick == 40 ? 0.25F : 1)) < 0.001F,
+                        "Unexpected pulse damage at tick " + tick + ": " + damage);
+                previous = target.getHealth();
+            }
             helper.succeed();
         } finally {
             removePlayer(player);
