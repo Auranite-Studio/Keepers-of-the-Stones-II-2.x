@@ -76,7 +76,7 @@ dependencies {
 }
 
 dependencies {
-    def abloomVersion = '1.0.0-beta.42+1.21.1-neoforge'
+    def abloomVersion = '1.0.0-beta.43+1.21.1-neoforge'
     def localAbloom = file("../Abloom-API/build/libs/Abloom-API-${abloomVersion}.jar")
     implementation(localAbloom.isFile() ? files(localAbloom) : "maven.modrinth:2Aw7aACS:${abloomVersion}")
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
