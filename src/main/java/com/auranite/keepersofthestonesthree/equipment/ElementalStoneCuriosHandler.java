@@ -1,6 +1,7 @@
 package com.auranite.keepersofthestonesthree.equipment;
 
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
+import com.auranite.keepersofthestonesthree.network.PlayerAnimationPayload;
 import com.auranite.keepersofthestonesthree.materials.TemporaryPowers;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -156,11 +157,17 @@ public class ElementalStoneCuriosHandler {
 
         // Always restore an outgoing set before saving the armor for an incoming set.
         TemporaryPowers.reconcile(player, false);
+        boolean removed = false;
+        boolean equipped = false;
         for (StoneSet set : StoneSet.values()) {
-            if (!hasCurio(player, set) && hasSetState(player, set)) removeSet(player, set);
+            if (!hasCurio(player, set) && hasSetState(player, set)) {
+                removeSet(player, set);
+                removed = true;
+            }
         }
         for (StoneSet set : StoneSet.values()) {
             if (hasCurio(player, set)) {
+                equipped |= !player.getPersistentData().getBoolean(set.grantedTag);
                 grantSet(player, set);
             } else if (TemporaryPowers.needsWeapon(player, set.stone.get()) && player.getInventory().getFreeSlot() >= 0) {
                 if (player.getInventory().contains(stack -> stack.is(set.weapon.get()))
@@ -168,6 +175,10 @@ public class ElementalStoneCuriosHandler {
                     TemporaryPowers.markGranted(player, set.stone.get());
                 }
             }
+        }
+        if (equipped || removed) {
+            PlayerAnimationPayload.play(player, equipped ? "kots:animation.player.transformation"
+                    : "kots:animation.player.detransformation", true, false);
         }
     }
 

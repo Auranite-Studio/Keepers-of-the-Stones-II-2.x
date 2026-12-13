@@ -6,6 +6,7 @@
   "mixins": [
     "SlotMixin"
   ],
+  "client": ["PlayerAnimationMixin", "PlayerAnimationRendererMixin"],
   "injectors": {
     "defaultRequire": 1
   }
