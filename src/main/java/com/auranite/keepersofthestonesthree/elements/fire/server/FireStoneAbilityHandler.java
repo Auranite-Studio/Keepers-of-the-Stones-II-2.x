@@ -8,6 +8,7 @@ import com.auranite.abloom.util.ElementType;
 import com.auranite.keepersofthestonesthree.elements.fire.state.FireStoneState;
 import com.auranite.keepersofthestonesthree.registry.Kots3Effects;
 import com.auranite.keepersofthestonesthree.elements.fire.item.FireSwordItem;
+import com.auranite.keepersofthestonesthree.animation.AbilityAnimation;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import com.auranite.keepersofthestonesthree.elements.fire.network.SyncFlamePointsPayload;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
@@ -89,9 +90,11 @@ public class FireStoneAbilityHandler {
 
     private static FireStoneState updateActivation(ServerPlayer player) {
         FireStoneState state = getState(player);
+        boolean casting = state.isAbilityActive();
         if (state.setStoneActive(hasActiveStone(player))) {
             saveState(player, state);
             if (!state.isStoneActive()) {
+                if (casting) AbilityAnimation.FLAME_TONGUE.stop(player);
                 player.removeEffect(Kots3Effects.BURNER);
             }
         } else {
@@ -119,6 +122,7 @@ public class FireStoneAbilityHandler {
         player.removeEffect(Kots3Effects.BURNER);
         player.addEffect(new MobEffectInstance(Kots3Effects.BURNER, BURNER_DURATION,
                 isNearHeat(player) ? 1 : 0, false, true, true));
+        AbilityAnimation.FLAME_TONGUE.play(player);
         player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.FIRECHARGE_USE,
                 SoundSource.PLAYERS, 1.0F, 1.0F);
         return true;
@@ -144,6 +148,7 @@ public class FireStoneAbilityHandler {
         if (state.isAbilityActive()) {
             if (!player.getMainHandItem().is(Kots3Items.FIRE_SWORD.get())) {
                 state.cancelAbility();
+                AbilityAnimation.FLAME_TONGUE.stop(player);
             } else {
                 boolean damagePulse = state.tickAbility();
                 if (damagePulse || player.tickCount % 2 == 0) {
@@ -336,7 +341,9 @@ public class FireStoneAbilityHandler {
     @SubscribeEvent
     public void onDimensionChange(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            getState(player).cancelAbility();
+            FireStoneState state = getState(player);
+            if (state.isAbilityActive()) AbilityAnimation.FLAME_TONGUE.stop(player);
+            state.cancelAbility();
             LAST_SYNCED_POINTS.remove(player.getUUID());
         }
     }

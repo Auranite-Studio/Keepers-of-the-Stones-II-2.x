@@ -1,6 +1,8 @@
 package com.auranite.keepersofthestonesthree.animation.client;
 
+import com.auranite.keepersofthestonesthree.animation.AbilityAnimation;
 import com.auranite.keepersofthestonesthree.animation.client.BedrockAnimation.PlayerAnimation;
+import com.auranite.keepersofthestonesthree.elements.fire.state.FireStoneState;
 import com.auranite.keepersofthestonesthree.animation.client.BedrockAnimation.PlayerBone;
 import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
@@ -11,8 +13,28 @@ import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BedrockAnimationTest {
+    @Test
+    void everyAbilityHasAFiniteGestureAndFlameMatchesItsServerDuration() throws IOException {
+        try (var stream = getClass().getResourceAsStream("/assets/kots/bedrock_animations/abilities.json")) {
+            assertNotNull(stream);
+            var file = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+            var clips = file.getAsJsonObject("animations");
+            for (var ability : AbilityAnimation.values()) {
+                var entry = clips.getAsJsonObject(ability.id.substring("kots:".length()));
+                assertNotNull(entry, ability.id);
+                var clip = new PlayerAnimation(entry);
+                assertTrue(clip.length > 0 && Float.isFinite(clip.length) && !clip.loop && !clip.holdOnLastFrame, ability.id);
+                assertTrue(clip.bones.get("right_arm").rotations.size() > 1, ability.id);
+                if (ability == AbilityAnimation.FLAME_TONGUE) {
+                    assertEquals(FireStoneState.ABILITY_DURATION, clip.length * 20);
+                }
+            }
+        }
+    }
+
     @Test
     void samplesBothStoneAnimations() throws IOException {
         for (String name : new String[]{"transformation", "detransformation"}) {

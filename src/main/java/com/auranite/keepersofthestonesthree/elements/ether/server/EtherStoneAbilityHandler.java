@@ -7,6 +7,7 @@ import com.auranite.abloom.init.AbloomModAttributes;
 import com.auranite.abloom.util.ElementType;
 import com.auranite.abloom.util.IElementalType;
 import com.auranite.keepersofthestonesthree.elements.ether.state.EtherStoneState;
+import com.auranite.keepersofthestonesthree.animation.AbilityAnimation;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import com.auranite.keepersofthestonesthree.elements.ether.network.SyncEtherEnergyPayload;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
@@ -190,7 +191,11 @@ public class EtherStoneAbilityHandler {
         if (!player.getMainHandItem().is(Kots3Items.ETHER_GLAIVE.get()) || RESERVED_STRIKES.contains(player.getUUID())) return false;
         EtherStoneState state = updateActivation(player);
         boolean changed = state.isStrikeArmed() ? state.cancelStrike() : state.armStrike();
-        if (changed) saveState(player, state);
+        if (changed) {
+            saveState(player, state);
+            if (state.isStrikeArmed()) AbilityAnimation.ETHER_PREPARE.play(player);
+            else AbilityAnimation.ETHER_PREPARE.stop(player);
+        }
         return changed;
     }
 
@@ -247,7 +252,7 @@ public class EtherStoneAbilityHandler {
         attack.completed = true;
         releaseReservation(attack);
         if (attack.strikeReserved) {
-            attack.state.triggerStrike();
+            if (attack.state.triggerStrike()) AbilityAnimation.ETHER_STRIKE.play(attack.player);
         } else {
             if (attack.resonances > 0) attack.state.restoreEnergy((int) Math.min(EtherStoneState.MAX_ENERGY,
                     (long) attack.resonances * EtherStoneState.RESONANCE_ENERGY));

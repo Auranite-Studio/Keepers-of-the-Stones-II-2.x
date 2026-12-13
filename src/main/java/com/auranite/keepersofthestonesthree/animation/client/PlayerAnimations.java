@@ -1,6 +1,7 @@
 package com.auranite.keepersofthestonesthree.animation.client;
 
 import com.auranite.keepersofthestonesthree.KeepersOfTheStonesIIIMod;
+import com.auranite.keepersofthestonesthree.animation.AbilityAnimation;
 import com.auranite.keepersofthestonesthree.animation.client.BedrockAnimation.PlayerAnimation;
 import com.auranite.keepersofthestonesthree.animation.client.BedrockAnimation.PlayerBone;
 import com.google.gson.JsonParser;
@@ -16,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -56,13 +58,21 @@ public final class PlayerAnimations {
     }
 
     public static void play(Player player, String id, boolean override, boolean firstPerson) {
+        if (id.startsWith(AbilityAnimation.STOP_PREFIX)) {
+            // Removing a stone may already have started the next transformation.
+            Playback current = ACTIVE.get(player);
+            if (current != null && current.clip == CLIPS.get(id.substring(AbilityAnimation.STOP_PREFIX.length()))) {
+                ACTIVE.remove(player);
+            }
+            return;
+        }
         if (id.isEmpty()) {
             ACTIVE.remove(player);
             return;
         }
         PlayerAnimation clip = CLIPS.get(id);
         if (clip != null && (override || !ACTIVE.containsKey(player))) {
-            ACTIVE.put(player, new Playback(clip, player.tickCount, firstPerson));
+            ACTIVE.put(player, new Playback(clip, player.tickCount, firstPerson, id.startsWith(AbilityAnimation.PREFIX)));
         }
     }
 
@@ -92,12 +102,14 @@ public final class PlayerAnimations {
         private final PlayerAnimation clip;
         private final int start;
         private final boolean firstPerson;
+        private final boolean ability;
         private float lastSoundTime = -1;
 
-        private Playback(PlayerAnimation clip, int start, boolean firstPerson) {
+        private Playback(PlayerAnimation clip, int start, boolean firstPerson, boolean ability) {
             this.clip = clip;
             this.start = start;
             this.firstPerson = firstPerson;
+            this.ability = ability;
         }
 
         private float elapsed(Player player, float partialTick) {
@@ -132,12 +144,17 @@ public final class PlayerAnimations {
 
         public void apply(PlayerModel<?> model, Player player, float partialTick) {
             float time = time(player, partialTick);
+            boolean mirror = ability && player.getMainArm() == HumanoidArm.LEFT;
+            int sign = mirror ? -1 : 1;
+            // Blend back to the live walking / item pose over the final three ticks.
+            float weight = ability && !clip.loop && !clip.holdOnLastFrame
+                    ? Math.clamp(Math.min(time / 0.05f, (clip.length - time) / 0.15f), 0f, 1f) : 1f;
             for (var entry : clip.bones.entrySet()) {
                 ModelPart part = switch (entry.getKey()) {
                     case "torso" -> model.body;
                     case "head" -> model.head;
-                    case "right_arm" -> model.rightArm;
-                    case "left_arm" -> model.leftArm;
+                    case "right_arm" -> mirror ? model.leftArm : model.rightArm;
+                    case "left_arm" -> mirror ? model.rightArm : model.leftArm;
                     case "right_leg" -> model.rightLeg;
                     case "left_leg" -> model.leftLeg;
                     default -> null;
@@ -145,11 +162,13 @@ public final class PlayerAnimations {
                 if (part == null) continue;
                 PlayerBone bone = entry.getValue();
                 Vec3 rotation = PlayerBone.interpolate(bone.rotations, time, player);
-                if (rotation != null) part.setRotation((float) Math.toRadians(rotation.x),
-                        (float) Math.toRadians(rotation.y), (float) Math.toRadians(rotation.z));
+                if (rotation != null) part.setRotation(
+                        part.xRot + weight * ((float) Math.toRadians(rotation.x) - part.xRot),
+                        part.yRot + weight * ((float) Math.toRadians(sign * rotation.y) - part.yRot),
+                        part.zRot + weight * ((float) Math.toRadians(sign * rotation.z) - part.zRot));
                 Vec3 position = PlayerBone.interpolate(bone.positions, time, player);
-                if (position != null) part.setPos(part.x + (float) position.x, part.y - (float) position.y,
-                        part.z + (float) position.z);
+                if (position != null) part.setPos(part.x + sign * weight * (float) position.x,
+                        part.y - weight * (float) position.y, part.z + weight * (float) position.z);
                 Vec3 scale = PlayerBone.interpolate(bone.scales, time, player);
                 if (scale != null) {
                     part.xScale = (float) scale.x;
@@ -175,8 +194,9 @@ public final class PlayerAnimations {
             if (position != null) pose.translate(-position.x / 16, position.y / 16 + 0.75, position.z / 16);
             Vec3 rotation = PlayerBone.interpolate(bone.rotations, time, player);
             if (rotation != null) {
-                pose.mulPose(Axis.ZP.rotationDegrees((float) rotation.z));
-                pose.mulPose(Axis.YP.rotationDegrees((float) -rotation.y));
+                int sign = ability && player.getMainArm() == HumanoidArm.LEFT ? -1 : 1;
+                pose.mulPose(Axis.ZP.rotationDegrees(sign * (float) rotation.z));
+                pose.mulPose(Axis.YP.rotationDegrees(sign * (float) -rotation.y));
                 pose.mulPose(Axis.XP.rotationDegrees((float) -rotation.x));
             }
             if (position != null) pose.translate(0, -0.75, 0);

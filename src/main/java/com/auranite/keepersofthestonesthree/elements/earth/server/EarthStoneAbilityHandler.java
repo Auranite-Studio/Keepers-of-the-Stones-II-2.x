@@ -9,6 +9,7 @@ import com.auranite.abloom.registries.ElementalWeaponRegistry;
 import com.auranite.abloom.util.ElementType;
 import com.auranite.keepersofthestonesthree.elements.earth.state.EarthStoneState;
 import com.auranite.keepersofthestonesthree.elements.earth.item.EarthHammerItem;
+import com.auranite.keepersofthestonesthree.animation.AbilityAnimation;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import com.auranite.keepersofthestonesthree.elements.earth.network.SyncCrushingPayload;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
@@ -212,6 +213,7 @@ public class EarthStoneAbilityHandler {
         if (attack.critical && state.grantCrushing(gameTime(player))) saveState(player, state);
         if (attack.fourthStage && state.triggerEarthquake()) {
             saveState(player, state);
+            AbilityAnimation.EARTHQUAKE.play(player);
             emitEarthquake(player);
         }
     }
@@ -222,6 +224,8 @@ public class EarthStoneAbilityHandler {
         boolean changed = state.isEarthquakeArmed() ? state.cancelEarthquake() : state.armEarthquake();
         if (!changed) return false;
         saveState(player, state);
+        if (state.isEarthquakeArmed()) AbilityAnimation.EARTH_PREPARE.play(player);
+        else AbilityAnimation.EARTH_PREPARE.stop(player);
         return true;
     }
 

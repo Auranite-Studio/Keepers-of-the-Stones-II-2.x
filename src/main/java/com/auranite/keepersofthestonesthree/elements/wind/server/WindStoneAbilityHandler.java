@@ -10,6 +10,7 @@ import com.auranite.abloom.util.ElementType;
 import com.auranite.abloom.util.IElementalType;
 import com.auranite.keepersofthestonesthree.elements.wind.state.WindStoneState;
 import com.auranite.keepersofthestonesthree.elements.wind.item.AirRapierItem;
+import com.auranite.keepersofthestonesthree.animation.AbilityAnimation;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
 import net.minecraft.core.BlockPos;
@@ -193,6 +194,7 @@ public class WindStoneAbilityHandler {
         player.getCooldowns().addCooldown(Kots3Items.AIR_RAPIER.get(), WindStoneState.GUST_COOLDOWN);
         player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.BREEZE_WIND_CHARGE_BURST.value(),
                 SoundSource.PLAYERS, 1.0F, 1.0F);
+        AbilityAnimation.WIND_GUST.play(player);
         emitWindGust(player);
         return true;
     }

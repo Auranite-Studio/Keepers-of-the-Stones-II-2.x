@@ -5,6 +5,7 @@ import static com.auranite.keepersofthestonesthree.combat.StoneAttributeModifier
 
 import com.auranite.abloom.init.AbloomModAttributes;
 import com.auranite.keepersofthestonesthree.elements.water.state.WaterStoneState;
+import com.auranite.keepersofthestonesthree.animation.AbilityAnimation;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import com.auranite.keepersofthestonesthree.elements.water.network.SyncPureWaterPayload;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
@@ -166,6 +167,7 @@ public class WaterStoneAbilityHandler {
             HEALING_PLAYERS.remove(player.getUUID());
         }
         if (!healed) return false;
+        (target == player ? AbilityAnimation.HEAL_SELF : AbilityAnimation.HEAL_TARGET).play(player);
         player.serverLevel().sendParticles(ParticleTypes.FALLING_WATER, target.getX(), target.getY() + 1,
                 target.getZ(), 12, 0.35, 0.5, 0.35, 0.02);
         player.serverLevel().playSound(null, target.blockPosition(), SoundEvents.BOTTLE_EMPTY,
