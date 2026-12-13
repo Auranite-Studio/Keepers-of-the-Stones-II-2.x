@@ -16,17 +16,17 @@
 | ModDevGradle | Плагин `net.neoforged.moddev` 2.0.107 |
 | Gradle | 9.1.0 в `gradle/wrapper/gradle-wrapper.properties` |
 | Curios API | `top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1`; API подключён через `compileOnly`, мод — через `runtimeOnly` |
-| Abloom API | `implementation "maven.modrinth:2Aw7aACS:uE9vK9O1"`; версия `1.0.0-beta.40+1.21.1-neoforge` |
+| Abloom API | `1.0.0-beta.42+1.21.1-neoforge` из `../Abloom-API/build/libs` или Modrinth после публикации |
 | JUnit | Jupiter 5.10.2; включены NeoForge `unitTest` и JUnit Platform |
 | Версия мода | `1.0.0-beta.1+1.21.1-neoforge` в сборке и `neoforge.mods.toml` |
 
-Сборка использует Gradle Groovy DSL. Maven-репозитории зависимостей настроены в `build.gradle`, репозитории плагинов и Foojay resolver для Java toolchain — в `settings.gradle`. Curios и Abloom объявлены обязательными зависимостями в метаданных мода; для Abloom указан диапазон `[1.0.0-beta.40+1.21.1-neoforge,)` и порядок загрузки `AFTER`.
+Сборка использует Gradle Groovy DSL. Maven-репозитории зависимостей настроены в `build.gradle`, репозитории плагинов и Foojay resolver для Java toolchain — в `settings.gradle`. Curios и Abloom объявлены обязательными зависимостями в метаданных мода. Для Abloom указан диапазон `[1.0.0-beta.42+1.21.1-neoforge,)` и порядок загрузки `AFTER`.
 
 ## Структура кода
 
 Все пути Java ниже указаны относительно `src/main/java/com/auranite/keepersofthestonesthree/`.
 
-Актуальная архитектура и правила зависимостей описаны в `docs/architecture.md`. Код организован по стихиям в `elements/<element>/{state,server,item,network,client,effect}`; подпакеты создаются по необходимости. Общие классы находятся в `registry`, `equipment`, `combat`, `network` и `bootstrap`. Mixin-классы разделены между `integration/abloom/mixin/<element>` и `integration/minecraft/mixin`. Старые каталоги `ability`, `event`, `item`, `effect`, `client`, `mixin` в корне Java-пакета больше не используются.
+Актуальная архитектура и правила зависимостей описаны в `docs/architecture.md`. Код организован по стихиям в `elements/<element>/{state,server,item,network,client,effect}`. Подпакеты создаются по необходимости. Общие классы находятся в `registry`, `equipment`, `combat`, `network` и `bootstrap`. Интеграция с Abloom использует публичный `ElementalCombatListener`. Старые каталоги `ability`, `event`, `item`, `effect`, `client`, `mixin` в корне Java-пакета больше не используются.
 
 | Файл | Назначение |
 | --- | --- |
@@ -48,12 +48,12 @@
 | `elements/ether/{state,server,item,network,client}` | Энергия до 120, подготовка расколотого попадания, резервирование и подтверждение урона, глефа, броня и индикатор. |
 | `registry/Kots3Effects.java` | Реестр эффектов с `kots:burner`. |
 | `integration/minecraft/mixin/SlotMixin.java` | Ограничение размещения связанного оружия через `Slot.mayPlace`. |
-| `integration/abloom/mixin/{fire,wind,earth,water,ether}` | Адаптеры фактических стадий, критов, резонансов, сопротивления цели и отображения урона Abloom. Общий `AbloomCritResultAccessor` находится в родительском пакете. |
+| `integration/abloom/StoneCombatListener.java` | Обработка фактических стадий, стихии, критов, модификаторов урона и резонансов Abloom. |
 
 Основные ресурсы находятся в `src/main/resources/`:
 
 - `META-INF/neoforge.mods.toml` — сведения о моде, обязательные зависимости и подключение mixin-конфигурации.
-- `kots.mixins.json` — обязательная конфигурация mixin-классов с уровнем совместимости `JAVA_21` и `defaultRequire=1`; обёртки используют MixinExtras из NeoForge.
+- `kots.mixins.json` — конфигурация `SlotMixin` с уровнем совместимости `JAVA_21` и `defaultRequire=1`.
 - `assets/kots/` — модели предметов и пользовательские модели, текстуры, локализации `lang/en_us.json` и `lang/ru_ru.json`; текстуры индикатора — `textures/gui/flame_full.png` и `flame_empty.png`.
 - `data/kots/curios/` — назначение игроку слота `stone`, его размер и значок; здесь также лежит дополнительный файл тега камней.
 - `data/curios/tags/item/stone.json` — тег `curios:stone` с огнём, ветром, землёй, водой и эфиром.
@@ -64,7 +64,7 @@
 - В `elements/<element>/state` храните ресурс, таймеры и переходы способности без зависимостей от Minecraft, NeoForge, Curios, сети и клиента. Тесты повторяют структуру пакетов в `src/test/java`.
 - В `server` связывайте состояние с событиями, окружением, NBT и отправкой пакетов. Предметы в `item` передают применение способности обработчику. Выносите в общие классы только совпадающие правила. Жизненный цикл каждой способности остаётся внутри стихии.
 - Сохраняйте порядок регистрации в `StoneEventHandlers` — экипировка, огонь, ветер, земля, вода, эфир. Реестры и `StoneNetworking::register` подключаются через шину мода.
-- Адаптеры в `integration` вызывают серверную логику. Не импортируйте mixin-классы в игровые классы. В `kots.mixins.json` указывайте имена относительно `com.auranite.keepersofthestonesthree.integration`, например `abloom.mixin.wind.WindResonanceMixin`.
+- Адаптеры в `integration` вызывают серверную логику. `StoneEventHandlers` подключает `StoneCombatListener` через `ElementDamageHandler.registerCombatListener`.
 
 ## Экипировка всех стихий
 
@@ -105,7 +105,7 @@
 
 Стадии обычных атак меча задаются в `data/kots/elemental_weapons/fire_sword.json`: две физические и две огненные, накопление — 2/3/3/6. Их обработку, критические удары и резонанс выполняет Abloom.
 
-В Abloom beta.40 нет события резонанса: `FireResonanceMixin` подключён к `ResonanceHandler.applyThreshold` и `triggerShattered`. Прямой API этой версии читает сопротивление атакующего; `FlameTongueResistanceMixin` подменяет расчёт в `ElementDamageAttributes.getDirectResistance` на формулу сопротивления цели только во время нашей струи. Контекст струи хранится в `ThreadLocal` и восстанавливается в `finally`, в том числе при вложенных вызовах урона. При обновлении Abloom сверяйте сигнатуры этих методов и проверяйте оба пути резонанса и итоговый урон струи.
+`StoneCombatListener.onResonance` передаёт оба вида резонанса обработчику огня. Abloom учитывает сопротивление цели. Контекст струи хранится в `ThreadLocal` и восстанавливается в `finally`, в том числе при вложенных вызовах урона. При обновлении Abloom проверяйте оба пути резонанса и итоговый урон струи.
 
 ## Сборка и проверка
 

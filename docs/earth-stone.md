@@ -58,7 +58,7 @@
 
 ## Интеграция и проверки
 
-Интеграция рассчитана на Abloom `1.0.0-beta.40+1.21.1-neoforge`. `EarthDamageMixin` оборачивает его обычный и прямой пути урона, получая фактическую четвёртую стадию из `WeaponStageTracker.nextStage`. Отдельного счётчика стадий нет; сохраняется прогресс Abloom для каждой пары атакующего и цели. `EarthCriticalHitMixin` читает результат через `AbloomCritResultAccessor`. `EarthResonanceMixin` получает успешное наложение Оглушения на общем пути обычного и разбитого резонанса. `EarthquakeResistanceMixin` ограниченно исправляет чтение сопротивления цели в прямом API во время волны. `EarthquakeDamageDisplayMixin` обходит интервал показа чисел в `ElementDamageDisplay.showDamage` только для текущей цели урона волны. Контексты атак и волны восстанавливаются в `finally`; кеши очищаются при выходе и остановке сервера, временные отметки попаданий — после серверного тика.
+`StoneCombatListener` получает стадию из `Hit.stage()`, результат крита из `onCriticalRoll` и подтверждение наложения Оглушения из `onResonance`. Abloom хранит прогресс для каждой пары атакующего и цели, учитывает сопротивление цели и отображает урон волны. Контексты атак и волны восстанавливаются в `finally`. Кеши очищаются при выходе и остановке сервера, временные отметки попаданий — после серверного тика.
 
 ```powershell
 java -cp gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain build runGameTestServer

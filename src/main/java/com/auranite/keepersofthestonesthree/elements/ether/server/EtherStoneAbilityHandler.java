@@ -3,10 +3,8 @@ package com.auranite.keepersofthestonesthree.elements.ether.server;
 import static com.auranite.keepersofthestonesthree.combat.CombatTargets.canHit;
 import static com.auranite.keepersofthestonesthree.combat.StoneAttributeModifiers.setModifier;
 
-import com.auranite.abloom.handler.ElementDamageHandler;
 import com.auranite.abloom.init.AbloomModAttributes;
 import com.auranite.abloom.util.ElementType;
-import com.auranite.abloom.util.ElementalWeaponUtils;
 import com.auranite.abloom.util.IElementalType;
 import com.auranite.keepersofthestonesthree.elements.ether.state.EtherStoneState;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
@@ -134,14 +132,10 @@ public class EtherStoneAbilityHandler {
         }
     }
 
-    public static void trackDirectDamage(Entity target, IElementalType type, Entity attacker, float amount, Runnable action) {
+    public static float trackDirectDamage(Entity target, IElementalType type, Entity attacker, float amount, Supplier<Float> action) {
         if (!(target instanceof LivingEntity livingTarget) || !(attacker instanceof ServerPlayer player)
                 || type != ElementType.ETHER || !hasActiveStone(player) || !canHit(player, livingTarget)) {
-            withoutAttackContext(() -> {
-                action.run();
-                return null;
-            });
-            return;
+            return withoutAttackContext(action);
         }
         Attack attack = new Attack(livingTarget, player);
         attack.etherDamage = true;
@@ -149,7 +143,7 @@ public class EtherStoneAbilityHandler {
         Attack previous = CURRENT_ATTACK.get();
         CURRENT_ATTACK.set(attack);
         try {
-            action.run();
+            return action.get();
         } finally {
             restoreContext(previous);
             if (!attack.completed) cancelAttack(attack);
@@ -210,23 +204,20 @@ public class EtherStoneAbilityHandler {
         return attack != null && attack.strikeReserved;
     }
 
-    public static float applyDirectStrike(LivingEntity target, LivingEntity attacker, IElementalType type, float damage) {
-        if (!isApplyingEtherStrike(target, attacker) || type != ElementType.ETHER) return damage;
-        float frequency = ElementalWeaponUtils.getResonanceFrequency(attacker.getMainHandItem())
-                + (float) attacker.getAttributeValue(AbloomModAttributes.RESONANCE_FREQUENCY_BONUS);
-        return ElementDamageHandler.triggerShatteredResonanceExplosion(target, type, damage, frequency, attacker);
-    }
-
     public static void onEtherResonance(LivingEntity attacker, LivingEntity target) {
         if (!(attacker instanceof ServerPlayer player) || !canHit(player, target)) return;
         EtherStoneState state = updateActivation(player);
         if (!state.isStoneActive()) return;
         Attack attack = CURRENT_ATTACK.get();
         if (attack != null && attack.player == player && attack.target == target && attack.etherDamage) {
-            attack.resonances++;
-        } else {
-            if (state.restoreEnergy(EtherStoneState.RESONANCE_ENERGY)) saveState(player, state);
+            // Direct hits commit after LivingDamageEvent.Post, weapon hits before it.
+            if (attack.strikeReserved) return;
+            if (!attack.completed) {
+                attack.resonances++;
+                return;
+            }
         }
+        if (state.restoreEnergy(EtherStoneState.RESONANCE_ENERGY)) saveState(player, state);
     }
 
     private static void cancelAttack(Attack attack) {

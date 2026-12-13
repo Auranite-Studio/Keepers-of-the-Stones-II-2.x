@@ -6,6 +6,8 @@ import com.auranite.keepersofthestonesthree.elements.fire.server.FireStoneAbilit
 import com.auranite.keepersofthestonesthree.elements.water.server.WaterStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.elements.wind.server.WindStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
+import com.auranite.keepersofthestonesthree.integration.abloom.StoneCombatListener;
+import com.auranite.abloom.handler.ElementDamageHandler;
 import net.neoforged.bus.api.IEventBus;
 
 /** Wires server gameplay listeners in their established registration order. */
@@ -13,6 +15,7 @@ public final class StoneEventHandlers {
     private StoneEventHandlers() {}
 
     public static void register(IEventBus gameEventBus) {
+        ElementDamageHandler.registerCombatListener(new StoneCombatListener());
         gameEventBus.register(new ElementalStoneCuriosHandler());
         gameEventBus.register(new FireStoneAbilityHandler());
         gameEventBus.register(new WindStoneAbilityHandler());

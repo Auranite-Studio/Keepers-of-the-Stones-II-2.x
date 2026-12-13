@@ -1,26 +1,10 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.auranite.keepersofthestonesthree.integration",
+  "package": "com.auranite.keepersofthestonesthree.integration.minecraft.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "minecraft.mixin.SlotMixin",
-    "abloom.mixin.PowerLockDamageMixin",
-    "abloom.mixin.fire.FireResonanceMixin",
-    "abloom.mixin.fire.FlameTongueResistanceMixin",
-    "abloom.mixin.wind.WindWeaponDamageMixin",
-    "abloom.mixin.wind.WindResonanceMixin",
-    "abloom.mixin.wind.WindGustResistanceMixin",
-    "abloom.mixin.earth.EarthDamageMixin",
-    "abloom.mixin.AbloomCritResultAccessor",
-    "abloom.mixin.earth.EarthCriticalHitMixin",
-    "abloom.mixin.earth.EarthResonanceMixin",
-    "abloom.mixin.earth.EarthquakeResistanceMixin",
-    "abloom.mixin.earth.EarthquakeDamageDisplayMixin",
-    "abloom.mixin.water.WaterResonanceMixin",
-    "abloom.mixin.ether.EtherDamageMixin",
-    "abloom.mixin.ether.EtherResonanceMixin",
-    "abloom.mixin.ether.EtherStrikeResistanceMixin"
+    "SlotMixin"
   ],
   "injectors": {
     "defaultRequire": 1

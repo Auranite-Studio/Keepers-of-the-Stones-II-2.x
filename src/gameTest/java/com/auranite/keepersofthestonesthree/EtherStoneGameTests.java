@@ -229,7 +229,7 @@ public class EtherStoneGameTests {
             helper.assertTrue(armed(player), "physical hits preserve preparation");
             float health = target.getHealth();
             hit(player, target);
-            assertClose(helper, health - target.getHealth(), 11 * 0.7 * 1.2 * 2.45, "third stage uses native shattered multiplier");
+            assertClose(helper, health - target.getHealth(), 11 * 0.7 * 1.2 * 4.65, "third stage includes 220 glaive and 45 stone frequency");
             helper.assertValueEqual(energy(player), 0, "prepared strike clears energy without recovering from itself");
             helper.assertFalse(armed(player), "successful strike consumes preparation");
             helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.ETHER), 37, "shattered hit preserves RP exactly");
@@ -255,7 +255,7 @@ public class EtherStoneGameTests {
             ElementDamageHandler.addElementPoints(target, ElementType.FIRE, 23);
             prepareStrike(helper, player);
             directHit(player, target, 100);
-            assertClose(helper, 1000 - target.getHealth(), 10 * 1.2 * 0.75 * 2.45, "direct strike uses target's 25% resistance once");
+            assertClose(helper, 1000 - target.getHealth(), 10 * 1.2 * 0.75 * 4.65, "direct strike uses target's 25% resistance once");
             helper.assertValueEqual(energy(player), 0, "direct strike resets energy once");
             helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.ETHER), 99, "no RP reset or accumulation");
             helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.FIRE), 23, "other element RP preserved");
@@ -680,8 +680,8 @@ public class EtherStoneGameTests {
             player.getAttribute(AbloomModAttributes.RESONANCE_CRIT_DMG).setBaseValue(0.5);
             prepareStrike(helper, player);
             directHit(player, target, 3);
-            assertClose(helper, 1000 - target.getHealth(), 10 * 1.2 * 2.45 * 1.5 * 1.5,
-                    "beta.40 shattered helper and processing each apply the native resonance critical rules");
+            assertClose(helper, 1000 - target.getHealth(), 10 * 1.2 * 4.65 * 1.5,
+                    "Abloom applies the resonance critical multiplier once per shattered strike");
             helper.assertValueEqual(energy(player), 0, "critical strike clears energy once");
             helper.succeed();
         } finally { removePlayer(player); }
@@ -704,7 +704,7 @@ public class EtherStoneGameTests {
         prepareStrike(helper, player);
         Villager target = createTarget(helper);
         for (int tick = 1; tick <= 100; tick++) helper.runAtTickTime(tick, player::doTick);
-        double[] damage = {3.3, 8.8, 31.438, 44.638};
+        double[] damage = {3.3, 8.8, 51.766, 64.966};
         for (int stage = 0; stage < damage.length; stage++) {
             final int hit = stage;
             helper.runAtTickTime(25 + stage * 25, () -> {

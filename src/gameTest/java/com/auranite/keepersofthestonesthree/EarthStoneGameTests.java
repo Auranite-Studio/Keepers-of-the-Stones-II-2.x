@@ -184,9 +184,9 @@ public class EarthStoneGameTests {
         ServerPlayer player = createPlayer(helper);
         try {
             Villager target = createTarget(helper, player, 0, 0, 3);
-            player.getAttribute(AbloomModAttributes.CRIT_CHANCE).setBaseValue(0.76);
+            player.getAttribute(AbloomModAttributes.CRIT_CHANCE).setBaseValue(0.86);
             hit(player, target);
-            assertClose(helper, 1000 - target.getHealth(), 0.6 * (1 + 1.5 + 0.3), "critical hit with stone bonus");
+            assertClose(helper, 1000 - target.getHealth(), 0.6 * (1 + 1.8 + 0.3), "critical hit with stone bonus");
             helper.assertValueEqual(charges(player), 1, "critical charge");
             long deadline = state(player).getLong("NextCrushingTick");
             helper.assertValueEqual(deadline, player.server.overworld().getGameTime() + 300,
@@ -229,7 +229,7 @@ public class EarthStoneGameTests {
         ServerPlayer player = createPlayer(helper);
         try {
             Villager target = createTarget(helper, player, 0, 0, 3);
-            player.getAttribute(AbloomModAttributes.CRIT_CHANCE).setBaseValue(0.76);
+            player.getAttribute(AbloomModAttributes.CRIT_CHANCE).setBaseValue(0.86);
             Consumer<LivingDamageEvent.Pre> cancelDamage = event -> {
                 if (event.getEntity() == target) event.setNewDamage(0);
             };
@@ -304,7 +304,7 @@ public class EarthStoneGameTests {
     }
 
     @GameTest(template = "empty", batch = "earth_stone", skyAccess = true)
-    public static void earthquakeDamageNumberSurvivesWeaponDisplayCooldown(GameTestHelper helper) {
+    public static void earthquakeDamageNumberAppearsAlongsideWeaponHits(GameTestHelper helper) {
         ServerPlayer player = createPlayer(helper);
         try {
             Villager target = createTarget(helper, player, 0, 0, 3);
@@ -315,8 +315,8 @@ public class EarthStoneGameTests {
             try (var observer = new DamageNumberObserver(player, target, nearby)) {
                 for (int stage = 0; stage < 4; stage++) hit(player, target);
                 var targetNumbers = observer.packets.stream().filter(packet -> packet.entityId() == target.getId()).toList();
-                helper.assertValueEqual(targetNumbers.size(), 2, "ordinary hit and earthquake must both be displayed");
-                assertClose(helper, targetNumbers.getFirst().damage(), 0.6, "ordinary number retains display cooldown");
+                helper.assertValueEqual(targetNumbers.size(), 5, "four weapon hits and one earthquake must be displayed");
+                assertClose(helper, targetNumbers.getFirst().damage(), 0.6, "first hammer stage damage");
                 var quakeNumber = targetNumbers.getLast();
                 assertClose(helper, quakeNumber.damage(), 38.4, "earthquake number contains full 320% ability damage from a 12-damage hammer");
                 helper.assertValueEqual(quakeNumber.elementType(), ElementType.EARTH, "earthquake number element");
@@ -329,7 +329,7 @@ public class EarthStoneGameTests {
                 assertClose(helper, 1000 - target.getHealth(), 42.0, "display fix preserves primary target health damage");
                 assertClose(helper, 1000 - nearby.getHealth(), 28.8, "display fix preserves nearby target health damage");
                 hit(player, target);
-                helper.assertValueEqual(observer.packets.size(), 3, "ordinary damage still respects display cooldown after quake");
+                helper.assertValueEqual(observer.packets.size(), 7, "one more ordinary damage number after quake");
             }
             helper.succeed();
         } finally {
@@ -504,7 +504,7 @@ public class EarthStoneGameTests {
             for (int stage = 0; stage < 3; stage++) hit(player, target);
             Consumer<LivingDamageEvent.Post> enableQuakeCritical = event -> {
                 if (event.getEntity() == target) {
-                    player.getAttribute(AbloomModAttributes.CRIT_CHANCE).setBaseValue(0.76);
+                    player.getAttribute(AbloomModAttributes.CRIT_CHANCE).setBaseValue(0.86);
                 }
             };
             // The fourth weapon hit has already rolled before Post; only the separate wave is critical.
@@ -512,14 +512,14 @@ public class EarthStoneGameTests {
             try (var observer = new DamageNumberObserver(player, target, nearby)) {
                 hit(player, target);
                 var quakeNumber = observer.packets.stream().filter(packet -> packet.entityId() == target.getId()).toList();
-                helper.assertValueEqual(quakeNumber.size(), 1, "critical quake number survives the ordinary hit display cooldown");
-                assertClose(helper, quakeNumber.getFirst().damage(), 38.4 * 2.8, "critical quake number damage");
-                helper.assertTrue(quakeNumber.getFirst().isCrit(), "critical quake number flag");
-                helper.assertFalse(quakeNumber.getFirst().isMultiCrit(), "single critical quake number flag");
+                helper.assertValueEqual(quakeNumber.size(), 2, "fourth hit and critical quake both displayed");
+                assertClose(helper, quakeNumber.getLast().damage(), 38.4 * 3.1, "critical quake number damage");
+                helper.assertTrue(quakeNumber.getLast().isCrit(), "critical quake number flag");
+                helper.assertFalse(quakeNumber.getLast().isMultiCrit(), "single critical quake number flag");
             } finally {
                 NeoForge.EVENT_BUS.unregister(enableQuakeCritical);
             }
-            assertClose(helper, 1000 - nearby.getHealth(), 38.4 * 2.8, "confirmed critical quake damage");
+            assertClose(helper, 1000 - nearby.getHealth(), 38.4 * 3.1, "confirmed critical quake damage");
             helper.assertValueEqual(charges(player), 0, "critical quake must not grant a new stack");
             helper.assertFalse(state(player).getBoolean("EarthquakeArmed"), "quake triggers only once");
             helper.assertFalse(EarthStoneAbilityHandler.tryToggleEarthquake(player), "quake cannot pay for another quake");

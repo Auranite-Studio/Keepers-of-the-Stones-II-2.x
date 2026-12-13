@@ -46,7 +46,7 @@ side="BOTH"
 [[dependencies.kots]]
 modId="abloom"
 type="required"
-versionRange="[1.0.0-beta.40+1.21.1-neoforge,)"
+versionRange="[1.0.0-beta.42+1.21.1-neoforge,)"
 ordering="AFTER"
 side="BOTH"
 

@@ -150,17 +150,16 @@ public class EarthStoneAbilityHandler {
     }
 
     /** Direct elemental damage hurts inside the wrapper, so Post consumes this live context. */
-    public static void trackDirectDamage(Entity target, Entity attacker, Runnable action) {
+    public static float trackDirectDamage(Entity target, Entity attacker, Supplier<Float> action) {
         if (!(target instanceof LivingEntity livingTarget) || !(attacker instanceof ServerPlayer player)
                 || QUAKE_DAMAGE.get() != null || !hasActiveStone(player) || !canHit(player, livingTarget)) {
-            action.run();
-            return;
+            return action.get();
         }
         updateActivation(player);
         Attack previous = CURRENT_ATTACK.get();
         CURRENT_ATTACK.set(new Attack(livingTarget, player, false));
         try {
-            action.run();
+            return action.get();
         } finally {
             restoreAttack(previous);
         }
@@ -229,11 +228,6 @@ public class EarthStoneAbilityHandler {
     public static boolean isApplyingEarthquake(LivingEntity target, LivingEntity attacker) {
         QuakeDamage damage = QUAKE_DAMAGE.get();
         return damage != null && damage.target() == target && damage.attacker() == attacker;
-    }
-
-    public static boolean isApplyingEarthquake(LivingEntity target) {
-        QuakeDamage damage = QUAKE_DAMAGE.get();
-        return damage != null && damage.target() == target;
     }
 
     private static void emitEarthquake(ServerPlayer player) {

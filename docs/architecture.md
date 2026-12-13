@@ -27,12 +27,7 @@ keepersofthestonesthree/
 │       ├── network/              # Пакеты состояния стихии
 │       └── client/               # Отрисовка интерфейса
 └── integration/
-    ├── abloom/mixin/             # Адаптация внутренних методов Abloom
-    │   ├── fire/
-    │   ├── wind/
-    │   ├── earth/
-    │   ├── water/
-    │   └── ether/
+    ├── abloom/                   # StoneCombatListener реализует ElementalCombatListener
     └── minecraft/mixin/          # Вмешательства в ванильные классы
 ```
 
@@ -50,7 +45,7 @@ keepersofthestonesthree/
 
 `combat/CombatTargets` задаёт единые правила допустимости атак и боевых наград. Лечение воды использует собственные правила: союзники и чужие питомцы разрешены. `combat/StoneAttributeModifiers` управляет только временными модификаторами с собственными идентификаторами, сохраняя остальные источники бонусов.
 
-Mixin-классы находятся в `integration`, а конфигурация `kots.mixins.json` содержит их относительные имена. Игровые классы не должны зависеть от классов mixin: интеграция вызывает публичные точки входа серверной логики.
+`StoneEventHandlers` регистрирует `StoneCombatListener` через `ElementDamageHandler.registerCombatListener`. Для локальной разработки сначала соберите `../Abloom-API` командой `gradlew.bat build` на JDK 21. Gradle ищет JAR beta.42 в `../Abloom-API/build/libs` и при его отсутствии обращается к Modrinth. До публикации beta.42 нужна локальная сборка. В `kots.mixins.json` указан только `SlotMixin` для слотов Minecraft.
 
 ## Подключение новой стихии
 
@@ -58,7 +53,7 @@ Mixin-классы находятся в `integration`, а конфигурац�
 2. Зарегистрировать предметы и эффекты в `registry`, комплект — в `equipment/ElementalStoneCuriosHandler`.
 3. Подключить серверный обработчик в `bootstrap/StoneEventHandlers`, сохраняя общий порядок регистрации.
 4. Зарегистрировать новые пакеты в `network/StoneNetworking`.
-5. При необходимости добавить адаптеры в `integration/abloom/mixin/<element>` и перечислить их в `kots.mixins.json`.
+5. При необходимости подключить обработчик стихии в `integration/abloom/StoneCombatListener`.
 6. Добавить ресурсы, обе локализации, описание механики и тесты. Подробный порядок — в `STONE.MD`.
 
 Не следует вводить общий базовый обработчик, объединяющий разные жизненные циклы способностей: у огня длительная струя, у воды лечение, у земли подготовка стадии, у эфира резервирование подтверждённого попадания. Общими становятся только совпадающие правила.
