@@ -3,9 +3,7 @@ package com.auranite.keepersofthestonesthree.materials;
 import com.auranite.keepersofthestonesthree.registry.Kots3Blocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -18,7 +16,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.saveddata.SavedData;
 
 import java.util.List;
 
@@ -71,7 +68,7 @@ public final class PortalPoint extends Block {
 
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
-        if (this != Kots3Blocks.CURSED_PORTAL.get() || level.isClientSide) return;
+        if (level.isClientSide) return;
         Direction right = Direction.get(Direction.AxisDirection.POSITIVE, state.getValue(BlockStateProperties.HORIZONTAL_AXIS));
         for (Direction dir : List.of(right, right.getOpposite(), Direction.UP, Direction.DOWN)) {
             var adjacent = level.getBlockState(pos.relative(dir));
@@ -83,49 +80,22 @@ public final class PortalPoint extends Block {
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
-        if (this != Kots3Blocks.CURSED_PORTAL.get() && level instanceof ServerLevel server) {
-            Pair pair = Pair.get(server);
-            pair.positions.putLong(this == Kots3Blocks.BLUE.get() ? "Blue" : "Orange", pos.asLong());
-            pair.setDirty();
-        }
-    }
-
-    @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
-        if (this != Kots3Blocks.CURSED_PORTAL.get() && level instanceof ServerLevel server && !next.is(this)) {
-            Pair pair = Pair.get(server);
-            String key = this == Kots3Blocks.BLUE.get() ? "Blue" : "Orange";
-            if (pair.positions.getLong(key) == pos.asLong()) pair.positions.remove(key);
-            pair.setDirty();
-        }
-    }
-
-    @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!(entity instanceof ServerPlayer player)) return;
         if (player.isOnPortalCooldown()) {
             player.setPortalCooldown();
             return;
         }
-        ServerLevel target = player.serverLevel();
+        ServerLevel target = player.server.getLevel(level.dimension() == CURSED ? Level.OVERWORLD : CURSED);
+        if (target == null) return;
+        var data = player.getPersistentData();
         BlockPos destination;
-        if (this == Kots3Blocks.CURSED_PORTAL.get()) {
-            target = player.server.getLevel(level.dimension() == CURSED ? Level.OVERWORLD : CURSED);
-            if (target == null) return;
-            var data = player.getPersistentData();
-            if (target.dimension() == Level.OVERWORLD && data.contains("Kots3ReturnPortal")) {
-                destination = BlockPos.of(data.getLong("Kots3ReturnPortal"));
-                if (!target.getBlockState(destination).is(this)) destination = target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, destination);
-            } else {
-                if (target.dimension() == CURSED) data.putLong("Kots3ReturnPortal", pos.asLong());
-                destination = arrival(target, pos);
-            }
+        if (target.dimension() == Level.OVERWORLD && data.contains("Kots3ReturnPortal")) {
+            destination = BlockPos.of(data.getLong("Kots3ReturnPortal"));
+            if (!target.getBlockState(destination).is(this)) destination = target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, destination);
         } else {
-            var positions = Pair.get(target).positions;
-            String key = this == Kots3Blocks.BLUE.get() ? "Orange" : "Blue";
-            if (!positions.contains(key)) return;
-            destination = BlockPos.of(positions.getLong(key));
+            if (target.dimension() == CURSED) data.putLong("Kots3ReturnPortal", pos.asLong());
+            destination = arrival(target, pos);
         }
         player.setPortalCooldown();
         player.teleportTo(target, destination.getX() + 0.5, destination.getY(), destination.getZ() + 0.5, player.getYRot(), player.getXRot());
@@ -159,23 +129,5 @@ public final class PortalPoint extends Block {
             return start;
         }
         return surface;
-    }
-
-    private static final class Pair extends SavedData {
-        final CompoundTag positions;
-
-        Pair(CompoundTag positions) {
-            this.positions = positions;
-        }
-
-        static Pair get(ServerLevel level) {
-            return level.getServer().overworld().getDataStorage().computeIfAbsent(new Factory<>(
-                    () -> new Pair(new CompoundTag()), (tag, registries) -> new Pair(tag)), "kots_portal_pair");
-        }
-
-        @Override
-        public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-            return positions.copy();
-        }
     }
 }

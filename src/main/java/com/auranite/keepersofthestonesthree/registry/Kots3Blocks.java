@@ -34,9 +34,8 @@ public final class Kots3Blocks {
         event.modify(BlockEntityType.VAULT, ENERGIUM_VAULT.get(), CURSED_VAULT.get());
     }
     public static final DeferredBlock<LockBlock> CONTROLLER = REGISTRY.register("energium_controller", () -> new LockBlock(24, 5));
-    public static final DeferredBlock<PortalPoint> BLUE = portal("blue_portal", 10);
-    public static final DeferredBlock<PortalPoint> ORANGE = portal("orange_portal", 10);
-    public static final DeferredBlock<PortalPoint> CURSED_PORTAL = portal("cursed_world_portal", 0);
+    public static final DeferredBlock<PortalPoint> CURSED_PORTAL = REGISTRY.register("cursed_world_portal",
+            () -> new PortalPoint(Properties.of().noCollission().noLootTable()));
 
     static {
         for (String id : List.of("depleted_energium", "energium", "amplifier", "copyrium")) {
@@ -88,9 +87,5 @@ public final class Kots3Blocks {
 
     private static DeferredBlock<DeviceBlock> device(String id) {
         return REGISTRY.register(id, () -> new DeviceBlock(stone().noOcclusion()));
-    }
-
-    private static DeferredBlock<PortalPoint> portal(String id, int light) {
-        return REGISTRY.register(id, () -> new PortalPoint(Properties.of().noCollission().noLootTable().lightLevel(state -> light)));
     }
 }

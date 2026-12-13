@@ -42,7 +42,7 @@ public class Kots3Tabs {
             case "chiseled_cursed_stone" -> Category.BUILDING;
             case "cursed_ladder", "cursed_lamp", "cursed_lantern" -> Category.DECORATION;
             case "elemental_power_generator", "energium_controller" -> Category.DEVICES;
-            case "blue_portal", "orange_portal", "cursed_world" -> Category.PORTALS;
+            case "cursed_world" -> Category.PORTALS;
             case "energium_vault", "cursed_vault", "keepers_box", "energium_key", "cursed_key" -> Category.VAULTS;
             case "empty_characteristics_card", "characteristics_card", "amplifier_ring" -> Category.ACCESSORIES;
             case "energium_pickaxe", "energium_axe", "energium_hoe", "energium_shovel" -> Category.TOOLS;
