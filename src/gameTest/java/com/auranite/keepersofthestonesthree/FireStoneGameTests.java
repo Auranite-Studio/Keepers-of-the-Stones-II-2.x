@@ -5,10 +5,10 @@ import com.auranite.abloom.handler.ElementDamageHandler;
 import com.auranite.abloom.init.AbloomModAttributes;
 import com.auranite.abloom.registries.ElementalWeaponRegistry;
 import com.auranite.abloom.util.ElementType;
-import com.auranite.keepersofthestonesthree.effect.Kots3Effects;
-import com.auranite.keepersofthestonesthree.event.FireStoneAbilityHandler;
-import com.auranite.keepersofthestonesthree.event.FireStoneCuriosHandler;
-import com.auranite.keepersofthestonesthree.item.Kots3Items;
+import com.auranite.keepersofthestonesthree.registry.Kots3Effects;
+import com.auranite.keepersofthestonesthree.elements.fire.server.FireStoneAbilityHandler;
+import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
+import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -246,7 +246,7 @@ public class FireStoneGameTests {
     public static void reloadingStateAndRemovingStonePreserveTheEquipmentLifecycle(GameTestHelper helper) {
         ServerPlayer player = createPlayer(helper);
         try {
-            FireStoneCuriosHandler equipment = new FireStoneCuriosHandler();
+            ElementalStoneCuriosHandler equipment = new ElementalStoneCuriosHandler();
             player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
             equipment.onPlayerTick(new PlayerTickEvent.Post(player));
             helper.assertTrue(player.getItemBySlot(EquipmentSlot.HEAD).is(Kots3Items.FIRE_ARMOR_HELMET.get()),
@@ -326,7 +326,7 @@ public class FireStoneGameTests {
     public static void deathDropsOriginalArmorOnlyOnce(GameTestHelper helper) {
         ServerPlayer player = createPlayer(helper);
         ServerPlayer clone = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "Kots-Clone-Test"));
-        FireStoneCuriosHandler equipment = new FireStoneCuriosHandler();
+        ElementalStoneCuriosHandler equipment = new ElementalStoneCuriosHandler();
         GameRules.BooleanValue keepInventory = helper.getLevel().getGameRules().getRule(GameRules.RULE_KEEPINVENTORY);
         boolean originalRule = keepInventory.get();
         try {
@@ -366,7 +366,7 @@ public class FireStoneGameTests {
     public static void cloningPreservesArmorWhenInventoryIsKeptOrPlayerReturnsFromEnd(GameTestHelper helper) {
         ServerPlayer player = createPlayer(helper);
         ServerPlayer clone = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "Kots-Clone-Test"));
-        FireStoneCuriosHandler equipment = new FireStoneCuriosHandler();
+        ElementalStoneCuriosHandler equipment = new ElementalStoneCuriosHandler();
         GameRules.BooleanValue keepInventory = helper.getLevel().getGameRules().getRule(GameRules.RULE_KEEPINVENTORY);
         boolean originalRule = keepInventory.get();
         try {
@@ -400,7 +400,7 @@ public class FireStoneGameTests {
     @GameTest(template = "empty", batch = "fire_stone")
     public static void removingStoneCleansAllSwordsAndLoginRepairsStaleEquipment(GameTestHelper helper) {
         ServerPlayer player = createPlayer(helper);
-        FireStoneCuriosHandler equipment = new FireStoneCuriosHandler();
+        ElementalStoneCuriosHandler equipment = new ElementalStoneCuriosHandler();
         try {
             player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
             equipment.onPlayerTick(new PlayerTickEvent.Post(player));
@@ -454,7 +454,7 @@ public class FireStoneGameTests {
     @GameTest(template = "empty", batch = "fire_stone")
     public static void swordCannotBeTossedOrPlacedInExternalContainers(GameTestHelper helper) {
         ServerPlayer player = createPlayer(helper);
-        FireStoneCuriosHandler equipment = new FireStoneCuriosHandler();
+        ElementalStoneCuriosHandler equipment = new ElementalStoneCuriosHandler();
         try {
             ItemStack sword = player.getMainHandItem().copy();
             player.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);

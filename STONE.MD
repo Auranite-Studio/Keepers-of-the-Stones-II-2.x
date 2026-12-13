@@ -26,19 +26,21 @@
 
 ## 2. Подготовьте файлы
 
+Структура пакетов и их зависимости описаны в [архитектуре](docs/architecture.md). Новую стихию размещайте в `elements/ice`, общие реестры — в `registry`, управление комплектами — в `equipment`, интеграции — в `integration`.
+
 Пути в таблице указаны относительно `src/main/`.
 
 | Файл или каталог | Назначение |
 | --- | --- |
-| `java/.../item/Kots3Items.java` | Регистрация камня, оружия и четырёх частей брони. |
-| `java/.../item/Kots3Tabs.java` | Камень в творческой вкладке. |
-| `java/.../item/IceBladeItem.java` | Характеристики оружия, ПКМ и удаление оружия без камня. |
-| `java/.../item/IceArmorItem.java` | Материал, четыре части брони и очистка надетой брони без камня. |
-| `java/.../event/ElementalStoneCuriosHandler.java` | Подключение комплекта к общему управлению экипировкой. |
-| `java/.../ability/IceStoneState.java` | Состояние способности без зависимостей от Minecraft. |
-| `java/.../event/IceStoneAbilityHandler.java` | Серверная логика способности, сохранение, события и синхронизация. |
-| `java/.../network/SyncIceStatePayload.java` | Передача состояния с сервера клиенту, если нужен индикатор. |
-| `java/.../client/IceStoneOverlay.java` | Отрисовка индикатора на клиенте. |
+| `java/.../registry/Kots3Items.java` | Регистрация камня, оружия и четырёх частей брони. |
+| `java/.../registry/Kots3Tabs.java` | Камень в творческой вкладке. |
+| `java/.../elements/ice/item/IceBladeItem.java` | Характеристики оружия, ПКМ и удаление оружия без камня. |
+| `java/.../elements/ice/item/IceArmorItem.java` | Материал, четыре части брони и очистка надетой брони без камня. |
+| `java/.../equipment/ElementalStoneCuriosHandler.java` | Подключение комплекта к общему управлению экипировкой. |
+| `java/.../elements/ice/state/IceStoneState.java` | Состояние способности без зависимостей от Minecraft. |
+| `java/.../elements/ice/server/IceStoneAbilityHandler.java` | Серверная логика способности, сохранение, события и синхронизация. |
+| `java/.../elements/ice/network/SyncIceStatePayload.java` | Передача состояния с сервера клиенту, если нужен индикатор. |
+| `java/.../elements/ice/client/IceStoneOverlay.java` | Отрисовка индикатора на клиенте. |
 | `resources/data/kots/elemental_weapons/ice_blade.json` | Стадии оружия и параметры Abloom. |
 | `resources/assets/kots/` | Модели, текстуры, переводы и значки интерфейса. |
 
@@ -46,7 +48,7 @@
 
 ## 3. Зарегистрируйте предметы
 
-В [Kots3Items.java](src/main/java/com/auranite/keepersofthestonesthree/item/Kots3Items.java) объявите новые поля рядом с другими стихиями:
+В [Kots3Items.java](src/main/java/com/auranite/keepersofthestonesthree/registry/Kots3Items.java) объявите новые поля рядом с другими стихиями:
 
 ```java
 public static final DeferredItem<Item> ICE_STONE;
@@ -69,7 +71,7 @@ ICE_ARMOR_LEGGINGS = REGISTRY.register("ice_armor_leggings", IceArmorItem.Leggin
 ICE_ARMOR_BOOTS = REGISTRY.register("ice_armor_boots", IceArmorItem.Boots::new);
 ```
 
-В `displayItems` файла [Kots3Tabs.java](src/main/java/com/auranite/keepersofthestonesthree/item/Kots3Tabs.java) добавьте `tabData.accept(Kots3Items.ICE_STONE.get());`. Связанное оружие и броню игрок получает через камень; отдельно добавлять их во вкладку нужно только при таком требовании.
+В `displayItems` файла [Kots3Tabs.java](src/main/java/com/auranite/keepersofthestonesthree/registry/Kots3Tabs.java) добавьте `tabData.accept(Kots3Items.ICE_STONE.get());`. Связанное оружие и броню игрок получает через камень; отдельно добавлять их во вкладку нужно только при таком требовании.
 
 Не переименовывайте существующие ID: они используются в сохранениях, моделях, тегах и данных оружия.
 
@@ -84,7 +86,7 @@ ICE_ARMOR_BOOTS = REGISTRY.register("ice_armor_boots", IceArmorItem.Boots::new);
 
 Общий слот `stone` уже назначен игроку в `data/kots/curios/entities/` и настроен в `data/kots/curios/slots/`. Для очередной стихии используйте этот слот.
 
-В перечисление `StoneSet` файла [ElementalStoneCuriosHandler.java](src/main/java/com/auranite/keepersofthestonesthree/event/ElementalStoneCuriosHandler.java) добавьте запись, заменив завершающую точку с запятой предыдущей записи запятой:
+В перечисление `StoneSet` файла [ElementalStoneCuriosHandler.java](src/main/java/com/auranite/keepersofthestonesthree/equipment/ElementalStoneCuriosHandler.java) добавьте запись, заменив завершающую точку с запятой предыдущей записи запятой:
 
 ```java
 ICE("Kots3IceSetGranted", "Kots3IceOriginalArmor", Kots3Items.ICE_STONE, Kots3Items.ICE_BLADE,
@@ -94,13 +96,13 @@ ICE("Kots3IceSetGranted", "Kots3IceOriginalArmor", Kots3Items.ICE_STONE, Kots3It
 
 Добавьте публичные методы `hasIceSetGranted(ServerPlayer)` и `hasIceStoneEquipped(ServerPlayer)` по образцу земли. Первый читает флаг выдачи комплекта; второй проверяет реальный камень в Curios. Активность способности должна опираться на наличие камня у живого игрока вне режима наблюдателя.
 
-Добавьте оружие в `isBoundWeapon`. Общие обработчики выбрасывания, рамок и стоек, а также [SlotMixin.java](src/main/java/com/auranite/keepersofthestonesthree/mixin/SlotMixin.java) используют этот метод.
+Добавьте оружие в `isBoundWeapon`. Общие обработчики выбрасывания, рамок и стоек, а также [SlotMixin.java](src/main/java/com/auranite/keepersofthestonesthree/integration/minecraft/mixin/SlotMixin.java) используют этот метод.
 
 Запись в `StoneSet` подключает сохранение прежней брони, выдачу нового комплекта, снятие вещей, обработку дропа и клонирование. Сохраните два прохода смены стихий: сначала снять старый комплект и восстановить броню, затем выдать новый. Иначе броня прежней стихии может сохраниться как исходная.
 
 ## 5. Создайте оружие и броню
 
-Для оружия используйте [EarthHammerItem.java](src/main/java/com/auranite/keepersofthestonesthree/item/EarthHammerItem.java) или [AirRapierItem.java](src/main/java/com/auranite/keepersofthestonesthree/item/AirRapierItem.java) как пример структуры:
+Для оружия используйте [EarthHammerItem.java](src/main/java/com/auranite/keepersofthestonesthree/elements/earth/item/EarthHammerItem.java) или [AirRapierItem.java](src/main/java/com/auranite/keepersofthestonesthree/elements/wind/item/AirRapierItem.java) как пример структуры:
 
 1. Задайте характеристики через `SwordItem.createAttributes` и отдельную константу базового урона для формул способности.
 2. Если оружие не должно ломаться, удалите `DataComponents.MAX_DAMAGE` через `ModifyDefaultComponentsEvent`.
@@ -109,7 +111,7 @@ ICE("Kots3IceSetGranted", "Kots3IceOriginalArmor", Kots3Items.ICE_STONE, Kots3It
 5. Описание способности добавьте камню через переводы `ElementalStoneItem`; подсказку оружия оставьте стандартной.
 6. В `inventoryTick` удаляйте оружие без флага комплекта и соответствующего камня. Учитывайте обе руки.
 
-Для брони используйте [EarthArmorItem.java](src/main/java/com/auranite/keepersofthestonesthree/item/EarthArmorItem.java): зарегистрируйте материал `kots:ice_armor`, задайте защиту и прочность, создайте вложенные классы `Helmet`, `Chestplate`, `Leggings`, `Boots`. В `inventoryTick` очищайте только надетую часть без камня и флага комплекта. Броня в обычных слотах инвентаря не должна исчезать из-за проверки надетого комплекта.
+Для брони используйте [EarthArmorItem.java](src/main/java/com/auranite/keepersofthestonesthree/elements/earth/item/EarthArmorItem.java): зарегистрируйте материал `kots:ice_armor`, задайте защиту и прочность, создайте вложенные классы `Helmet`, `Chestplate`, `Leggings`, `Boots`. В `inventoryTick` очищайте только надетую часть без камня и флага комплекта. Броня в обычных слотах инвентаря не должна исчезать из-за проверки надетого комплекта.
 
 Общие обработчики уже накладывают на выдаваемое снаряжение проклятия привязки и утраты.
 
@@ -138,9 +140,9 @@ Abloom ведёт стадии отдельно для каждой пары а�
 
 ## 7. Разделите состояние и серверную логику
 
-В `ability/IceStoneState.java` храните очки, сроки перезарядки и подготовку. Этот класс должен содержать правила переходов без `Player`, мира, сети и Minecraft NBT. Примеры: [EarthStoneState.java](src/main/java/com/auranite/keepersofthestonesthree/ability/EarthStoneState.java) и [FireStoneState.java](src/main/java/com/auranite/keepersofthestonesthree/ability/FireStoneState.java).
+В `elements/ice/state/IceStoneState.java` храните очки, сроки перезарядки и подготовку. Этот класс должен содержать правила переходов без `Player`, мира, сети и Minecraft NBT. Примеры: [EarthStoneState.java](src/main/java/com/auranite/keepersofthestonesthree/elements/earth/state/EarthStoneState.java) и [FireStoneState.java](src/main/java/com/auranite/keepersofthestonesthree/elements/fire/state/FireStoneState.java).
 
-В `event/IceStoneAbilityHandler.java` реализуйте:
+В `elements/ice/server/IceStoneAbilityHandler.java` реализуйте:
 
 - Проверку живого `ServerPlayer`, режима наблюдателя и камня в Curios.
 - Начисление ресурса по подтверждённым событиям, оплату способности и её серверное выполнение.
@@ -151,10 +153,10 @@ Abloom ведёт стадии отдельно для каждой пары а�
 
 Сроки считайте в тиках общего серверного времени, как в существующих обработчиках: `player.server.overworld().getGameTime()`. Одна секунда — 20 тиков. Для прибавки 20% к процентному атрибуту Abloom используйте `0.20`; учитывайте назначение самого атрибута и выбранную операцию модификатора.
 
-Обработчик подключите один раз в конструкторе [KeepersOfTheStonesIIIMod.java](src/main/java/com/auranite/keepersofthestonesthree/KeepersOfTheStonesIIIMod.java):
+Обработчик подключите один раз в [StoneEventHandlers.register](src/main/java/com/auranite/keepersofthestonesthree/bootstrap/StoneEventHandlers.java):
 
 ```java
-NeoForge.EVENT_BUS.register(new IceStoneAbilityHandler());
+gameEventBus.register(new IceStoneAbilityHandler());
 ```
 
 Регистрацию предметов, эффектов, сетевых сообщений и клиентских слоёв выполняйте через шину мода по существующим примерам. Не регистрируйте один обработчик одновременно вручную и через автоматическую подписку.
@@ -174,7 +176,7 @@ ElementDamageHandler.dealElementDamage(target, ElementType.ICE,
 
 Если ресурс зависит от критического попадания, используйте фактический результат Abloom и подтверждённый положительный урон в `LivingDamageEvent.Post`. Критический бросок до отменённого или нулевого урона не подтверждает успешное попадание.
 
-В Abloom beta.40 нет публичного события резонанса. Существующие mixin-классы огня, ветра, земли, воды и эфира показывают подключение к обычному и разбитому путям резонанса. Если нужны такие подключения, добавьте новый класс в `mixin/` и [kots.mixins.json](src/main/resources/kots.mixins.json). У внутренних классов Abloom используется `remap = false`; при обновлении зависимости перепроверьте сигнатуры. Эфир показывает подготовку по ПКМ и перевод самого попадания в расколотый резонанс с сохранением RP и обнулением энергии только после фактического урона, без начисления энергии за само срабатывание.
+В Abloom beta.40 нет публичного события резонанса. Существующие mixin-классы огня, ветра, земли, воды и эфира показывают подключение к обычному и разбитому путям резонанса. Если нужны такие подключения, добавьте новый класс в `integration/abloom/mixin/ice/` и [kots.mixins.json](src/main/resources/kots.mixins.json) с относительным именем `abloom.mixin.ice.IceResonanceMixin`. У внутренних классов Abloom используется `remap = false`; при обновлении зависимости перепроверьте сигнатуры. Эфир показывает подготовку по ПКМ и перевод самого попадания в расколотый резонанс с сохранением RP и обнулением энергии только после фактического урона, без начисления энергии за само срабатывание.
 
 У прямого API beta.40 есть особенность чтения сопротивления атакующего. Существующие `FlameTongueResistanceMixin`, `WindGustResistanceMixin` и `EarthquakeResistanceMixin` исправляют расчёт только внутри контекста соответствующей способности. Для новой стихии проверьте сопротивление цели и ограничьте аналогичную поправку собственной способностью. Контексты вложенного урона всегда восстанавливайте в `finally`.
 
@@ -202,17 +204,17 @@ ElementDamageHandler.dealElementDamage(target, ElementType.ICE,
 
 ## 10. Синхронизируйте индикатор
 
-Если нужен интерфейс, создайте `SyncIceStatePayload` по образцу [SyncCrushingPayload.java](src/main/java/com/auranite/keepersofthestonesthree/network/SyncCrushingPayload.java). Используйте собственный ID `kots:sync_ice_state`, согласованный порядок записи и чтения полей и клиентские ключи `Kots3ClientIce*`.
+Если нужен интерфейс, создайте `SyncIceStatePayload` по образцу [SyncCrushingPayload.java](src/main/java/com/auranite/keepersofthestonesthree/elements/earth/network/SyncCrushingPayload.java). Используйте собственный ID `kots:sync_ice_state`, согласованный порядок записи и чтения полей и клиентские ключи `Kots3ClientIce*`.
 
-Зарегистрируйте пакет через `registrar.playToClient(...)` в `registerNetworking`. В обработчике обновляйте клиентские данные через `context.enqueueWork`. Клиентская копия нужна для отображения; очки и разрешение способности определяет сервер.
+Зарегистрируйте пакет через `registrar.playToClient(...)` в `network/StoneNetworking.register`. В обработчике обновляйте клиентские данные через `context.enqueueWork`. Клиентская копия нужна для отображения; очки и разрешение способности определяет сервер.
 
-Клиентский слой вынесите в `client/IceStoneOverlay.java` с ограничением `Dist.CLIENT` и регистрацией через `RegisterGuiLayersEvent`. За основу можно взять [CrushingOverlay.java](src/main/java/com/auranite/keepersofthestonesthree/client/CrushingOverlay.java). Учитывайте скрытый интерфейс, смерть, режим наблюдателя, наличие оружия и активного камня.
+Клиентский слой вынесите в `elements/ice/client/IceStoneOverlay.java` с ограничением `Dist.CLIENT` и регистрацией через `RegisterGuiLayersEvent`. За основу можно взять [CrushingOverlay.java](src/main/java/com/auranite/keepersofthestonesthree/elements/earth/client/CrushingOverlay.java). Учитывайте скрытый интерфейс, смерть, режим наблюдателя, наличие оружия и активного камня.
 
 Прозрачность должна быть в PNG. Для индикатора по образцу земли используйте отдельные серое, цветное и подготовленное состояния без фона, текста и чисел. Число стаков и сообщения над хотбаром добавляйте только при соответствующем требовании к новой стихии.
 
 ## 11. Проверьте реализацию
 
-Для правил очков, оплаты, отмены и таймеров добавьте проверки в `src/test/java/com/auranite/keepersofthestonesthree/ability/IceStoneStateTest.java`. Игровые проверки разместите в `src/gameTest/java/com/auranite/keepersofthestonesthree/IceStoneGameTests.java`, используя существующие примеры и шаблон `kots:empty`.
+Для правил очков, оплаты, отмены и таймеров добавьте проверки в `src/test/java/com/auranite/keepersofthestonesthree/elements/ice/state/IceStoneStateTest.java`. Игровые проверки разместите в `src/gameTest/java/com/auranite/keepersofthestonesthree/IceStoneGameTests.java`, используя существующие примеры и шаблон `kots:empty`.
 
 Минимальные сценарии:
 
