@@ -4,6 +4,7 @@ import com.auranite.keepersofthestonesthree.dungeon.DungeonEntities;
 import com.auranite.keepersofthestonesthree.materials.MaterialItem;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
@@ -21,6 +22,21 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 
 public final class CursedKeeperEntity extends DungeonBoss {
+    private static final EntityDimensions HOVERING = EntityDimensions.scalable(1.1F, 2.8F).withEyeHeight(2.45F);
+
+    @Override
+    protected EntityDimensions getDefaultDimensions(Pose pose) {
+        int action = entityData.get(MOTION);
+        if (action == Motion.HOVER.ordinal() || action == Motion.SUMMON.ordinal()) return HOVERING;
+        return super.getDefaultDimensions(pose);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (MOTION.equals(key)) refreshDimensions();
+    }
+
     private enum Spell {
         FIRE(Motion.FIRE, 70), WIND(Motion.WIND, 344), EARTH(Motion.EARTH, 80), WATER(Motion.WATER, 90);
 
@@ -86,7 +102,7 @@ public final class CursedKeeperEntity extends DungeonBoss {
             }
             case EARTH -> { if (attackTick == 60) raiseSpikes(); }
             case WATER -> {
-                if (attackTick == 70) addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 6, false, false));
+                if (attackTick == 70) addEffect(new MobEffectInstance(MobEffects.REGENERATION, 50, 6, false, false));
             }
         }
         if (attackTick >= spell.duration) {

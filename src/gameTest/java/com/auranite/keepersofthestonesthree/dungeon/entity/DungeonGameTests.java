@@ -1,5 +1,8 @@
 package com.auranite.keepersofthestonesthree.dungeon.entity;
 
+import com.auranite.abloom.util.ElementResistanceManager;
+import com.auranite.abloom.util.ElementResistanceManager.Resistance;
+import com.auranite.abloom.util.ElementType;
 import com.auranite.keepersofthestonesthree.dungeon.DungeonEntities;
 import com.auranite.keepersofthestonesthree.registry.Kots3Blocks;
 import com.auranite.keepersofthestonesthree.registry.Kots3Effects;
@@ -21,6 +24,43 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("kots")
 @PrefixGameTestTemplate(false)
 public class DungeonGameTests {
+    @GameTest(template = "empty", batch = "dungeons")
+    public static void keeperWaterHealing(GameTestHelper helper) {
+        var keeper = helper.spawn(DungeonEntities.CURSED_KEEPER.get(), 1, 1, 1);
+        var state = new CompoundTag();
+        keeper.addAdditionalSaveData(state);
+        state.putBoolean("Grounded", true);
+        state.putString("Spell", "WATER");
+        state.putInt("AttackTick", 69);
+        keeper.readAdditionalSaveData(state);
+        keeper.setHealth(400);
+        keeper.customServerAiStep();
+        keeper.setNoAi(true);
+        helper.runAfterDelay(55, () -> {
+            helper.assertValueEqual(keeper.getHealth(), 450F, "Healing from one water spell");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", batch = "dungeons")
+    public static void dungeonResistanceTagsLoadInAbloom(GameTestHelper helper) {
+        var golem = DungeonEntities.ENERGIUM_GOLEM.get();
+        for (EntityType<?> mob : java.util.List.of(DungeonEntities.CURSED_KEEPER.get(),
+                DungeonEntities.CURSED_KNIGHT.get(), DungeonEntities.CURSED_SQUIRE.get(), golem)) {
+            for (ElementType element : ElementType.values()) {
+                Resistance expected = switch (element) {
+                    case PHYSICAL -> Resistance.WEAKNESS;
+                    case ENERGY -> mob == golem ? Resistance.ZERO : Resistance.WEAKNESS;
+                    case WIND, WATER, FIRE -> mob == golem ? Resistance.HALF_RESIST : Resistance.ZERO;
+                    default -> Resistance.ZERO;
+                };
+                helper.assertValueEqual(ElementResistanceManager.getResistance(mob, element), expected,
+                        mob.getDescriptionId() + " / " + element);
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "dungeons")
     public static void squireBitesOnceAtCloseRange(GameTestHelper helper) {
         var guard = helper.spawn(DungeonEntities.CURSED_SQUIRE.get(), 2, 1, 2);
@@ -132,17 +172,26 @@ public class DungeonGameTests {
         var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         var hit = keeper.damageSources().playerAttack(player);
         helper.assertFalse(keeper.hurt(hit, 10), "immune before landing");
+        float standingHeight = keeper.getBbHeight();
+        keeper.attackTick = 81;
+        keeper.customServerAiStep();
+        helper.assertTrue(keeper.getEyeHeight() > standingHeight && keeper.getBbHeight() > keeper.getEyeHeight(), "Hovering head");
+        keeper.attackTick = 138;
+        keeper.customServerAiStep();
+        helper.assertTrue(keeper.getEyeHeight() > standingHeight, "Summoning while hovering");
         keeper.attackTick = 176;
         var state = new CompoundTag();
         keeper.addAdditionalSaveData(state);
         keeper.attackTick = 0;
         keeper.readAdditionalSaveData(state);
+        helper.assertTrue(keeper.getEyeHeight() > standingHeight, "Hover restored");
         keeper.customServerAiStep();
         helper.assertValueEqual(helper.getLevel().getEntities(DungeonEntities.CURSED_KNIGHT.get(),
                 keeper.getBoundingBox().inflate(2), e -> true).size(), 1, "knight after reload");
         keeper.attackTick = 2195;
         keeper.customServerAiStep();
         helper.assertTrue(keeper.hurt(hit, 10), "vulnerable on landing");
+        helper.assertValueEqual(keeper.getBbHeight(), standingHeight, "Standing hitbox restored");
         helper.succeed();
     }
 

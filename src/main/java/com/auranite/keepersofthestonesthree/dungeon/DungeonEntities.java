@@ -17,18 +17,18 @@ public final class DungeonEntities {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> CORE = PARTICLES.register(
             "energium_golem_core_attack_particle", () -> new SimpleParticleType(false));
     public static final DeferredHolder<EntityType<?>, EntityType<CursedKeeperEntity>> CURSED_KEEPER =
-            mob("cursed_keeper", CursedKeeperEntity::new, MobCategory.MONSTER, 0.6F, 1.8F, 256);
+            mob("cursed_keeper", CursedKeeperEntity::new, MobCategory.MONSTER, 0.9F, 2.1F, 1.8F, 256);
     public static final DeferredHolder<EntityType<?>, EntityType<EnergiumGolemEntity>> ENERGIUM_GOLEM =
-            mob("energium_golem", EnergiumGolemEntity::new, MobCategory.MONSTER, 2.25F, 2, 128);
+            mob("energium_golem", EnergiumGolemEntity::new, MobCategory.MONSTER, 3.25F, 4.07F, 3.6F, 128);
     public static final DeferredHolder<EntityType<?>, EntityType<CursedKnightEntity>> CURSED_KNIGHT =
-            mob("cursed_knight", CursedKnightEntity::new, MobCategory.AMBIENT, 1, 2, 64);
+            mob("cursed_knight", CursedKnightEntity::new, MobCategory.AMBIENT, 1.5F, 2.7F, 2.3F, 64);
     public static final DeferredHolder<EntityType<?>, EntityType<CursedSquireEntity>> CURSED_SQUIRE =
-            mob("cursed_squire", CursedSquireEntity::new, MobCategory.AMBIENT, 1, 1, 32);
+            mob("cursed_squire", CursedSquireEntity::new, MobCategory.AMBIENT, 1, 1.72F, 1.35F, 32);
 
     private static <T extends Mob> DeferredHolder<EntityType<?>, EntityType<T>> mob(String name,
-            EntityType.EntityFactory<T> factory, MobCategory category, float width, float height, int tracking) {
+            EntityType.EntityFactory<T> factory, MobCategory category, float width, float height, float eyes, int tracking) {
         return TYPES.register(name, () -> EntityType.Builder.of(factory, category).fireImmune().sized(width, height)
-                .setTrackingRange(tracking).setUpdateInterval(3).setShouldReceiveVelocityUpdates(true).build("kots:" + name));
+                .eyeHeight(eyes).setTrackingRange(tracking).setUpdateInterval(3).setShouldReceiveVelocityUpdates(true).build("kots:" + name));
     }
 
     public static void register(IEventBus bus) {

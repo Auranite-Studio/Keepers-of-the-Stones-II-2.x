@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "kots:cursed_keeper",
+    "kots:cursed_knight",
+    "kots:cursed_squire",
+    "kots:energium_golem"
+  ]
+}

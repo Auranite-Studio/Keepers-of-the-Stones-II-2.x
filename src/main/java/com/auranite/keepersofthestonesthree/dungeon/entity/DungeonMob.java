@@ -28,7 +28,7 @@ public abstract class DungeonMob extends Monster {
         IDLE, WALK, RUN, DEATH, BITE, SLAM, CORE, DORMANT, AWAKEN, HOVER, SUMMON, FALL, FIRE, WIND, EARTH, WATER
     }
 
-    private static final EntityDataAccessor<Integer> MOTION = SynchedEntityData.defineId(DungeonMob.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> MOTION = SynchedEntityData.defineId(DungeonMob.class, EntityDataSerializers.INT);
     public final AnimationState animation = new AnimationState();
     private Motion lastMotion;
     private int patience;
