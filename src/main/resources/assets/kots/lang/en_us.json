@@ -1,4 +1,12 @@
 {
+  "entity.kots.cursed_lamplighter": "Cursed Lamplighter",
+  "item.kots.cursed_lamplighter_spawn_egg": "Cursed Lamplighter Spawn Egg",
+  "entity.kots.wandering_bell": "Wandering Bell",
+  "item.kots.wandering_bell_spawn_egg": "Wandering Bell Spawn Egg",
+  "entity.kots.cursed_standard_bearer": "Cursed Standard Bearer",
+  "item.kots.cursed_standard_bearer_spawn_egg": "Cursed Standard Bearer Spawn Egg",
+  "entity.kots.cursed_hound": "Cursed Hound",
+  "item.kots.cursed_hound_spawn_egg": "Cursed Hound Spawn Egg",
   "enchantment.kots.revenge": "Revenge",
   "enchantment.kots.isolation": "Isolation",
   "item.kots.cursed_keeper_spawn_egg": "Cursed Keeper Spawn Egg",

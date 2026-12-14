@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "kots:cursed_plains",
+  "spawners": [
+    { "type": "kots:cursed_lamplighter", "weight": 5, "minCount": 1, "maxCount": 1 },
+    { "type": "kots:cursed_hound", "weight": 2, "minCount": 1, "maxCount": 1 }
+  ]
+}

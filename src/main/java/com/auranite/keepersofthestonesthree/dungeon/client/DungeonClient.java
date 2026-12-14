@@ -4,6 +4,7 @@ import com.auranite.keepersofthestonesthree.dungeon.DungeonEntities;
 import com.auranite.keepersofthestonesthree.dungeon.client.model.*;
 import com.auranite.keepersofthestonesthree.dungeon.client.model.animations.*;
 import com.auranite.keepersofthestonesthree.dungeon.entity.DungeonMob.Motion;
+import com.auranite.keepersofthestonesthree.dungeon.entity.WatchMob.Pose;
 import net.minecraft.client.animation.AnimationDefinition;
 import java.util.Map;
 import static java.util.Map.entry;
@@ -45,6 +46,10 @@ public final class DungeonClient {
 
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(DuskHoundModel.LAYER, DuskHoundModel::createBodyLayer);
+        event.registerLayerDefinition(DuskStandardBearerModel.LAYER, DuskStandardBearerModel::createBodyLayer);
+        event.registerLayerDefinition(DuskBellModel.LAYER, DuskBellModel::createBodyLayer);
+        event.registerLayerDefinition(DuskLamplighterModel.LAYER, DuskLamplighterModel::createBodyLayer);
         event.registerLayerDefinition(CursedKeeperModel.LAYER, CursedKeeperModel::createBodyLayer);
         event.registerLayerDefinition(EnergiumGolemModel.LAYER, EnergiumGolemModel::createBodyLayer);
         event.registerLayerDefinition(CursedKnightModel.LAYER, CursedKnightModel::createBodyLayer);
@@ -53,6 +58,25 @@ public final class DungeonClient {
 
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(DungeonEntities.CURSED_HOUND.get(), context ->
+                new WatchRenderer<>(context, DuskHoundModel.LAYER, 0.55F, Map.of(
+                        Pose.IDLE, DuskHoundAnimations.idle, Pose.WALK, DuskHoundAnimations.walk,
+                        Pose.RUN, DuskHoundAnimations.run, Pose.SNIFF, DuskHoundAnimations.sniff,
+                        Pose.CROUCH, DuskHoundAnimations.crouch, Pose.POUNCE, DuskHoundAnimations.pounce,
+                        Pose.SLIDE, DuskHoundAnimations.slide)));
+        event.registerEntityRenderer(DungeonEntities.CURSED_STANDARD_BEARER.get(), context ->
+                new WatchRenderer<>(context, DuskStandardBearerModel.LAYER, 0.55F, Map.of(
+                        Pose.IDLE, DuskStandardBearerAnimations.idle, Pose.WALK, DuskStandardBearerAnimations.walk,
+                        Pose.RUN, DuskStandardBearerAnimations.run, Pose.PLANT, DuskStandardBearerAnimations.plant,
+                        Pose.RALLY, DuskStandardBearerAnimations.rally, Pose.FOLD, DuskStandardBearerAnimations.fold)));
+        event.registerEntityRenderer(DungeonEntities.WANDERING_BELL.get(), context ->
+                new WatchRenderer<>(context, DuskBellModel.LAYER, 0.45F, Map.of(Pose.IDLE, DuskBellAnimations.idle,
+                        Pose.SWING, DuskBellAnimations.swing, Pose.RING, DuskBellAnimations.ring)));
+        event.registerEntityRenderer(DungeonEntities.CURSED_LAMPLIGHTER.get(), context ->
+                new WatchRenderer<>(context, DuskLamplighterModel.LAYER, 0.45F, Map.of(
+                        Pose.IDLE, DuskLamplighterAnimations.idle, Pose.WALK, DuskLamplighterAnimations.walk,
+                        Pose.INSPECT, DuskLamplighterAnimations.inspect, Pose.REFUSE, DuskLamplighterAnimations.refuse,
+                        Pose.DUCK, DuskLamplighterAnimations.duck, Pose.STRIKE, DuskLamplighterAnimations.strike)));
         event.registerEntityRenderer(DungeonEntities.CURSED_KEEPER.get(), context ->
                 new DungeonRenderer<>(context, CursedKeeperModel.LAYER, 0.5F, keeperClips()));
         event.registerEntityRenderer(DungeonEntities.ENERGIUM_GOLEM.get(), context ->

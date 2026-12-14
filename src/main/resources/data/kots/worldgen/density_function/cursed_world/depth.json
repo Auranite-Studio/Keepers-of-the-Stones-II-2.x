@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:add",
+  "argument1": "minecraft:overworld/depth",
+  "argument2": {
+    "type": "minecraft:y_clamped_gradient",
+    "from_y": -62,
+    "to_y": 194,
+    "from_value": 1,
+    "to_value": -1
+  }
+}

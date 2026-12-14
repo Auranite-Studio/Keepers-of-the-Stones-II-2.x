@@ -1,4 +1,12 @@
 {
+  "entity.kots.cursed_lamplighter": "Проклятый фонарщик",
+  "item.kots.cursed_lamplighter_spawn_egg": "Яйцо призыва проклятого фонарщика",
+  "entity.kots.wandering_bell": "Блуждающий набат",
+  "item.kots.wandering_bell_spawn_egg": "Яйцо призыва блуждающего набата",
+  "entity.kots.cursed_standard_bearer": "Проклятый знаменосец",
+  "item.kots.cursed_standard_bearer_spawn_egg": "Яйцо призыва проклятого знаменосца",
+  "entity.kots.cursed_hound": "Проклятая гончая",
+  "item.kots.cursed_hound_spawn_egg": "Яйцо призыва проклятой гончей",
   "enchantment.kots.revenge": "Возмездие",
   "enchantment.kots.isolation": "Изоляция",
   "item.kots.cursed_keeper_spawn_egg": "Яйцо призыва проклятого хранителя",

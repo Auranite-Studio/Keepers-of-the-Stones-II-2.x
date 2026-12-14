@@ -46,7 +46,9 @@ public class DungeonGameTests {
     public static void dungeonResistanceTagsLoadInAbloom(GameTestHelper helper) {
         var golem = DungeonEntities.ENERGIUM_GOLEM.get();
         for (EntityType<?> mob : java.util.List.of(DungeonEntities.CURSED_KEEPER.get(),
-                DungeonEntities.CURSED_KNIGHT.get(), DungeonEntities.CURSED_SQUIRE.get(), golem)) {
+                DungeonEntities.CURSED_KNIGHT.get(), DungeonEntities.CURSED_SQUIRE.get(),
+                DungeonEntities.CURSED_HOUND.get(), DungeonEntities.CURSED_STANDARD_BEARER.get(),
+                DungeonEntities.WANDERING_BELL.get(), DungeonEntities.CURSED_LAMPLIGHTER.get(), golem)) {
             for (ElementType element : ElementType.values()) {
                 Resistance expected = switch (element) {
                     case PHYSICAL -> Resistance.WEAKNESS;

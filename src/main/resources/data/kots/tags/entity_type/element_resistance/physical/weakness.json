@@ -4,6 +4,10 @@
     "kots:cursed_keeper",
     "kots:cursed_knight",
     "kots:cursed_squire",
+    "kots:cursed_hound",
+    "kots:cursed_standard_bearer",
+    "kots:wandering_bell",
+    "kots:cursed_lamplighter",
     "kots:energium_golem"
   ]
 }

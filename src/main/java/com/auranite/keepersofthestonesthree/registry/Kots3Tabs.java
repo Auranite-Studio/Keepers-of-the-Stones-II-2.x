@@ -45,7 +45,8 @@ public final class Kots3Tabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MOBS = REGISTRY.register("mobs",
             () -> tab("mobs", "energium_golem_spawn_egg").withTabsBefore(ITEMS.getId()).displayItems((parameters, output) ->
                     add(output, "energium_golem_spawn_egg", "cursed_knight_spawn_egg", "cursed_squire_spawn_egg",
-                            "cursed_keeper_spawn_egg")).build());
+                            "cursed_keeper_spawn_egg", "cursed_hound_spawn_egg", "cursed_standard_bearer_spawn_egg",
+                            "wandering_bell_spawn_egg", "cursed_lamplighter_spawn_egg")).build());
 
     private static CreativeModeTab.Builder tab(String name, String icon) {
         return CreativeModeTab.builder().title(Component.translatable("item_group." + MODID + "." + name))

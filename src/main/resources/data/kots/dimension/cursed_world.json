@@ -8,26 +8,11 @@
         {
           "biome": "kots:cursed_forest",
           "parameters": {
-            "temperature": [
-              -0.45,
-              0.2
-            ],
-            "humidity": [
-              -0.1,
-              0.1
-            ],
-            "continentalness": [
-              -0.11,
-              0.3
-            ],
-            "weirdness": [
-              -1,
-              -0.9333
-            ],
-            "erosion": [
-              -0.7799,
-              -0.375
-            ],
+            "temperature": [-1, 1],
+            "humidity": [0, 1],
+            "continentalness": [-1, 1],
+            "weirdness": [-1, 1],
+            "erosion": [-1, 1],
             "depth": 0,
             "offset": 0
           }
@@ -35,26 +20,11 @@
         {
           "biome": "kots:cursed_plains",
           "parameters": {
-            "temperature": [
-              -0.15,
-              0.2
-            ],
-            "humidity": [
-              -1,
-              -0.35
-            ],
-            "continentalness": [
-              -0.11,
-              0.3
-            ],
-            "weirdness": [
-              -1,
-              -0.9333
-            ],
-            "erosion": [
-              -0.7799,
-              -0.375
-            ],
+            "temperature": [-1, 1],
+            "humidity": [-1, 0],
+            "continentalness": [-1, 1],
+            "weirdness": [-1, 1],
+            "erosion": [-1, 1],
             "depth": 0,
             "offset": 0
           }
@@ -129,7 +99,7 @@
         },
         "continents": "minecraft:overworld/continents",
         "erosion": "minecraft:overworld/erosion",
-        "depth": "minecraft:overworld/depth",
+        "depth": "kots:cursed_world/depth",
         "ridges": "minecraft:overworld/ridges",
         "initial_density_without_jaggedness": {
           "type": "minecraft:add",
@@ -173,7 +143,7 @@
                             "type": "minecraft:quarter_negative",
                             "argument": {
                               "type": "minecraft:mul",
-                              "argument1": "minecraft:overworld/depth",
+                              "argument1": "kots:cursed_world/depth",
                               "argument2": {
                                 "type": "minecraft:cache_2d",
                                 "argument": "minecraft:overworld/factor"
@@ -234,12 +204,12 @@
                               "argument1": 0.078125,
                               "argument2": {
                                 "type": "minecraft:range_choice",
-                                "input": "minecraft:overworld/sloped_cheese",
+                            "input": "kots:cursed_world/sloped_cheese",
                                 "min_inclusive": -1000000,
                                 "max_exclusive": 1.5625,
                                 "when_in_range": {
                                   "type": "minecraft:min",
-                                  "argument1": "minecraft:overworld/sloped_cheese",
+                              "argument1": "kots:cursed_world/sloped_cheese",
                                   "argument2": {
                                     "type": "minecraft:mul",
                                     "argument1": 5,
@@ -292,7 +262,7 @@
                                               "argument2": {
                                                 "type": "minecraft:mul",
                                                 "argument1": -0.64,
-                                                "argument2": "minecraft:overworld/sloped_cheese"
+                                                "argument2": "kots:cursed_world/sloped_cheese"
                                               }
                                             },
                                             "min": 0,

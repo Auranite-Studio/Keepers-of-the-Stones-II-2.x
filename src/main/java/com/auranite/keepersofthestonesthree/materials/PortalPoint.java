@@ -25,7 +25,7 @@ import java.util.Set;
 
 public final class PortalPoint extends Block {
     private static final String RETURN_PORTAL = "Kots3ReturnPortal";
-    static final ResourceKey<Level> CURSED = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("kots:cursed_world"));
+    public static final ResourceKey<Level> CURSED = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("kots:cursed_world"));
 
     public PortalPoint(Properties properties) {
         super(properties);

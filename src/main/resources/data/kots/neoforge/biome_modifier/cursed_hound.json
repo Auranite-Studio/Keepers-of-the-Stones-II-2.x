@@ -1,0 +1,5 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "kots:cursed_forest",
+  "spawners": { "type": "kots:cursed_hound", "weight": 12, "minCount": 1, "maxCount": 2 }
+}

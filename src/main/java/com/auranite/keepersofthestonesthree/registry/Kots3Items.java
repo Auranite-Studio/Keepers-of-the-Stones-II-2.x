@@ -121,6 +121,10 @@ public class Kots3Items {
         material("cursed_keeper_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.CURSED_KEEPER, -9216650, -7256744, new Item.Properties()));
         material("cursed_knight_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.CURSED_KNIGHT, -11447452, -9817013, new Item.Properties()));
         material("cursed_squire_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.CURSED_SQUIRE, -11447452, -9817013, new Item.Properties()));
+        material("cursed_hound_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.CURSED_HOUND, 0x252434, 0x8588A2, new Item.Properties()));
+        material("cursed_standard_bearer_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.CURSED_STANDARD_BEARER, 0x56566B, 0x902F49, new Item.Properties()));
+        material("wandering_bell_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.WANDERING_BELL, 0x414052, 0xFFAECB, new Item.Properties()));
+        material("cursed_lamplighter_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.CURSED_LAMPLIGHTER, 0x902F49, 0xFFD4E5, new Item.Properties()));
         material("energium_golem_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.ENERGIUM_GOLEM, -2242726, -8337805, new Item.Properties()));
         for (var block : Kots3Blocks.REGISTRY.getEntries()) {
             if (block != Kots3Blocks.CURSED_PORTAL) {

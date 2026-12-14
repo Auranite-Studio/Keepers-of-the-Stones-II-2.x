@@ -101,6 +101,7 @@ public abstract class DungeonMob extends Monster {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        StandardBearer.updateProtection(this);
         for (Entity vehicle : level().getEntities(this, AABB.ofSize(position(), 1, 1, 1),
                 e -> e instanceof Boat || e instanceof Minecart)) vehicle.hurt(damageSources().generic(), 1000);
 
