@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "kots:cursed_forest",
+  "features": "kots:freaking_parsnip_block",
+  "step": "vegetal_decoration"
+}

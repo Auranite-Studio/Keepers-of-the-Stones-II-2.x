@@ -16,10 +16,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 public final class PortalPoint extends Block {
+    private static final String RETURN_PORTAL = "Kots3ReturnPortal";
     static final ResourceKey<Level> CURSED = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("kots:cursed_world"));
 
     public PortalPoint(Properties properties) {
@@ -81,7 +86,7 @@ public final class PortalPoint extends Block {
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (!(entity instanceof ServerPlayer player)) return;
+        if (!(entity instanceof ServerPlayer player) || player.level() != level) return;
         if (player.isOnPortalCooldown()) {
             player.setPortalCooldown();
             return;
@@ -89,29 +94,54 @@ public final class PortalPoint extends Block {
         ServerLevel target = player.server.getLevel(level.dimension() == CURSED ? Level.OVERWORLD : CURSED);
         if (target == null) return;
         var data = player.getPersistentData();
-        BlockPos destination;
-        if (target.dimension() == Level.OVERWORLD && data.contains("Kots3ReturnPortal")) {
-            destination = BlockPos.of(data.getLong("Kots3ReturnPortal"));
-            if (!target.getBlockState(destination).is(this)) destination = target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, destination);
-        } else {
-            if (target.dimension() == CURSED) data.putLong("Kots3ReturnPortal", pos.asLong());
-            destination = arrival(target, pos);
-        }
+        boolean returning = target.dimension() == Level.OVERWORLD && data.contains(RETURN_PORTAL);
+        BlockPos anchor = returning ? BlockPos.of(data.getLong(RETURN_PORTAL)) : pos;
+        Optional<BlockPos> destination = returning && safePortal(target, anchor)
+                ? Optional.of(anchor) : arrival(target, anchor);
         player.setPortalCooldown();
-        player.teleportTo(target, destination.getX() + 0.5, destination.getY(), destination.getZ() + 0.5, player.getYRot(), player.getXRot());
+        if (destination.isEmpty()) return;
+        if (target.dimension() == CURSED) data.putLong(RETURN_PORTAL, pos.asLong());
+        teleport(player, target, destination.get());
     }
 
-    private BlockPos arrival(ServerLevel target, BlockPos pos) {
-        BlockPos surface = target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos);
+    public static void recoverBelowWorld(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.level().dimension() != CURSED
+                || player.getY() >= player.level().getMinBuildHeight() || !player.getPersistentData().contains(RETURN_PORTAL)) return;
+        var level = player.serverLevel();
+        var portal = Kots3Blocks.CURSED_PORTAL.get();
+        portal.arrival(level, player.blockPosition()).ifPresent(pos -> {
+            player.setPortalCooldown();
+            teleport(player, level, pos);
+        });
+    }
+
+    private static void teleport(ServerPlayer player, ServerLevel target, BlockPos destination) {
+        player.setDeltaMovement(Vec3.ZERO);
+        player.resetFallDistance();
+        player.teleportTo(target, destination.getX() + 0.5, destination.getY(), destination.getZ() + 0.5,
+                Set.of(), player.getYRot(), player.getXRot());
+    }
+
+    private boolean safePortal(ServerLevel level, BlockPos feet) {
+        return level.getWorldBorder().isWithinBounds(feet) && level.getBlockState(feet).is(this)
+                && level.getBlockState(feet.above()).is(this) && level.getBlockState(feet.below()).is(Blocks.OBSIDIAN);
+    }
+
+    Optional<BlockPos> arrival(ServerLevel target, BlockPos pos) {
+        if (!target.getWorldBorder().isWithinBounds(pos)) return Optional.empty();
+        // Level.getHeight returns minBuildHeight for unloaded chunks. Read the completed chunk directly.
+        var chunk = target.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+        int top = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX() & 15, pos.getZ() & 15);
+        BlockPos surface = new BlockPos(pos.getX(), top < target.getMinBuildHeight() ? target.getSeaLevel() : top + 1, pos.getZ());
         for (BlockPos nearby : BlockPos.betweenClosed(surface.offset(-4, -6, -4), surface.offset(4, 6, 4))) {
-            if (target.getBlockState(nearby).is(this)) return nearby.immutable();
+            if (safePortal(target, nearby)) return Optional.of(nearby.immutable());
         }
         for (int offset = 1; offset <= 16; offset++) {
             BlockPos start = surface.above(offset);
             if (start.getY() + 3 >= target.getMaxBuildHeight()) break;
             boolean clear = true;
             for (BlockPos point : BlockPos.betweenClosed(start.offset(-1, -1, -1), start.offset(2, 3, 1))) {
-                if (!target.isEmptyBlock(point)) {
+                if (!target.getWorldBorder().isWithinBounds(point) || !target.isEmptyBlock(point)) {
                     clear = false;
                     break;
                 }
@@ -126,8 +156,8 @@ public final class PortalPoint extends Block {
             for (int x = 0; x < 2; x++) {
                 for (int y = 0; y < 3; y++) target.setBlock(start.offset(x, y, 0), defaultBlockState(), UPDATE_CLIENTS);
             }
-            return start;
+            if (safePortal(target, start)) return Optional.of(start);
         }
-        return surface;
+        return Optional.empty();
     }
 }

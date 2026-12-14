@@ -1,5 +1,7 @@
 package com.auranite.keepersofthestonesthree.materials;
 
+import com.auranite.keepersofthestonesthree.dungeon.entity.DungeonRewards;
+
 import com.auranite.keepersofthestonesthree.registry.Kots3Blocks;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import net.minecraft.core.BlockPos;
@@ -49,6 +51,7 @@ public final class DeviceEntity extends BlockEntity {
         CompoundTag data = player.getPersistentData();
         if (!data.contains(Player.PERSISTED_NBT_TAG)) data.put(Player.PERSISTED_NBT_TAG, new CompoundTag());
         CompoundTag persistent = data.getCompound(Player.PERSISTED_NBT_TAG);
+        if (!persistent.getBoolean(DungeonRewards.BOX_UNLOCKED)) return;
         if (level.getGameRules().getBoolean(Kots3Blocks.ONE_PLAYER_LIMIT_STONES) && persistent.getBoolean("Kots3StoneChosen")) return;
         SimpleContainer choices = new SimpleContainer(5);
         for (int i = 0; i < 5; i++) choices.setItem(i, new ItemStack(item(Kots3Items.ELEMENTS.get(i) + "_stone")));
@@ -59,6 +62,7 @@ public final class DeviceEntity extends BlockEntity {
             public void clicked(int slot, int button, net.minecraft.world.inventory.ClickType type, Player user) {
                 if (selected || slot < 0 || slot >= 5 || !Container.stillValidBlockEntity(DeviceEntity.this, user)) return;
                 selected = true;
+                persistent.remove(DungeonRewards.BOX_UNLOCKED);
                 persistent.putBoolean("Kots3StoneChosen", true);
                 ItemStack stone = choices.getItem(slot).copy();
                 if (!user.addItem(stone)) user.drop(stone, false);

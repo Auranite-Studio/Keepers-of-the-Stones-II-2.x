@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "kots:cursed_plains",
+    "kots:cursed_forest"
+  ],
+  "features": "kots:tears_flower",
+  "step": "vegetal_decoration"
+}

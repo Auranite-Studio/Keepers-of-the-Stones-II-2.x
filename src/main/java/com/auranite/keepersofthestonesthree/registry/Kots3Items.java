@@ -19,6 +19,8 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import com.auranite.keepersofthestonesthree.dungeon.DungeonEntities;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -109,6 +111,19 @@ public class Kots3Items {
     public static final List<String> ELEMENTS = List.of("fire", "air", "earth", "water", "ether");
 
     static {
+        material("luck_coin", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)) {
+            @Override
+            public void inventoryTick(ItemStack stack, net.minecraft.world.level.Level level,
+                                      net.minecraft.world.entity.Entity owner, int slot, boolean selected) {
+                if (!level.isClientSide && owner instanceof net.minecraft.world.entity.LivingEntity living) {
+                    living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.LUCK, 3, 4));
+                }
+            }
+        });
+        material("cursed_keeper_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.CURSED_KEEPER, -9216650, -7256744, new Item.Properties()));
+        material("cursed_knight_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.CURSED_KNIGHT, -11447452, -9817013, new Item.Properties()));
+        material("cursed_squire_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.CURSED_SQUIRE, -11447452, -9817013, new Item.Properties()));
+        material("energium_golem_spawn_egg", () -> new DeferredSpawnEggItem(DungeonEntities.ENERGIUM_GOLEM, -2242726, -8337805, new Item.Properties()));
         for (var block : Kots3Blocks.REGISTRY.getEntries()) {
             if (block != Kots3Blocks.CURSED_PORTAL) {
                 material(block.getId().getPath(), () -> new BlockItem(block.get(), new Item.Properties()));

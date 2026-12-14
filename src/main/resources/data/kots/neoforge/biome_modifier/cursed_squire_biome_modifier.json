@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "kots:cursed_forest",
+  "spawners": {
+    "type": "kots:cursed_squire",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

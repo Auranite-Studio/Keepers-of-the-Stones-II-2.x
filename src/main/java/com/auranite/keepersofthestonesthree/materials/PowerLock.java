@@ -6,6 +6,9 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -44,8 +47,19 @@ public final class PowerLock {
         }
     }
 
-    private static boolean locks(ItemStack stack) {
-        return stack.is(MATERIALS) || stack.is(TOOLS);
+    private static final ResourceKey<Enchantment> ISOLATION = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.parse("kots:isolation"));
+    private static final ResourceKey<Enchantment> REVENGE = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.parse("kots:revenge"));
+
+    public static void criticalHit(CriticalHitEvent event) {
+        if (!event.isCriticalHit() || !(event.getEntity() instanceof ServerPlayer player)
+                || !(event.getTarget() instanceof LivingEntity target)) return;
+        int rank = player.getMainHandItem().getEnchantmentLevel(player.registryAccess().holderOrThrow(REVENGE));
+        if (rank > 0) target.addEffect(new MobEffectInstance(Kots3Effects.LOCK, rank * 100));
+    }
+
+    private static boolean locks(ServerPlayer player, ItemStack stack) {
+        return stack.is(MATERIALS) || (stack.is(TOOLS)
+                && stack.getEnchantmentLevel(player.registryAccess().holderOrThrow(ISOLATION)) == 0);
     }
 
     public static void tick(PlayerTickEvent.Post event) {
@@ -61,7 +75,10 @@ public final class PowerLock {
             player.addEffect(new MobEffectInstance(Kots3Effects.CURSE, 200));
         }
         if (player.hasEffect(Kots3Effects.ISOLATION) || player.hasEffect(Kots3Effects.LOCK)) return;
-        if (pieces > 0 || locks(player.getOffhandItem()) || player.getInventory().items.stream().anyMatch(PowerLock::locks)) {
+        boolean exposedArmor = pieces > 0 && player.getInventory().armor.stream().anyMatch(stack -> stack.is(ARMOR)
+                && stack.getEnchantmentLevel(player.registryAccess().holderOrThrow(ISOLATION)) == 0);
+        if (exposedArmor || locks(player, player.getOffhandItem())
+                || player.getInventory().items.stream().anyMatch(stack -> locks(player, stack))) {
             apply(player, 200);
         }
     }

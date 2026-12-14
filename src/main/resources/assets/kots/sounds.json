@@ -81,7 +81,7 @@
   "cursed_knight.attack": {
     "sounds": [
       {
-        "name": "power:cursed_knight.attack",
+        "name": "kots:cursed_knight.attack",
         "stream": false
       }
     ]
@@ -89,7 +89,7 @@
   "cursed_knight.death": {
     "sounds": [
       {
-        "name": "power:cursed_knight.death",
+        "name": "kots:cursed_knight.death",
         "stream": false
       }
     ]
@@ -97,7 +97,7 @@
   "cursed_knight.hurt": {
     "sounds": [
       {
-        "name": "power:cursed_knight.hurt",
+        "name": "kots:cursed_knight.hurt",
         "stream": false
       }
     ]
@@ -105,15 +105,15 @@
   "cursed_knight.walk": {
     "sounds": [
       {
-        "name": "power:cursed_knight.step_1",
+        "name": "kots:cursed_knight.step_1",
         "stream": false
       },
       {
-        "name": "power:cursed_knight.step_2",
+        "name": "kots:cursed_knight.step_2",
         "stream": false
       },
       {
-        "name": "power:cursed_knight.step_3",
+        "name": "kots:cursed_knight.step_3",
         "stream": false
       }
     ]
@@ -121,7 +121,7 @@
   "cursed_squire.death": {
     "sounds": [
       {
-        "name": "power:cursed_squire.death",
+        "name": "kots:cursed_squire.death",
         "stream": false
       }
     ]
@@ -129,7 +129,7 @@
   "cursed_squire.hurt": {
     "sounds": [
       {
-        "name": "power:cursed_squire.hurt",
+        "name": "kots:cursed_squire.hurt",
         "stream": false
       }
     ]
@@ -137,7 +137,7 @@
   "cursed_squire.attack": {
     "sounds": [
       {
-        "name": "power:cursed_squire.attack",
+        "name": "kots:cursed_squire.attack",
         "stream": false
       }
     ]
@@ -145,15 +145,15 @@
   "cursed_squire.walk": {
     "sounds": [
       {
-        "name": "power:cursed_squire.step_1",
+        "name": "kots:cursed_squire.step_1",
         "stream": false
       },
       {
-        "name": "power:cursed_squire.step_2",
+        "name": "kots:cursed_squire.step_2",
         "stream": false
       },
       {
-        "name": "power:cursed_squire.step_3",
+        "name": "kots:cursed_squire.step_3",
         "stream": false
       }
     ]
@@ -161,11 +161,11 @@
   "ambient.biome.cursed_forest": {
     "sounds": [
       {
-        "name": "power:cursed_forest_ambient_1",
+        "name": "kots:cursed_forest_ambient_1",
         "stream": false
       },
       {
-        "name": "power:cursed_forest_ambient_2",
+        "name": "kots:cursed_forest_ambient_2",
         "stream": false
       }
     ]
@@ -173,7 +173,7 @@
   "music.mystery_of_the_cursed_forest": {
     "sounds": [
       {
-        "name": "power:music.mystery_of_the_cursed_forest",
+        "name": "kots:music.mystery_of_the_cursed_forest",
         "stream": true
       }
     ]

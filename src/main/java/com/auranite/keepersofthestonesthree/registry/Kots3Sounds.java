@@ -13,6 +13,13 @@ public class Kots3Sounds {
     public static final List<String> SONGS = List.of("ancient_mood", "hope", "call_of_the_past");
 
     static {
+        REGISTRY.register("ambient.biome.cursed_forest", SoundEvent::createVariableRangeEvent);
+        REGISTRY.register("music.mystery_of_the_cursed_forest", SoundEvent::createVariableRangeEvent);
+        for (String mob : List.of("cursed_knight", "cursed_squire")) {
+            for (String sound : List.of("attack", "death", "walk", "hurt")) {
+                REGISTRY.register(mob + "." + sound, SoundEvent::createVariableRangeEvent);
+            }
+        }
         for (String song : SONGS) {
             REGISTRY.register("record." + song, SoundEvent::createVariableRangeEvent);
         }

@@ -1,0 +1,32 @@
+{
+  "description": {
+    "translate": "enchantment.kots.isolation"
+  },
+  "supported_items": [
+    "kots:energium_pickaxe",
+    "kots:energium_axe",
+    "kots:energium_sword",
+    "kots:energium_shovel",
+    "kots:energium_hoe",
+    "kots:energium_armor_helmet",
+    "kots:energium_armor_chestplate",
+    "kots:energium_armor_leggings",
+    "kots:energium_armor_boots",
+    "kots:energium_shield"
+  ],
+  "weight": 5,
+  "max_level": 1,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 6,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 2,
+  "slots": [
+    "mainhand"
+  ],
+  "exclusive_set": "kots:revenge"
+}
