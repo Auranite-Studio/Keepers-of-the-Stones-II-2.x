@@ -24,6 +24,7 @@ public class KeepersOfTheStonesIIIMod {
         Kots3Blocks.REGISTRY.register(modEventBus);
         modEventBus.addListener(Kots3Blocks::registerVaultBlocks);
         Kots3Blocks.ENTITIES.register(modEventBus);
+        Kots3Blocks.MENUS.register(modEventBus);
         Kots3Items.ARMOR.register(modEventBus);
         Kots3Effects.POTIONS.register(modEventBus);
         Kots3Effects.PARTICLES.register(modEventBus);

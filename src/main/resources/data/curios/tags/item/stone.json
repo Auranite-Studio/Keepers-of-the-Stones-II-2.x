@@ -5,6 +5,15 @@
     "kots:air_stone",
     "kots:earth_stone",
     "kots:water_stone",
-    "kots:ether_stone"
+    "kots:ether_stone",
+    "kots:ice_stone", "kots:lightning_stone", "kots:energy_stone", "kots:light_stone", "kots:darkness_stone",
+    "kots:plants_stone", "kots:animals_stone", "kots:mushrooms_stone", "kots:poison_stone", "kots:plague_stone",
+    "kots:blood_stone", "kots:spirit_stone", "kots:mind_stone", "kots:shadow_stone", "kots:form_stone",
+    "kots:sand_stone", "kots:metal_stone", "kots:magnet_stone", "kots:mercury_stone", "kots:crystal_stone",
+    "kots:amber_stone", "kots:golden_dust_stone", "kots:lava_stone", "kots:heat_stone", "kots:blue_flame_stone",
+    "kots:ocean_stone", "kots:rain_stone", "kots:mist_stone", "kots:smoke_stone", "kots:tornado_stone",
+    "kots:vacuum_stone", "kots:sound_stone", "kots:music_stone", "kots:colors_stone", "kots:shockwave_stone",
+    "kots:sun_stone", "kots:moon_stone", "kots:gravity_stone", "kots:space_stone", "kots:time_stone",
+    "kots:teleportation_stone", "kots:speed_stone", "kots:technology_stone", "kots:creation_stone", "kots:destruction_stone"
   ]
 }

@@ -5,7 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -17,8 +18,9 @@ import net.neoforged.neoforge.registries.*;
 import java.util.List;
 
 public final class Kots3Blocks {
-    public static final GameRules.Key<GameRules.BooleanValue> ONE_PLAYER_LIMIT_STONES = GameRules.register(
-            "onePlayerLimitStones", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "kots");
+    public static final DeferredHolder<MenuType<?>, MenuType<KeeperBoxMenu>> BOX_MENU = MENUS.register("keepers_box",
+            () -> new MenuType<>(KeeperBoxMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks("kots");
     public static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "kots");
 

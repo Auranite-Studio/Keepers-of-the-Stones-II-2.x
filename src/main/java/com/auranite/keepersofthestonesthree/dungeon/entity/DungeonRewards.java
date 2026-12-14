@@ -1,6 +1,7 @@
 package com.auranite.keepersofthestonesthree.dungeon.entity;
 
 import com.auranite.keepersofthestonesthree.materials.MaterialItem;
+import com.auranite.keepersofthestonesthree.materials.StoneClaims;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -25,7 +26,7 @@ public final class DungeonRewards {
             if (advancement != null) {
                 for (String criterion : advancement.value().criteria().keySet()) player.getAdvancements().award(advancement, criterion);
             }
-            if (castle) {
+            if (castle && !StoneClaims.hasChosen(player)) {
                 var data = player.getPersistentData();
                 if (!data.contains(Player.PERSISTED_NBT_TAG)) data.put(Player.PERSISTED_NBT_TAG, new CompoundTag());
                 data.getCompound(Player.PERSISTED_NBT_TAG).putBoolean(BOX_UNLOCKED, true);

@@ -1,6 +1,7 @@
 package com.auranite.keepersofthestonesthree.materials;
 
 import com.auranite.keepersofthestonesthree.elements.wind.server.WindStoneAbilityHandler;
+import com.auranite.keepersofthestonesthree.equipment.item.ElementalStoneItem;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,6 +29,7 @@ public final class MaterialItem extends Item {
     }
 
     static String element(ItemStack stack) {
+        if (!(stack.getItem() instanceof ElementalStoneItem)) return "";
         for (String id : Kots3Items.ELEMENTS) if (stack.is(item(id + "_stone"))) return id;
         return "";
     }

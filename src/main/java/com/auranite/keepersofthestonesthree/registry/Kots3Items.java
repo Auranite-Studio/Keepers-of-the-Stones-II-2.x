@@ -106,9 +106,24 @@ public class Kots3Items {
     }
 
     public static final DeferredRegister<ArmorMaterial> ARMOR = DeferredRegister.create(Registries.ARMOR_MATERIAL, "kots");
-    public static final List<String> ELEMENTS = List.of("fire", "air", "earth", "water", "ether");
+    public static final List<String> ELEMENTS = List.of(
+            "fire", "air", "earth", "water", "ether", "ice", "lightning", "energy", "light", "darkness",
+            "plants", "animals", "mushrooms", "poison", "plague", "blood", "spirit", "mind", "shadow", "form",
+            "sand", "metal", "magnet", "mercury", "crystal", "amber", "golden_dust", "lava", "heat", "blue_flame",
+            "ocean", "rain", "mist", "smoke", "tornado", "vacuum", "sound", "music", "colors", "shockwave",
+            "sun", "moon", "gravity", "space", "time", "teleportation", "speed", "technology", "creation", "destruction");
 
     static {
+        for (String element : ELEMENTS.subList(5, ELEMENTS.size())) {
+            REGISTRY.register(element + "_stone", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)) {
+                @Override
+                public void appendHoverText(ItemStack stack, TooltipContext context, List<net.minecraft.network.chat.Component> lines,
+                                            net.minecraft.world.item.TooltipFlag flag) {
+                    lines.add(net.minecraft.network.chat.Component.translatable("kots.box.placeholder")
+                            .withStyle(net.minecraft.ChatFormatting.GRAY));
+                }
+            });
+        }
         material("luck_coin", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)) {
             @Override
             public void inventoryTick(ItemStack stack, net.minecraft.world.level.Level level,

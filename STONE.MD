@@ -71,7 +71,7 @@ ICE_ARMOR_LEGGINGS = REGISTRY.register("ice_armor_leggings", IceArmorItem.Leggin
 ICE_ARMOR_BOOTS = REGISTRY.register("ice_armor_boots", IceArmorItem.Boots::new);
 ```
 
-В `displayItems` файла [Kots3Tabs.java](src/main/java/com/auranite/keepersofthestonesthree/registry/Kots3Tabs.java) добавьте `tabData.accept(Kots3Items.ICE_STONE.get());`. Связанное оружие и броню игрок получает через камень; отдельно добавлять их во вкладку нужно только при таком требовании.
+Для уже существующего камня замените регистрацию заглушки, сохранив ID предмета и его позицию в `Kots3Items.ELEMENTS`. Этот список задаёт порядок 50 камней в шкатулке и творческой вкладке. Повторно добавлять камень во вкладку и теги Curios не нужно. Связанное оружие и броню игрок получает через камень.
 
 Не переименовывайте существующие ID: они используются в сохранениях, моделях, тегах и данных оружия.
 
