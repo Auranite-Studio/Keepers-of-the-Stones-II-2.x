@@ -22,13 +22,12 @@ public final class Kots3Blocks {
     public static final DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks("kots");
     public static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "kots");
 
-    public static final DeferredBlock<DeviceBlock> GENERATOR = device("elemental_power_generator");
     public static final DeferredBlock<MaterialVault> ENERGIUM_VAULT = REGISTRY.register("energium_vault", () -> new MaterialVault("energium"));
     public static final DeferredBlock<MaterialVault> CURSED_VAULT = REGISTRY.register("cursed_vault", () -> new MaterialVault("cursed"));
     public static final DeferredBlock<DeviceBlock> BOX = device("keepers_box");
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockEntity>> DEVICE = ENTITIES.register("device",
             () -> BlockEntityType.Builder.<BlockEntity>of((pos, state) -> state.getBlock() instanceof MaterialVault vault
-                    ? vault.legacyEntity(pos, state) : new DeviceEntity(pos, state), GENERATOR.get(), BOX.get()).build(null));
+                    ? vault.legacyEntity(pos, state) : new DeviceEntity(pos, state), BOX.get()).build(null));
 
     public static void registerVaultBlocks(BlockEntityTypeAddBlocksEvent event) {
         event.modify(BlockEntityType.VAULT, ENERGIUM_VAULT.get(), CURSED_VAULT.get());

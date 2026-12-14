@@ -66,16 +66,15 @@ public class CurseGameTests {
         helper.assertValueEqual(player.getEffect(Kots3Effects.CURSE).getDuration(), 200, "Incomplete armor");
         player.removeEffect(Kots3Effects.CURSE);
         player.addEffect(new MobEffectInstance(Kots3Effects.CURSE, 37));
-        TemporaryPowers.grant(player, "water");
+        stones.setStackInSlot(0, new ItemStack(Kots3Items.WATER_STONE.get()));
         CursedWorldExposure.refresh(player);
         helper.assertValueEqual(player.getEffect(Kots3Effects.CURSE).getDuration(), 37, "Existing curse keeps its timer");
         player.removeEffect(Kots3Effects.CURSE);
         CursedWorldExposure.refresh(player);
-        helper.assertFalse(player.hasEffect(Kots3Effects.CURSE), "Generator protection");
-        player.getPersistentData().getCompound("Kots3TemporaryPowers").getCompound("water")
-                .putLong("Until", player.server.overworld().getGameTime());
+        helper.assertFalse(player.hasEffect(Kots3Effects.CURSE), "Water stone protection");
+        stones.setStackInSlot(0, ItemStack.EMPTY);
         CursedWorldExposure.refresh(player);
-        helper.assertTrue(player.hasEffect(Kots3Effects.CURSE), "Exposure resumes after expiry");
+        helper.assertTrue(player.hasEffect(Kots3Effects.CURSE), "Exposure resumes after removing stone");
         player.discard();
         helper.succeed();
     }

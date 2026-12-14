@@ -26,7 +26,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.crafting.Ingredient;
 import java.util.List;
 import java.util.Map;
-import java.util.ArrayList;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -107,7 +106,6 @@ public class Kots3Items {
     }
 
     public static final DeferredRegister<ArmorMaterial> ARMOR = DeferredRegister.create(Registries.ARMOR_MATERIAL, "kots");
-    public static final List<DeferredItem<Item>> MATERIALS = new ArrayList<>();
     public static final List<String> ELEMENTS = List.of("fire", "air", "earth", "water", "ether");
 
     static {
@@ -164,6 +162,6 @@ public class Kots3Items {
     }
 
     private static void material(String id, Supplier<Item> factory) {
-        MATERIALS.add(REGISTRY.register(id, factory));
+        REGISTRY.register(id, factory);
     }
 }

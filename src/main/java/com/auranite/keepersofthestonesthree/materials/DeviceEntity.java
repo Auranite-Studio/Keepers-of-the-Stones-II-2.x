@@ -5,7 +5,6 @@ import com.auranite.keepersofthestonesthree.dungeon.entity.DungeonRewards;
 import com.auranite.keepersofthestonesthree.registry.Kots3Blocks;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -16,38 +15,15 @@ import net.minecraft.world.inventory.HopperMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import static com.auranite.keepersofthestonesthree.materials.MaterialItem.item;
 
 public final class DeviceEntity extends BlockEntity {
-    private String element = "";
-
     public DeviceEntity(BlockPos pos, BlockState state) {
         super(Kots3Blocks.DEVICE.get(), pos, state);
     }
 
-    void tick() {
-        if (!element.isEmpty() && level.getGameTime() % 20 == 0) TemporaryPowers.regenerate(level, worldPosition);
-    }
-
-    void use(ServerPlayer player) {
-        BlockState state = getBlockState();
-        if (state.is(Kots3Blocks.GENERATOR.get())) {
-            String active = MaterialItem.equipped(player);
-            if (player.isShiftKeyDown()) {
-                element = active;
-                level.setBlockAndUpdate(worldPosition, state.setValue(BlockStateProperties.POWERED, !element.isEmpty()));
-                setChanged();
-            } else if (active.isEmpty() && !element.isEmpty()) {
-                TemporaryPowers.grant(player, element);
-            }
-        } else if (state.is(Kots3Blocks.BOX.get())) {
-            openBox(player);
-        }
-    }
-
-    private void openBox(ServerPlayer player) {
+    void openBox(ServerPlayer player) {
         CompoundTag data = player.getPersistentData();
         if (!data.contains(Player.PERSISTED_NBT_TAG)) data.put(Player.PERSISTED_NBT_TAG, new CompoundTag());
         CompoundTag persistent = data.getCompound(Player.PERSISTED_NBT_TAG);
@@ -69,17 +45,5 @@ public final class DeviceEntity extends BlockEntity {
                 user.closeContainer();
             }
         }, getBlockState().getBlock().getName()));
-    }
-
-    @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putString("Element", element);
-    }
-
-    @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        element = tag.getString("Element");
     }
 }

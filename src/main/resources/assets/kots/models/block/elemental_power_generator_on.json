@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "kots:block/elemental_power_generator_active_side",
-    "end": "kots:block/elemental_power_generator_activate_up"
-  }
-}

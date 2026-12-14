@@ -26,6 +26,30 @@ import static com.auranite.keepersofthestonesthree.materials.MaterialItem.item;
 @GameTestHolder("kots")
 @PrefixGameTestTemplate(false)
 public class MaterialGameTests {
+    @GameTest(template = "empty")
+    public static void creativeTabs(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var parameters = new net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters(
+                level.enabledFeatures(), false, level.registryAccess());
+        var seen = new java.util.HashSet<net.minecraft.world.item.Item>();
+        for (var entry : com.auranite.keepersofthestonesthree.registry.Kots3Tabs.REGISTRY.getEntries()) {
+            var tab = entry.get();
+            tab.buildContents(parameters);
+            helper.assertTrue(tab.shouldDisplay(), "Empty tab " + entry.getId());
+            helper.assertTrue(tab.getDisplayItems().stream().anyMatch(stack -> stack.is(tab.getIconItem().getItem())),
+                    "Missing icon item in " + entry.getId());
+            for (var stack : tab.getDisplayItems()) {
+                helper.assertTrue(seen.add(stack.getItem()), "Duplicate tab item " + stack);
+            }
+        }
+        for (var entry : Kots3Blocks.REGISTRY.getEntries()) {
+            if (entry != Kots3Blocks.CURSED_PORTAL) {
+                helper.assertTrue(seen.contains(entry.get().asItem()), "Missing block " + entry.getId());
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "portal")
     public static void portalLoadsTerrainBeforeChoosingExit(GameTestHelper helper) {
         var level = helper.getLevel();
@@ -42,19 +66,19 @@ public class MaterialGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void temporaryPowerAndLock(GameTestHelper helper) {
+    public static void stoneEquipmentAndLock(GameTestHelper helper) {
         var player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "KotsMaterials"));
         var tick = new PlayerTickEvent.Post(player);
         var equipment = new ElementalStoneCuriosHandler();
-        TemporaryPowers.grant(player, "fire");
-        equipment.onPlayerTick(tick);
-        equipment.onPlayerTick(tick);
-        helper.assertTrue(player.getInventory().countItem(Kots3Items.FIRE_SWORD.get()) == 1, "Expected a single temporary sword");
-        helper.assertTrue(!ElementalStoneCuriosHandler.hasFireSetGranted(player), "Temporary power replaced armor");
+        player.getInventory().add(new ItemStack(Kots3Items.FIRE_SWORD.get()));
+        player.getPersistentData().put("Kots3TemporaryPowers", new net.minecraft.nbt.CompoundTag());
+        equipment.onPlayerLogin(new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent(player));
+        helper.assertFalse(player.getPersistentData().contains("Kots3TemporaryPowers"), "Stale powers on login");
+        helper.assertValueEqual(player.getInventory().countItem(Kots3Items.FIRE_SWORD.get()), 0, "Leftover sword without stone");
         CuriosApi.getCuriosInventory(player).orElseThrow().getStacksHandler("stone").orElseThrow()
                 .getStacks().setStackInSlot(0, new ItemStack(Kots3Items.FIRE_STONE.get()));
         equipment.onPlayerTick(tick);
-        helper.assertTrue(player.getInventory().countItem(Kots3Items.FIRE_SWORD.get()) == 1, "Duplicate sword on transition");
+        helper.assertTrue(player.getInventory().countItem(Kots3Items.FIRE_SWORD.get()) == 1, "Expected one sword from stone");
         helper.assertTrue(ElementalStoneCuriosHandler.hasFireSetGranted(player), "Stone did not equip armor");
         player.getInventory().add(new ItemStack(item("energium_ingot")));
         player.tickCount = 10;
@@ -63,6 +87,15 @@ public class MaterialGameTests {
         helper.assertTrue(FireStoneAbilityHandler.tryUseFlameTongue(player), "Lock prevented ability use");
         helper.assertValueEqual(PowerLock.stoneDamage(player, 20), 5F, "Stone damage under lock");
         player.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void keepersBoxPlacement(GameTestHelper helper) {
+        var pos = new BlockPos(2, 2, 2);
+        helper.setBlock(pos, Kots3Blocks.BOX.get());
+        var box = helper.getBlockEntity(pos);
+        helper.assertTrue(box instanceof DeviceEntity && box.getType().isValid(box.getBlockState()), "Invalid keepers box");
         helper.succeed();
     }
 

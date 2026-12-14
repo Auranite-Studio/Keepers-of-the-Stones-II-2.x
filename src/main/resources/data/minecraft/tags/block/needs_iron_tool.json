@@ -8,7 +8,6 @@
     "kots:copyrium_ore",
     "kots:deepslate_copyrium_ore",
     "kots:raw_copyrium_block",
-    "kots:copyrium_block",
-    "kots:elemental_power_generator"
+    "kots:copyrium_block"
   ]
 }
