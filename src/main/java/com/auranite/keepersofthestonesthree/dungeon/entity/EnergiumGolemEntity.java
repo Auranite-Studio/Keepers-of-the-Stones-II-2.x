@@ -44,16 +44,13 @@ public final class EnergiumGolemEntity extends DungeonBoss {
     protected void tickAttack() {
         lockFacing();
         if (motion() == Motion.SLAM) {
-            if (attackTick >= 8 && attackTick <= 19) strike(damage("energium_golem_ds"), 9, 1, 3, 1.1, 0);
+            if (attackTick >= 8 && attackTick <= 19) strike(damage("energium_golem_ds"), 9, 5.5, 3, 1.1, 0);
             if (attackTick >= 27) finishAttack();
         } else {
             if (attackTick == 25) playSound(SoundEvents.EVOKER_CAST_SPELL);
             if (attackTick >= 25 && attackTick <= 36) {
                 var source = damage("energium_golem_ds");
-                breathe(DungeonEntities.CORE.get(), 3, 16, target -> {
-                    target.hurt(source, 24);
-                    if (target instanceof LivingEntity living) living.addEffect(new MobEffectInstance(Kots3Effects.LOCK, 200));
-                });
+                breathe(DungeonEntities.CORE.get(), 3, 16, target -> hitCore(target, source));
             }
             if (attackTick >= 42) finishAttack();
         }
@@ -65,6 +62,12 @@ public final class EnergiumGolemEntity extends DungeonBoss {
         var pos = BlockPos.containing(point);
         var state = level().getBlockState(pos);
         if (!state.isAir() && !state.is(UNBREAKABLE) && state.getDestroySpeed(level(), pos) >= 0) level().destroyBlock(pos, false);
+    }
+
+    void hitCore(Entity target, DamageSource source) {
+        if (target instanceof LivingEntity living && firstHit(target) && living.hurt(source, 24)) {
+            living.addEffect(new MobEffectInstance(Kots3Effects.LOCK, 200));
+        }
     }
 
     @Override protected void playStepSound(BlockPos pos, BlockState state) { playSound(SoundEvents.IRON_GOLEM_STEP, 0.15F, 1); }

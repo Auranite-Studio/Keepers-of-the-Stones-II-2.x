@@ -70,9 +70,6 @@ public final class PowerLock {
             for (var other : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(2))) {
                 if (other != player) apply(other, 100);
             }
-        } else if (player.level().dimension() == PortalPoint.CURSED && !player.isCreative() && !player.isSpectator()
-                && MaterialItem.equipped(player).isEmpty() && !player.hasEffect(Kots3Effects.CURSE)) {
-            player.addEffect(new MobEffectInstance(Kots3Effects.CURSE, 200));
         }
         if (player.hasEffect(Kots3Effects.ISOLATION) || player.hasEffect(Kots3Effects.LOCK)) return;
         boolean exposedArmor = pieces > 0 && player.getInventory().armor.stream().anyMatch(stack -> stack.is(ARMOR)

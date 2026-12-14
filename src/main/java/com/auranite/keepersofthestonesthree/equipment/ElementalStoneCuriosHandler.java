@@ -109,6 +109,13 @@ public class ElementalStoneCuriosHandler {
         return hasStoneEquipped(player, StoneSet.ETHER);
     }
 
+    public static boolean hasAnyActiveStone(ServerPlayer player) {
+        for (StoneSet set : StoneSet.values()) {
+            if (hasStoneEquipped(player, set)) return true;
+        }
+        return false;
+    }
+
     private static boolean hasStoneEquipped(ServerPlayer player, StoneSet set) {
         return TemporaryPowers.active(player, set.stone.get()) || hasCurio(player, set);
     }

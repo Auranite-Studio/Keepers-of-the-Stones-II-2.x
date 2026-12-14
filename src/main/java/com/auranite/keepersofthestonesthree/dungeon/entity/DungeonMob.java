@@ -1,13 +1,14 @@
 package com.auranite.keepersofthestonesthree.dungeon.entity;
 
-import net.minecraft.commands.arguments.EntityAnchorArgument;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.*;
@@ -17,7 +18,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.entity.vehicle.Minecart;
-import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -35,6 +35,7 @@ public abstract class DungeonMob extends Monster {
     private boolean engaged;
     private int cooldown;
     private float attackYaw;
+    private final Set<UUID> struck = new HashSet<>();
     protected int attackTick;
 
     protected DungeonMob(EntityType<? extends DungeonMob> type, Level level) {
@@ -49,6 +50,7 @@ public abstract class DungeonMob extends Monster {
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, true) {
             // Navigation only. The entity applies damage during the active frames of its attack.
             @Override protected boolean canPerformAttack(LivingEntity target) { return false; }
+            @Override public void tick() { if (attackTick == 0) super.tick(); }
         });
         goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8));
         goalSelector.addGoal(6, new RandomLookAroundGoal(this));
@@ -90,6 +92,7 @@ public abstract class DungeonMob extends Monster {
     protected abstract void tickAttack();
 
     protected void finishAttack() {
+        struck.clear();
         attackTick = 0;
         cooldown = recoveryTicks();
         show(restingMotion());
@@ -115,35 +118,25 @@ public abstract class DungeonMob extends Monster {
         }
         if (attackTick == 0) {
             if (!engaged) return;
-            if (target != null) lookAt(EntityAnchorArgument.Anchor.EYES, target.position());
             if (cooldown > 0) {
                 cooldown--;
                 return;
             }
-            if (target == null) return;
-            double range = targetRange(target);
-            if (range < 0 || !startAttack(range)) return;
-            attackYaw = getYRot();
+            if (target == null || !canStrike(target) || !hasLineOfSight(target)) return;
+            Vec3 offset = target.position().subtract(position());
+            double range = offset.horizontalDistance();
+            if (range > 12.65 || Math.abs(offset.y) > 1.5 || !startAttack(range)) return;
+            attackYaw = range < 1.0E-5 ? getYRot() : (float) Math.toDegrees(Math.atan2(-offset.x, offset.z));
+            getNavigation().stop();
+            setZza(0);
+            lockFacing();
         }
         attackTick++;
         tickAttack();
     }
 
-    // Match the original 15 samples along the look vector without querying the world for each one.
-    private double targetRange(LivingEntity target) {
-        Vec3 forward = getLookAngle().multiply(1, 0, 1);
-        Vec3 origin = position().add(0, 1.75, 0);
-        AABB bounds = target.getBoundingBox().inflate(0.375);
-        double range = -1;
-        for (int i = 0; i < 15; i++) {
-            double sample = 0.75 + 0.85 * i;
-            if (bounds.contains(origin.add(forward.scale(sample)))) range = sample;
-        }
-        return range;
-    }
-
     protected final DamageSource damage(String id) {
-        return damageSources().source(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("kots", id)));
+        return damageSources().source(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("kots", id)), this);
     }
 
     protected final void lockFacing() {
@@ -153,37 +146,46 @@ public abstract class DungeonMob extends Monster {
         setXRot(0);
     }
 
-    protected final void strike(DamageSource source, float amount, double spacing, double width, double lift, int shieldThreshold) {
+    protected final void strike(DamageSource source, float amount, double reach, double width, double lift, int shieldThreshold) {
         Vec3 direction = getLookAngle();
-        Vec3 start = position().add(0, 1.75, 0).add(direction.scale(0.25));
-        AABB sweep = AABB.ofSize(start, width, width, width).expandTowards(direction.scale(3 * spacing));
-        for (Entity victim : level().getEntities(this, sweep, DungeonMob::canStrike)) {
-            AABB bounds = victim.getBoundingBox().inflate(width / 2);
-            for (int i = 0; i < 4; i++) {
-                if (!bounds.contains(start.add(direction.scale(i * spacing)))) continue;
-                if (shieldThreshold > 0 && blocked(victim, shieldThreshold)) continue;
-                victim.hurt(source, amount);
+        AABB sweep = getBoundingBox().inflate(reach, 1.5, reach);
+        for (Entity victim : level().getEntities(this, sweep, this::canStrike)) {
+            Vec3 offset = victim.position().subtract(position());
+            double forward = offset.dot(direction);
+            double side = offset.x * direction.z - offset.z * direction.x;
+            if (forward < 0 || forward > reach || Math.abs(side) > (width + victim.getBbWidth()) / 2
+                    || Math.abs(offset.y) > 1.5 || !hasLineOfSight(victim) || !firstHit(victim)) continue;
+            if (shieldThreshold > 0 && blocked(victim, source, shieldThreshold)) continue;
+            if (victim.hurt(source, amount)) {
                 victim.setDeltaMovement(direction.x * 0.5, lift, direction.z * 0.5);
-                break;
+                victim.hurtMarked = true;
             }
         }
     }
 
-    protected static boolean canStrike(Entity entity) {
-        return !(entity instanceof net.minecraft.world.entity.item.ItemEntity) && !entity.isSpectator();
+    protected final boolean firstHit(Entity target) {
+        return struck.add(target.getUUID());
     }
 
-    protected static boolean blocked(Entity target, int threshold) {
-        if (!(target instanceof LivingEntity living) || !living.isBlocking()) return false;
+    protected final boolean canStrike(Entity entity) {
+        return entity instanceof LivingEntity living && canAttack(living) && !isAlliedTo(living)
+                && !(living instanceof Player player && (player.isCreative() || player.isSpectator()));
+    }
+
+    protected static boolean blocked(Entity target, DamageSource source, int threshold) {
+        if (!(target instanceof LivingEntity living) || !living.isDamageSourceBlocked(source)) return false;
+        if (!(source.getEntity() instanceof DungeonBoss boss) || boss.firstHit(target)) {
+            living.level().broadcastEntityEvent(living, EntityEvent.ATTACK_BLOCKED);
+        }
         var shield = living.getUseItem();
-        if (!(shield.getItem() instanceof ShieldItem)) return true;
         if (threshold > 1) {
-            int hits = shield.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt("shieldDamageCooldown") + 1;
-            CustomData.update(DataComponents.CUSTOM_DATA, shield, tag -> tag.putInt("shieldDamageCooldown", hits % threshold));
+            String key = "kots:shield_hits/" + source.getMsgId();
+            int hits = shield.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt(key) + 1;
+            CustomData.update(DataComponents.CUSTOM_DATA, shield, tag -> tag.putInt(key, hits % threshold));
             if (hits < threshold) return true;
         }
         shield.hurtAndBreak(1, living, getSlotForHand(living.getUsedItemHand()));
-        living.playSound(SoundEvents.SHIELD_BLOCK);
+        if (shield.isEmpty()) living.stopUsingItem();
         return true;
     }
 

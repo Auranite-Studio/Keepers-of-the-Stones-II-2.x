@@ -26,6 +26,7 @@ public class KeepersOfTheStonesIIIMod {
         Kots3Blocks.ENTITIES.register(modEventBus);
         Kots3Items.ARMOR.register(modEventBus);
         Kots3Effects.POTIONS.register(modEventBus);
+        Kots3Effects.PARTICLES.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(PowerLock::brew);
         NeoForge.EVENT_BUS.addListener(PowerLock::tick);
         NeoForge.EVENT_BUS.addListener(PortalPoint::recoverBelowWorld);

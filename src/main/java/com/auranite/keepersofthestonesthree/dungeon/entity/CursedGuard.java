@@ -31,7 +31,7 @@ abstract class CursedGuard extends DungeonMob {
         lockFacing();
         if (attackTick == soundTick) playSound(sound("attack"));
         if (attackTick >= firstHit && attackTick <= lastHit) {
-            strike(damage(id + "_ds"), damage, reach / 4, 1, 0.25, shieldThreshold);
+            strike(damage(id + "_ds"), damage, reach, 1, 0.25, shieldThreshold);
         }
         if (attackTick >= duration) finishAttack();
     }

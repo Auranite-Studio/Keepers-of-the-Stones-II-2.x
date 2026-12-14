@@ -120,12 +120,12 @@ public final class CursedKeeperEntity extends DungeonBoss {
     }
 
     private void fireBreath() {
+        lockFacing();
         if (attackTick == 36) playSound(SoundEvents.FIRECHARGE_USE);
         if (attackTick < 36 || attackTick > 61) return;
         var source = damage("elemental_powers");
         breathe(ParticleTypes.FLAME, 1, 10, victim -> {
-            if (!blocked(victim, 10)) {
-                victim.hurt(source, 9);
+            if (!blocked(victim, source, 10) && victim.hurt(source, 9)) {
                 victim.igniteForSeconds(10);
             }
         });
@@ -151,6 +151,7 @@ public final class CursedKeeperEntity extends DungeonBoss {
         playSound(SoundEvents.DEEPSLATE_TILES_BREAK);
         var spike = Blocks.POINTED_DRIPSTONE.defaultBlockState();
         for (Player player : level().getEntitiesOfClass(Player.class, AABB.ofSize(position(), 16, 16, 16))) {
+            if (!canStrike(player) || !hasLineOfSight(player)) continue;
             var feet = player.blockPosition();
             if (!level().isEmptyBlock(feet)) continue;
             for (int i = 0; i < 2; i++) {

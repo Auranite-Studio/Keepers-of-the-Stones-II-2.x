@@ -2,11 +2,18 @@ package com.auranite.keepersofthestonesthree.dungeon.entity;
 
 import com.auranite.keepersofthestonesthree.dungeon.DungeonEntities;
 import com.auranite.keepersofthestonesthree.registry.Kots3Blocks;
+import com.auranite.keepersofthestonesthree.registry.Kots3Effects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -14,6 +21,95 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("kots")
 @PrefixGameTestTemplate(false)
 public class DungeonGameTests {
+    @GameTest(template = "empty", batch = "dungeons")
+    public static void squireBitesOnceAtCloseRange(GameTestHelper helper) {
+        var guard = helper.spawn(DungeonEntities.CURSED_SQUIRE.get(), 2, 1, 2);
+        var victim = helper.spawn(EntityType.COW, 3, 1, 2);
+        var behind = helper.spawn(EntityType.COW, 1, 1, 2);
+        guard.setTarget(victim);
+        for (int i = 0; i < 36; i++) guard.customServerAiStep();
+        helper.assertValueEqual(guard.attackTick, 6, "Close target starts bite");
+        helper.assertValueEqual(victim.getHealth(), victim.getMaxHealth(), "Windup");
+        guard.customServerAiStep();
+        float health = victim.getHealth();
+        helper.assertTrue(health < victim.getMaxHealth() && victim.getLastHurtByMob() == guard, "Bite attributed to squire");
+        victim.invulnerableTime = 0;
+        guard.customServerAiStep();
+        helper.assertValueEqual(victim.getHealth(), health, "One hit per bite");
+        helper.assertValueEqual(behind.getHealth(), behind.getMaxHealth(), "Rear target");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "dungeons")
+    public static void breathCoversBothSidesAndStopsAtWall(GameTestHelper helper) {
+        var keeper = helper.spawn(DungeonEntities.CURSED_KEEPER.get(), 3, 1, 1);
+        keeper.setYRot(0);
+        keeper.setXRot(0);
+        var left = helper.spawn(EntityType.COW, 1, 1, 4);
+        var right = helper.spawn(EntityType.COW, 5, 1, 4);
+        var hidden = helper.spawn(EntityType.COW, 3, 1, 5);
+        var side = helper.spawn(EntityType.COW, 5, 1, 2);
+        helper.setBlock(3, 2, 3, Blocks.STONE);
+        var hits = new java.util.ArrayList<net.minecraft.world.entity.Entity>();
+        keeper.breathe(ParticleTypes.FLAME, 1, 5, hits::add);
+        helper.assertTrue(hits.contains(left) && hits.contains(right), "Both sides of cone");
+        helper.assertFalse(hits.contains(hidden) || hits.contains(side), "Wall and outside cone");
+        helper.assertValueEqual(hits.size(), 2, "One hit per target per tick");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "dungeons")
+    public static void shieldBlocksOnlyFromFront(GameTestHelper helper) {
+        var knight = helper.spawn(DungeonEntities.CURSED_KNIGHT.get(), 2, 1, 2);
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.setPos(knight.position().add(1, 0, 0));
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
+        player.startUsingItem(InteractionHand.OFF_HAND);
+        var source = knight.damage("cursed_knight_ds");
+        player.setYHeadRot(90);
+        helper.assertFalse(DungeonMob.blocked(player, source, 5), "Shield still rising");
+        for (int i = 0; i < 5; i++) player.tick();
+        player.setYHeadRot(90);
+        for (int i = 0; i < 4; i++) helper.assertTrue(DungeonMob.blocked(player, source, 5), "Front attack blocked");
+        helper.assertValueEqual(player.getOffhandItem().getDamageValue(), 0, "Early shield wear");
+        helper.assertTrue(DungeonMob.blocked(player, knight.damage("elemental_powers"), 10), "Fire blocked separately");
+        player.setYHeadRot(-90);
+        helper.assertFalse(DungeonMob.blocked(player, source, 5), "Rear attack bypasses shield");
+        helper.assertValueEqual(player.getOffhandItem().getDamageValue(), 0, "Rear hit counted");
+        player.setYHeadRot(90);
+        helper.assertTrue(DungeonMob.blocked(player, source, 5), "Fifth block");
+        helper.assertValueEqual(player.getOffhandItem().getDamageValue(), 1, "Knight shield wear");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "dungeons")
+    public static void coreBlockedOncePerShot(GameTestHelper helper) {
+        var golem = helper.spawn(DungeonEntities.ENERGIUM_GOLEM.get(), 1, 1, 1);
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.setPos(golem.position().add(4, 0, 0));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHIELD));
+        player.startUsingItem(InteractionHand.MAIN_HAND);
+        for (int i = 0; i < 5; i++) player.tick();
+        player.setYHeadRot(90);
+        var source = golem.damage("energium_golem_ds");
+        float health = player.getHealth();
+        golem.hitCore(player, source);
+        int wear = player.getMainHandItem().getDamageValue();
+        helper.assertTrue(wear > 0, "Core should damage shield");
+        for (int i = 1; i < 12; i++) golem.hitCore(player, source);
+        helper.assertValueEqual(player.getMainHandItem().getDamageValue(), wear, "One shield hit per shot");
+        helper.assertValueEqual(player.getHealth(), health, "Core blocked");
+        helper.assertFalse(player.hasEffect(Kots3Effects.LOCK), "Blocked core locked powers");
+        golem.finishAttack();
+        player.setYHeadRot(-90);
+        player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(60);
+        player.setHealth(60);
+        player.invulnerableTime = 0;
+        golem.hitCore(player, source);
+        helper.assertTrue(player.getHealth() < 60 && player.hasEffect(Kots3Effects.LOCK), "Rear core hit");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "dungeons")
     public static void dungeonTemplates(GameTestHelper helper) {
         for (String id : new String[]{"cursed_castle", "energium_temple"}) {

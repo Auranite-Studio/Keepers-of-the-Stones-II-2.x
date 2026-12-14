@@ -8,7 +8,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
@@ -62,21 +61,26 @@ abstract class DungeonBoss extends DungeonMob {
         if (dead) DungeonRewards.grant(this);
     }
 
-    // Both breath attacks widen by one sample per block. Gather potential victims once per frame.
+    // Resolve the continuous cone independently of particle density.
     protected void breathe(SimpleParticleType particle, int first, int last, Consumer<Entity> onHit) {
         var level = (ServerLevel) level();
         Vec3 origin = position().add(0, 1.5, 0);
-        var targets = level.getEntities(this, AABB.ofSize(origin, 2 * last + 2, 2, 2 * last + 2), DungeonMob::canStrike);
+        Vec3 direction = getLookAngle();
+        for (Entity target : level.getEntities(this, getBoundingBox().inflate(last, 1.5, last), this::canStrike)) {
+            Vec3 offset = target.position().subtract(position());
+            double distance = offset.horizontalDistance();
+            if (distance >= first && distance <= last && Math.abs(offset.y) <= 1.5
+                    && direction.dot(offset) >= distance * Math.cos(Math.PI / 4) && hasLineOfSight(target)) {
+                onHit.accept(target);
+            }
+        }
         for (int distance = first; distance <= last; distance++) {
             int count = distance + 2;
             double spread = 0.075 + distance * 0.05;
             for (int i = 0; i < count; i++) {
-                double angle = Math.toRadians(getYRot() + 75 + 90.0 * i / count);
+                double angle = Math.toRadians(getYRot() + 45 + 90.0 * i / (count - 1));
                 Vec3 point = origin.add(Math.cos(angle) * distance, 0, Math.sin(angle) * distance);
                 level.sendParticles(particle, point.x, point.y, point.z, 5, spread, spread, spread, 0);
-                double size = spread + 0.05;
-                AABB sample = AABB.ofSize(point, size, size, size);
-                for (Entity target : targets) if (sample.intersects(target.getBoundingBox())) onHit.accept(target);
                 affectTerrain(point);
             }
         }
