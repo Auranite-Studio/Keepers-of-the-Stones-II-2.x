@@ -1,4 +1,4 @@
-# Keepers of the Stones III
+# Keepers of the Stones II
 
 ## О проекте
 
@@ -18,7 +18,7 @@
 | Curios API | `top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1`; API подключён через `compileOnly`, мод — через `runtimeOnly` |
 | Abloom API | `1.0.0-beta.42+1.21.1-neoforge` из `../Abloom-API/build/libs` или Modrinth после публикации |
 | JUnit | Jupiter 5.10.2; включены NeoForge `unitTest` и JUnit Platform |
-| Версия мода | `1.0.0-beta.1+1.21.1-neoforge` в сборке и `neoforge.mods.toml` |
+| Версия мода | `2.0.0-beta1` из `gradle.properties` для сборки и `neoforge.mods.toml` |
 
 Сборка использует Gradle Groovy DSL. Maven-репозитории зависимостей настроены в `build.gradle`, репозитории плагинов и Foojay resolver для Java toolchain — в `settings.gradle`. Curios и Abloom объявлены обязательными зависимостями в метаданных мода. Для Abloom указан диапазон `[1.0.0-beta.42+1.21.1-neoforge,)` и порядок загрузки `AFTER`.
 
@@ -151,8 +151,8 @@ GameTest использует `FakePlayer` и для части сценарие
 
 ## Особенности текущих настроек
 
-- В `gradle.properties` указаны `neo_version=26.3.0.99`, `neo_version_range=[26,)` и `mod_version=1.0.0-beta1`. Эти значения расходятся с явно заданными версиями в `build.gradle` и `META-INF/neoforge.mods.toml`; текущий скрипт не подставляет их в эти файлы. При изменении версий сверяйте все три источника.
-- `base.archivesName` в `build.gradle` пока равен `modid`, поэтому имя выходного JAR использует этот префикс. Имя блока разработки `neoForge.mods` — `mcreator`; игровой идентификатор мода при этом остаётся `kots`.
+- В `gradle.properties` указаны `neo_version=26.3.0.99` и `neo_version_range=[26,)`. Эти значения расходятся с явно заданными версиями в `build.gradle` и `META-INF/neoforge.mods.toml`. При изменении версии NeoForge сверяйте все три источника.
+- Название и версия мода задаются в `gradle.properties` через `mod_name` и `mod_version`. Gradle подставляет их в `neoforge.mods.toml` при обработке ресурсов. В имени JAR пробелы заменяются дефисами. Имя блока разработки `neoForge.mods` — `mcreator`, игровой идентификатор мода — `kots`.
 
 ## Ориентиры для изменений
 

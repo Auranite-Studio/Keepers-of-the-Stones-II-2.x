@@ -3,8 +3,16 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.107'
 }
 
-version = '1.0.0-beta.1+1.21.1-neoforge'
-base.archivesName = "modid"
+version = mod_version
+base.archivesName = project.name.replace(' ', '-')
+
+tasks.named('processResources') {
+    def metadata = [mod_name: mod_name, mod_version: mod_version]
+    inputs.properties(metadata)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(metadata)
+    }
+}
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 

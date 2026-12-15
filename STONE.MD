@@ -1,6 +1,6 @@
 # Создание камня стихии с функционалом
 
-Инструкция для Keepers of the Stones III с Minecraft 1.21.1, Java 21, NeoForge 21.1.215, Curios 9.5.1 и Abloom API beta.42. Пространство имён — `kots`, Java-пакет — `com.auranite.keepersofthestonesthree`.
+Инструкция для Keepers of the Stones II с Minecraft 1.21.1, Java 21, NeoForge 21.1.215, Curios 9.5.1 и Abloom API beta.42. Пространство имён — `kots`, Java-пакет — `com.auranite.keepersofthestonesthree`.
 
 Готовые примеры: [огонь](docs/fire-stone.md), [ветер](docs/wind-stone.md), [земля](docs/earth-stone.md), [вода](docs/water-stone.md), [эфир](docs/ether-stone.md). Общие правила проекта находятся в [AGENTS.MD](AGENTS.MD). Наличие текстуры или модели в ресурсах не означает, что предмет уже зарегистрирован и работает.
 

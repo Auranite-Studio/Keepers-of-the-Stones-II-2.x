@@ -1,15 +1,14 @@
-# NeoForge mods.toml for Keepers of the Stones III
 modLoader="javafml"
 loaderVersion="[4,)"
 license="GPL-3.0"
 
 [[mods]]
 modId="kots"
-version="1.0.0-beta.1+1.21.1-neoforge"
-displayName="Keepers of the Stones III"
+version="${mod_version}"
+displayName="${mod_name}"
 authors="Auranite"
 displayURL="https://www.curseforge.com/members/auranite/projects"
-logoFile="kots.png"
+logoFile="logo.png"
 credits=""
 description='''A mod adding elemental stones and runes.'''
 
