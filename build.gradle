@@ -89,6 +89,9 @@ dependencies {
     implementation(localAbloom.isFile() ? files(localAbloom) : "maven.modrinth:2Aw7aACS:${abloomVersion}")
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation "maven.modrinth:5sy6g3kz:VhIOvcXP"
+    implementation "maven.modrinth:9s6osm5g:hKRoaPL6"
+    implementation "maven.modrinth:gedNE4y2:HJZB6bmA"
 }
 
 tasks.withType(JavaCompile).configureEach {

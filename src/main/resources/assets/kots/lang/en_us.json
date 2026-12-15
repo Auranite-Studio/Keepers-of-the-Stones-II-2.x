@@ -1,4 +1,5 @@
 {
+  "curios.identifier.stone": "Stone",
   "entity.kots.cursed_lamplighter": "Cursed Lamplighter",
   "item.kots.cursed_lamplighter_spawn_egg": "Cursed Lamplighter Spawn Egg",
   "entity.kots.wandering_bell": "Wandering Bell",
@@ -239,7 +240,7 @@
   "item.kots.music_disc_hope": "Music Disc",
   "item.kots.music_disc_call_of_the_past": "Music Disc",
   "jukebox_song.kots.ancient_mood": "bxkqq - Ancient Mood",
-  "jukebox_song.kots.hope": "Hope",
+  "jukebox_song.kots.hope": "bxkqq - Hope",
   "jukebox_song.kots.call_of_the_past": "bxkqq - Call of the Past",
   "item.kots.energium_armor_helmet": "Energium Armor Helmet",
   "item.kots.energium_armor_chestplate": "Energium Armor Chestplate",
