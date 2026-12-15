@@ -3,22 +3,22 @@
   "stages": {
     "1": {
       "element": "PHYSICAL",
-      "damage_multiplier": 0.30,
+      "damage_multiplier": 0.35,
       "accumulation_multiplier": 2
     },
     "2": {
       "element": "PHYSICAL",
-      "damage_multiplier": 0.55,
-      "accumulation_multiplier": 2
+      "damage_multiplier": 0.6,
+      "accumulation_multiplier": 3
     },
     "3": {
       "element": "ENERGY",
       "damage_multiplier": 1.00,
-      "accumulation_multiplier": 2
-    },
+      "accumulation_multiplier": 5
+    }
+  },
     "base_element": "ENERGY",
-    "crit_chance": 0.24,
-    "crit_damage": 2.0,
-    "resonance_frequency": 50
-  }
+    "crit_chance": 0.33,
+    "crit_damage": 2.25,
+    "resonance_frequency": 60
 }
