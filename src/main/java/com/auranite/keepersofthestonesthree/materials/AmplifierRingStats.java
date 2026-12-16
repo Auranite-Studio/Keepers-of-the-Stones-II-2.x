@@ -44,12 +44,12 @@ public final class AmplifierRingStats {
     private AmplifierRingStats() {}
 
     public enum Stat {
-        CRIT_CHANCE("crit_chance", new int[]{2, 4, 7, 9, 14, 28}, false),
-        DAMAGE_BONUS("damage_bonus", new int[]{1, 3, 5, 10, 20, 30}, true),
-        CRIT_DAMAGE("crit_damage", new int[]{4, 9, 14, 28, 36, 48}, false),
-        DAMAGE_RESISTANCE("damage_resistance", new int[]{2, 5, 7, 10, 15, 20}, true),
+        CRIT_CHANCE("crit_chance", new int[]{4, 7, 9, 14, 19, 24}, false),
+        DAMAGE_BONUS("damage_bonus", new int[]{3, 5, 10, 15, 20, 30}, true),
+        CRIT_DAMAGE("crit_damage", new int[]{9, 14, 19, 28, 36, 48}, false),
+        DAMAGE_RESISTANCE("damage_resistance", new int[]{3, 5, 7, 10, 12, 15}, true),
         RESONANCE_FREQUENCY("resonance_frequency", new int[]{9, 18, 27, 36, 45, 54}, false),
-        ACCUMULATION_BUILDUP("accumulation_buildup", new int[]{5, 10, 15, 20, 30, 40}, false);
+        ACCUMULATION_BUILDUP("accumulation_buildup", new int[]{5, 10, 15, 20, 25, 30}, false);
 
         private final String id;
         private final int[] values;
