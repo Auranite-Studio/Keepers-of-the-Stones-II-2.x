@@ -14,6 +14,7 @@ import com.auranite.keepersofthestonesthree.elements.ether.item.EtherGlaiveItem;
 import com.auranite.keepersofthestonesthree.elements.ether.item.EtherArmorItem;
 
 import com.auranite.keepersofthestonesthree.KeepersOfTheStonesIIIMod;
+import com.auranite.keepersofthestonesthree.materials.AmplifierRingItem;
 import com.auranite.keepersofthestonesthree.materials.MaterialItem;
 import net.minecraft.world.item.*;
 import net.minecraft.world.food.FoodProperties;
@@ -159,7 +160,7 @@ public class Kots3Items {
         }
         material("empty_characteristics_card", () -> new MaterialItem(new Item.Properties()));
         material("characteristics_card", () -> new MaterialItem(new Item.Properties().stacksTo(1)));
-        material("amplifier_ring", () -> new MaterialItem(new Item.Properties().durability(3)));
+        material("amplifier_ring", () -> new AmplifierRingItem(new Item.Properties().durability(3)));
         material("cursed_world", () -> new MaterialItem(new Item.Properties().durability(64)));
         material("freaking_parsnip", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).build())));
         material("freaking_parsnip_soup", () -> new Item(new Item.Properties().stacksTo(1).food(new FoodProperties.Builder()

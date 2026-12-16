@@ -3,6 +3,7 @@ package com.auranite.keepersofthestonesthree.materials;
 import com.auranite.keepersofthestonesthree.elements.wind.server.WindStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.equipment.item.ElementalStoneItem;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -19,7 +20,9 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import top.theillusivec4.curios.api.CuriosApi;
 
-public final class MaterialItem extends Item {
+import java.util.List;
+
+public class MaterialItem extends Item {
     public MaterialItem(Properties properties) {
         super(properties);
     }
@@ -37,6 +40,20 @@ public final class MaterialItem extends Item {
     static String equipped(Player player) {
         return CuriosApi.getCuriosInventory(player).flatMap(handler -> handler.getStacksHandler("stone"))
                 .map(handler -> element(handler.getStacks().getStackInSlot(0))).orElse("");
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        if (this != item("amplifier_ring")) return;
+        List<AmplifierRingStats.Roll> rolls = AmplifierRingStats.read(stack);
+        if (rolls.isEmpty()) {
+            tooltip.add(Component.translatable("tooltip.kots.amplifier_ring.hidden").withStyle(ChatFormatting.DARK_GRAY));
+            return;
+        }
+        for (AmplifierRingStats.Roll roll : rolls) {
+            tooltip.add(roll.describe());
+        }
     }
 
     @Override

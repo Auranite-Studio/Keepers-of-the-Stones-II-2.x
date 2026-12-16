@@ -7,6 +7,7 @@ import com.auranite.keepersofthestonesthree.elements.water.server.WaterStoneAbil
 import com.auranite.keepersofthestonesthree.elements.wind.server.WindStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
 import com.auranite.keepersofthestonesthree.integration.abloom.StoneCombatListener;
+import com.auranite.keepersofthestonesthree.materials.AmplifierRingHandler;
 import com.auranite.abloom.handler.ElementDamageHandler;
 import net.neoforged.bus.api.IEventBus;
 
@@ -22,5 +23,6 @@ public final class StoneEventHandlers {
         gameEventBus.register(new EarthStoneAbilityHandler());
         gameEventBus.register(new WaterStoneAbilityHandler());
         gameEventBus.register(new EtherStoneAbilityHandler());
+        gameEventBus.register(new AmplifierRingHandler());
     }
 }

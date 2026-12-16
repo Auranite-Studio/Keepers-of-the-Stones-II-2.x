@@ -5,15 +5,20 @@ import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import com.auranite.keepersofthestonesthree.registry.Kots3Effects;
 import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
 import com.auranite.keepersofthestonesthree.elements.fire.server.FireStoneAbilityHandler;
+import com.auranite.abloom.util.ElementType;
 import com.mojang.authlib.GameProfile;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.vault.VaultBlockEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
@@ -88,6 +93,79 @@ public class MaterialGameTests {
         helper.assertValueEqual(PowerLock.stoneDamage(player, 20), 5F, "Stone damage under lock");
         player.discard();
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void amplifierRingFitsTheRingSlot(GameTestHelper helper) {
+        var player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "KotsAmplifierRing"));
+        var handler = CuriosApi.getCuriosInventory(player).orElseThrow();
+        helper.assertTrue(handler.getStacksHandler("ring").isPresent(), "Missing standard ring slot");
+        var context = new SlotContext("ring", player, 0, false, true);
+        helper.assertTrue(CuriosApi.isStackValid(context, new ItemStack(item("amplifier_ring"))),
+                "Ring rejected by the ring slot");
+        helper.assertFalse(CuriosApi.isStackValid(context, new ItemStack(item("luck_coin"))),
+                "Ring slot accepted a non-ring");
+        helper.assertTrue(item("amplifier_ring") instanceof ICurioItem, "Ring must expose a curio capability");
+        helper.assertTrue(((ICurioItem) item("amplifier_ring")).getAttributesTooltip(List.of(),
+                        Item.TooltipContext.EMPTY, new ItemStack(item("amplifier_ring"))).isEmpty(),
+                "Curios attribute list was not hidden");
+        player.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void amplifierRingRollsFixedStatsOnEquip(GameTestHelper helper) {
+        for (int i = 0; i < 200; i++) {
+            List<AmplifierRingStats.Roll> sample = AmplifierRingStats.roll(helper.getLevel().random);
+            helper.assertValueEqual(sample.stream().mapToInt(AmplifierRingStats.Roll::procs).sum(),
+                    AmplifierRingStats.PROC_BUDGET, "Proc budget");
+            for (var roll : sample) {
+                helper.assertFalse(roll.stat().isElemental() == (roll.element() == null),
+                        "Element mismatch for " + roll.stat());
+                helper.assertFalse(roll.element() == ElementType.PRISMATIC, "Prismatic roll");
+                helper.assertTrue(roll.procs() >= 0 && roll.procs() <= roll.stat().maxStep(),
+                        "Proc count out of range for " + roll.stat());
+                helper.assertValueEqual(roll.value(), roll.stat().valueAt(roll.procs()),
+                        "Step value for " + roll.stat());
+                if (roll.stat().isElemental()) {
+                    helper.assertValueEqual(roll.describe().getStyle().getColor().getValue(),
+                            AmplifierRingStats.elementColor(roll.element()),
+                            "Element color for " + roll.element());
+                }
+            }
+        }
+        var player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "KotsRingStats"));
+        var ring = new ItemStack(item("amplifier_ring"));
+        helper.assertTrue(AmplifierRingStats.read(ring).isEmpty(), "Ring started with fixed stats");
+        var handler = CuriosApi.getCuriosInventory(player).orElseThrow();
+        handler.getStacksHandler("ring").orElseThrow().getStacks().setStackInSlot(0, ring);
+        tickCurios(player);
+        var rolled = AmplifierRingStats.read(ring);
+        helper.assertValueEqual(rolled.size(), AmplifierRingStats.STAT_COUNT, "Rolled stat count");
+        helper.assertValueEqual(rolled.stream().map(AmplifierRingStats.Roll::stat).distinct().count(),
+                (long) AmplifierRingStats.STAT_COUNT, "Duplicate stat types");
+        for (var roll : rolled) {
+            helper.assertTrue(roll.value() > 0, "Invalid value for " + roll.stat());
+            helper.assertValueEqual(player.getAttributeValue(roll.attribute()), roll.amount(),
+                    "Attribute for " + roll.stat());
+        }
+        helper.assertValueEqual(rolled.stream().mapToInt(AmplifierRingStats.Roll::procs).sum(),
+                AmplifierRingStats.PROC_BUDGET, "Equipped proc budget");
+        tickCurios(player);
+        helper.assertValueEqual(AmplifierRingStats.read(ring), rolled, "Stats changed while worn");
+        handler.getStacksHandler("ring").orElseThrow().getStacks().setStackInSlot(0, ItemStack.EMPTY);
+        tickCurios(player);
+        for (var roll : rolled) {
+            helper.assertValueEqual(player.getAttributeValue(roll.attribute()), 0.0,
+                    "Attribute stayed after unequip for " + roll.stat());
+        }
+        player.discard();
+        helper.succeed();
+    }
+
+    private static void tickCurios(net.minecraft.server.level.ServerPlayer player) {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
+                new net.neoforged.neoforge.event.tick.EntityTickEvent.Post(player));
     }
 
     @GameTest(template = "empty")
