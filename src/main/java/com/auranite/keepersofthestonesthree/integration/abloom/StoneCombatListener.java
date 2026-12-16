@@ -8,6 +8,7 @@ import com.auranite.keepersofthestonesthree.elements.ether.server.EtherStoneAbil
 import com.auranite.keepersofthestonesthree.elements.fire.server.FireStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.elements.water.server.WaterStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.elements.wind.server.WindStoneAbilityHandler;
+import com.auranite.keepersofthestonesthree.elements.ice.server.IceStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.materials.PowerLock;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,6 +18,10 @@ import java.util.function.Supplier;
 public final class StoneCombatListener implements ElementalCombatListener {
     @Override
     public float aroundHit(Hit hit, float amount, Supplier<Float> next) {
+        return IceStoneAbilityHandler.trackFrozenHit(hit, () -> trackHit(hit, amount, next));
+    }
+
+    private float trackHit(Hit hit, float amount, Supplier<Float> next) {
         if (hit.direct()) {
             return EarthStoneAbilityHandler.trackDirectDamage(hit.target(), hit.attacker(), () ->
                     EtherStoneAbilityHandler.trackDirectDamage(hit.target(), hit.type(), hit.attacker(), amount, next));
@@ -38,7 +43,8 @@ public final class StoneCombatListener implements ElementalCombatListener {
         boolean ability = hit.type() == ElementType.FIRE && FireStoneAbilityHandler.isApplyingFlameTongue(target, attacker)
                 || hit.type() == ElementType.WIND && WindStoneAbilityHandler.isApplyingWindGust(target, attacker)
                 || hit.type() == ElementType.EARTH && EarthStoneAbilityHandler.isApplyingEarthquake(target, attacker)
-                || hit.type() == ElementType.ETHER && EtherStoneAbilityHandler.isApplyingEtherStrike(target, attacker);
+                || hit.type() == ElementType.ETHER && EtherStoneAbilityHandler.isApplyingEtherStrike(target, attacker)
+                || hit.type() == ElementType.ICE && IceStoneAbilityHandler.isApplyingFrostBeam(target, attacker);
         return ability ? PowerLock.stoneDamage(attacker, damage) : damage;
     }
 
@@ -63,6 +69,7 @@ public final class StoneCombatListener implements ElementalCombatListener {
     public void onResonance(LivingEntity target, LivingEntity attacker, IElementalType type,
                             boolean shattered, boolean effectApplied) {
         if (type == ElementType.FIRE) FireStoneAbilityHandler.onFireResonance(attacker, target);
+        if (type == ElementType.ICE) IceStoneAbilityHandler.onIceResonance(attacker, target);
         if (type == ElementType.WATER) WaterStoneAbilityHandler.onWaterResonance(attacker, target);
         if (type == ElementType.ETHER) EtherStoneAbilityHandler.onEtherResonance(attacker, target);
         if (type == ElementType.EARTH && effectApplied) EarthStoneAbilityHandler.onStunApplied(attacker, target);

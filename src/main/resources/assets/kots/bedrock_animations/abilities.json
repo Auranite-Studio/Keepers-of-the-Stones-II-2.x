@@ -1,6 +1,25 @@
 {
   "format_version": "1.8.0",
   "animations": {
+    "animation.player.ability.frost_beam": {
+      "animation_length": 3,
+      "bones": {
+        "right_arm": {
+          "rotation": {
+            "0.0": [-25, 0, 8], "0.2": [-91, -12, 5],
+            "0.9": [-91, -12, 5], "1.0": [-99, -12, 5], "1.15": [-91, -12, 5],
+            "1.9": [-91, -12, 5], "2.0": [-99, -12, 5], "2.15": [-91, -12, 5],
+            "2.85": [-91, -12, 5], "3.0": [-25, 0, 8]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [0, 0, -5], "0.2": [-78, 28, -8],
+            "2.85": [-78, 28, -8], "3.0": [0, 0, -5]
+          }
+        }
+      }
+    },
     "animation.player.ability.flame_tongue": {
       "animation_length": 3,
       "bones": {

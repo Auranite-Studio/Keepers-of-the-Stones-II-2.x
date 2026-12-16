@@ -2,7 +2,7 @@
 
 Инструкция для Keepers of the Stones II с Minecraft 1.21.1, Java 21, NeoForge 21.1.215, Curios 9.5.1 и Abloom API `1.0.0-beta.44+1.21.1-neoforge`. Пространство имён — `kots`, Java-пакет — `com.auranite.keepersofthestonesthree`. Gradle сначала ищет Abloom этой версии в `../Abloom-API/build/libs`, затем использует Modrinth. Нижняя граница зависимости в метаданных пока остаётся beta.42.
 
-Готовые примеры: [огонь](docs/fire-stone.md), [ветер](docs/wind-stone.md), [земля](docs/earth-stone.md), [вода](docs/water-stone.md), [эфир](docs/ether-stone.md). Общие правила проекта находятся в [AGENTS.MD](AGENTS.MD). В `Kots3Items.ELEMENTS` уже перечислены и зарегистрированы 50 камней: пять с полной механикой и 45 заглушек. Все доступны в шкатулке и творческой вкладке и включены в теги Curios. Для ледяного камня ниже добавляется функционал существующему ID `kots:ice_stone`.
+Готовые примеры: [огонь](docs/fire-stone.md), [ветер](docs/wind-stone.md), [земля](docs/earth-stone.md), [вода](docs/water-stone.md), [эфир](docs/ether-stone.md), [лёд](docs/ice-stone.md). Общие правила проекта находятся в [AGENTS.MD](AGENTS.MD). В `Kots3Items.ELEMENTS` перечислены и зарегистрированы 50 камней: шесть с полной механикой и 44 заглушки. Все доступны в шкатулке и творческой вкладке и включены в теги Curios. Лёд уже реализован с оружием `kots:ice_spear`; примеры `ice_blade` ниже показывают общий порядок добавления новой стихии и не предназначены для повторной регистрации льда.
 
 Ниже ледяной камень используется как пример новой реализации. Имена `IceBladeItem`, `IceStoneState` и другие имена с `Ice` обозначают предлагаемые классы. Перед созданием файлов проверьте, какие ресурсы и идентификаторы уже существуют. Числа и условия способности нужно выбрать по описанию новой стихии.
 
@@ -114,7 +114,7 @@ ICE("Kots3IceSetGranted", "Kots3IceOriginalArmor", Kots3Items.ICE_STONE, Kots3It
 
 `hasAnyActiveStone` автоматически перебирает `StoneSet`, поэтому после добавления записи ледяной камень будет учитываться и в защите от проклятия через `materials/CursedWorldExposure`. Сейчас эта защита распознаёт только пять реализованных стихий; одно присутствие в теге Curios её не даёт.
 
-Добавьте оружие в `isBoundWeapon`. Общие обработчики выбрасывания, рамок и стоек, а также [SlotMixin.java](src/main/java/com/auranite/keepersofthestonesthree/integration/minecraft/mixin/SlotMixin.java) используют этот метод.
+Добавьте ID оружия в тег `kots:bound_weapons` в [data/kots/tags/item/bound_weapons.json](src/main/resources/data/kots/tags/item/bound_weapons.json). Метод `isBoundWeapon` проверяет этот тег; менять его при добавлении оружия не нужно. Общие обработчики выбрасывания, рамок и стоек, а также [SlotMixin.java](src/main/java/com/auranite/keepersofthestonesthree/integration/minecraft/mixin/SlotMixin.java) используют этот метод.
 
 Запись в `StoneSet` подключает сохранение прежней брони, выдачу нового комплекта, снятие вещей, обработку дропа и клонирование. Сохраните два прохода смены стихий: сначала снять старый комплект и восстановить броню, затем выдать новый. Иначе броня прежней стихии может сохраниться как исходная.
 

@@ -11,7 +11,8 @@ public enum AbilityAnimation {
     HEAL_SELF("heal_self"),
     HEAL_TARGET("heal_target"),
     ETHER_PREPARE("ether_prepare"),
-    ETHER_STRIKE("ether_strike");
+    ETHER_STRIKE("ether_strike"),
+    FROST_BEAM("frost_beam");
 
     public static final String PREFIX = "kots:animation.player.ability.";
     public static final String STOP_PREFIX = "stop:";

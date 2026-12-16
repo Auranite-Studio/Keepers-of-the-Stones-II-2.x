@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "kots:fire_sword",
+    "kots:air_rapier",
+    "kots:earth_hammer",
+    "kots:water_katana",
+    "kots:ether_glaive",
+    "kots:ice_spear"
+  ]
+}

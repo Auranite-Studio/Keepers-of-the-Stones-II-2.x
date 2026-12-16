@@ -12,6 +12,8 @@ import com.auranite.keepersofthestonesthree.elements.water.item.WaterKatanaItem;
 import com.auranite.keepersofthestonesthree.elements.water.item.WaterArmorItem;
 import com.auranite.keepersofthestonesthree.elements.ether.item.EtherGlaiveItem;
 import com.auranite.keepersofthestonesthree.elements.ether.item.EtherArmorItem;
+import com.auranite.keepersofthestonesthree.elements.ice.item.IceSpearItem;
+import com.auranite.keepersofthestonesthree.elements.ice.item.IceArmorItem;
 
 import com.auranite.keepersofthestonesthree.KeepersOfTheStonesIIIMod;
 import com.auranite.keepersofthestonesthree.materials.AmplifierRingItem;
@@ -64,6 +66,12 @@ public class Kots3Items {
     public static final DeferredItem<Item> ETHER_ARMOR_CHESTPLATE;
     public static final DeferredItem<Item> ETHER_ARMOR_LEGGINGS;
     public static final DeferredItem<Item> ETHER_ARMOR_BOOTS;
+    public static final DeferredItem<Item> ICE_STONE;
+    public static final DeferredItem<Item> ICE_SPEAR;
+    public static final DeferredItem<Item> ICE_ARMOR_HELMET;
+    public static final DeferredItem<Item> ICE_ARMOR_CHESTPLATE;
+    public static final DeferredItem<Item> ICE_ARMOR_LEGGINGS;
+    public static final DeferredItem<Item> ICE_ARMOR_BOOTS;
 
     private static final Item.Properties STONE_PROPS = new Item.Properties()
             .stacksTo(1)
@@ -104,6 +112,13 @@ public class Kots3Items {
         ETHER_ARMOR_CHESTPLATE = REGISTRY.register("ether_armor_chestplate", EtherArmorItem.Chestplate::new);
         ETHER_ARMOR_LEGGINGS = REGISTRY.register("ether_armor_leggings", EtherArmorItem.Leggings::new);
         ETHER_ARMOR_BOOTS = REGISTRY.register("ether_armor_boots", EtherArmorItem.Boots::new);
+        ICE_STONE = REGISTRY.register("ice_stone", () -> new ElementalStoneItem(
+                new Item.Properties().stacksTo(1).rarity(Rarity.RARE), "ice", "frost_beam"));
+        ICE_SPEAR = REGISTRY.register("ice_spear", IceSpearItem::new);
+        ICE_ARMOR_HELMET = REGISTRY.register("ice_armor_helmet", IceArmorItem.Helmet::new);
+        ICE_ARMOR_CHESTPLATE = REGISTRY.register("ice_armor_chestplate", IceArmorItem.Chestplate::new);
+        ICE_ARMOR_LEGGINGS = REGISTRY.register("ice_armor_leggings", IceArmorItem.Leggings::new);
+        ICE_ARMOR_BOOTS = REGISTRY.register("ice_armor_boots", IceArmorItem.Boots::new);
     }
 
     public static final DeferredRegister<ArmorMaterial> ARMOR = DeferredRegister.create(Registries.ARMOR_MATERIAL, "kots");
@@ -116,6 +131,7 @@ public class Kots3Items {
 
     static {
         for (String element : ELEMENTS.subList(5, ELEMENTS.size())) {
+            if (element.equals("ice")) continue;
             REGISTRY.register(element + "_stone", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)) {
                 @Override
                 public void appendHoverText(ItemStack stack, TooltipContext context, List<net.minecraft.network.chat.Component> lines,

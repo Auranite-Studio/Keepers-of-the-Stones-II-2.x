@@ -1,6 +1,7 @@
 package com.auranite.keepersofthestonesthree.registry;
 
 import com.auranite.keepersofthestonesthree.elements.fire.effect.BurnerEffect;
+import com.auranite.keepersofthestonesthree.elements.ice.effect.DeepFreezeEffect;
 import com.auranite.keepersofthestonesthree.world.CurseEffect;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -17,6 +18,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 public class Kots3Effects {
     public static final DeferredRegister<MobEffect> REGISTRY = DeferredRegister.create(Registries.MOB_EFFECT, KeepersOfTheStonesIIIMod.MODID);
     public static final DeferredHolder<MobEffect, MobEffect> BURNER = REGISTRY.register("burner", BurnerEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> DEEP_FREEZE = REGISTRY.register("deep_freeze", DeepFreezeEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> LOCK = REGISTRY.register("power_lock", () -> new MobEffect(MobEffectCategory.HARMFUL, 0x557c91) {});
     public static final DeferredHolder<MobEffect, MobEffect> ISOLATION = REGISTRY.register("isolation", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x819cb2) {});
     public static final DeferredHolder<MobEffect, CurseEffect> CURSE = REGISTRY.register("curse", CurseEffect::new);

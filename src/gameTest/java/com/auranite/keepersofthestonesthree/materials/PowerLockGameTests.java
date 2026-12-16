@@ -25,7 +25,8 @@ public class PowerLockGameTests {
     @GameTest(template = "empty")
     public static void powerLockOnlyReducesStoneWeaponHits(GameTestHelper helper) {
         for (Item weapon : List.of(Kots3Items.FIRE_SWORD.get(), Kots3Items.AIR_RAPIER.get(),
-                Kots3Items.EARTH_HAMMER.get(), Kots3Items.WATER_KATANA.get(), Kots3Items.ETHER_GLAIVE.get())) {
+                Kots3Items.EARTH_HAMMER.get(), Kots3Items.WATER_KATANA.get(), Kots3Items.ETHER_GLAIVE.get(),
+                Kots3Items.ICE_SPEAR.get())) {
             compareDamage(helper, weapon, false, 0.25F);
         }
         compareDamage(helper, Items.DIAMOND_SWORD, false, 1);

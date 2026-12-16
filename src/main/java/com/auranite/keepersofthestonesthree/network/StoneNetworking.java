@@ -5,6 +5,7 @@ import com.auranite.keepersofthestonesthree.elements.earth.network.SyncCrushingP
 import com.auranite.keepersofthestonesthree.elements.ether.network.SyncEtherEnergyPayload;
 import com.auranite.keepersofthestonesthree.elements.fire.network.SyncFlamePointsPayload;
 import com.auranite.keepersofthestonesthree.elements.water.network.SyncPureWaterPayload;
+import com.auranite.keepersofthestonesthree.elements.ice.network.SyncIceStatePayload;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -14,6 +15,8 @@ public final class StoneNetworking {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(KeepersOfTheStonesIIIMod.MODID);
+        registrar.playToClient(SyncIceStatePayload.TYPE, SyncIceStatePayload.STREAM_CODEC,
+                (payload, context) -> payload.handle(context));
         registrar.playToClient(PlayerAnimationPayload.TYPE, PlayerAnimationPayload.CODEC, PlayerAnimationPayload::handle);
         registrar.playToClient(CurseProgressPayload.TYPE, CurseProgressPayload.CODEC, CurseProgressPayload::handle);
         registrar.playToClient(SyncFlamePointsPayload.TYPE, SyncFlamePointsPayload.STREAM_CODEC,

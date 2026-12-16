@@ -2,8 +2,11 @@ package com.auranite.keepersofthestonesthree.equipment;
 
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import com.auranite.keepersofthestonesthree.network.PlayerAnimationPayload;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.decoration.ItemFrame;
@@ -27,6 +30,8 @@ import java.util.function.Supplier;
 
 /** Reconciles all stone sets in two passes, so changing elements never saves elemental armor. */
 public class ElementalStoneCuriosHandler {
+    private static final TagKey<Item> BOUND_WEAPONS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("kots", "bound_weapons"));
     private static final EquipmentSlot[] ARMOR_SLOTS = {
             EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
     private static final String[] SLOT_NAMES = {"Head", "Chest", "Legs", "Feet"};
@@ -46,7 +51,10 @@ public class ElementalStoneCuriosHandler {
                 Kots3Items.WATER_ARMOR_LEGGINGS, Kots3Items.WATER_ARMOR_BOOTS),
         ETHER("Kots3EtherSetGranted", "Kots3EtherOriginalArmor", Kots3Items.ETHER_STONE, Kots3Items.ETHER_GLAIVE,
                 Kots3Items.ETHER_ARMOR_HELMET, Kots3Items.ETHER_ARMOR_CHESTPLATE,
-                Kots3Items.ETHER_ARMOR_LEGGINGS, Kots3Items.ETHER_ARMOR_BOOTS);
+                Kots3Items.ETHER_ARMOR_LEGGINGS, Kots3Items.ETHER_ARMOR_BOOTS),
+        ICE("Kots3IceSetGranted", "Kots3IceOriginalArmor", Kots3Items.ICE_STONE, Kots3Items.ICE_SPEAR,
+                Kots3Items.ICE_ARMOR_HELMET, Kots3Items.ICE_ARMOR_CHESTPLATE,
+                Kots3Items.ICE_ARMOR_LEGGINGS, Kots3Items.ICE_ARMOR_BOOTS);
 
         final String grantedTag;
         final String armorTag;
@@ -88,6 +96,10 @@ public class ElementalStoneCuriosHandler {
         return player.getPersistentData().getBoolean(StoneSet.ETHER.grantedTag);
     }
 
+    public static boolean hasIceSetGranted(ServerPlayer player) {
+        return player.getPersistentData().getBoolean(StoneSet.ICE.grantedTag);
+    }
+
     public static boolean hasFireStoneEquipped(ServerPlayer player) {
         return hasStoneEquipped(player, StoneSet.FIRE);
     }
@@ -106,6 +118,10 @@ public class ElementalStoneCuriosHandler {
 
     public static boolean hasEtherStoneEquipped(ServerPlayer player) {
         return hasStoneEquipped(player, StoneSet.ETHER);
+    }
+
+    public static boolean hasIceStoneEquipped(ServerPlayer player) {
+        return hasStoneEquipped(player, StoneSet.ICE);
     }
 
     public static boolean hasAnyActiveStone(ServerPlayer player) {
@@ -127,16 +143,15 @@ public class ElementalStoneCuriosHandler {
     }
 
     public static boolean isBoundWeapon(ItemStack stack) {
-        return stack.is(Kots3Items.FIRE_SWORD.get()) || stack.is(Kots3Items.AIR_RAPIER.get())
-                || stack.is(Kots3Items.EARTH_HAMMER.get()) || stack.is(Kots3Items.WATER_KATANA.get())
-                || stack.is(Kots3Items.ETHER_GLAIVE.get());
+        return stack.is(BOUND_WEAPONS);
     }
 
     @SubscribeEvent
     public void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
         if ((event.getTarget() instanceof ItemFrame || event.getTarget() instanceof ArmorStand)
                 && (isBoundWeapon(event.getEntity().getMainHandItem())
-                || isBoundWeapon(event.getEntity().getOffhandItem()))) {
+                // Better Combat masks two-handed weapons in getOffhandItem(); inspect the stored stack.
+                || isBoundWeapon(event.getEntity().getInventory().offhand.get(0)))) {
             event.setCanceled(true);
         }
     }
