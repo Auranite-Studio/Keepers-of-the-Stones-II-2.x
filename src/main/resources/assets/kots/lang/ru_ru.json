@@ -12,6 +12,8 @@
   "enchantment.kots.isolation": "Изоляция",
   "item.kots.cursed_keeper_spawn_egg": "Яйцо призыва проклятого хранителя",
   "subtitles.cursed_knight.attack": "",
+  "subtitles.stone_activation": "Камень был активирован",
+  "subtitles.stone_deactivation": "Камень был деактивирован",
   "advancements.the_end_of_tyranny.descr": "Победите энергиумного голема",
   "item.kots.cursed_knight_spawn_egg": "Яйцо призыва проклятого рыцаря",
   "death.attack.energium_golem_ds.item": "%1$s был убит Энергиумный голем",

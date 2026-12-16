@@ -12,6 +12,8 @@
   "enchantment.kots.isolation": "Isolation",
   "item.kots.cursed_keeper_spawn_egg": "Cursed Keeper Spawn Egg",
   "subtitles.cursed_knight.attack": "",
+  "subtitles.stone_activation": "The stone has been activated",
+  "subtitles.stone_deactivation": "The stone has been deactivated",
   "advancements.the_end_of_tyranny.descr": "Defeat the energium golem",
   "item.kots.cursed_knight_spawn_egg": "Cursed Knight Spawn Egg",
   "death.attack.energium_golem_ds.item": "%1$s was killed by an Energium Golem",

@@ -1,11 +1,14 @@
 package com.auranite.keepersofthestonesthree.equipment;
 
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
+import com.auranite.keepersofthestonesthree.registry.Kots3Sounds;
 import com.auranite.keepersofthestonesthree.network.PlayerAnimationPayload;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -188,6 +191,10 @@ public class ElementalStoneCuriosHandler {
             }
         }
         if (equipped || removed) {
+            SoundEvent sound = equipped ? Kots3Sounds.STONE_ACTIVATION.get()
+                    : Kots3Sounds.STONE_DEACTIVATION.get();
+            player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                    sound, SoundSource.PLAYERS, 1.0F, 1.0F);
             PlayerAnimationPayload.play(player, equipped ? "kots:animation.player.transformation"
                     : "kots:animation.player.detransformation", true, false);
         }

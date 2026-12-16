@@ -3,7 +3,7 @@
     "subtitle": "subtitles.stone_activation",
     "sounds": [
       {
-        "name": "power:stone_activation",
+        "name": "kots:stone_activation",
         "stream": false
       }
     ]
@@ -12,7 +12,7 @@
     "subtitle": "subtitles.stone_deactivation",
     "sounds": [
       {
-        "name": "power:stone_deactivation",
+        "name": "kots:stone_deactivation",
         "stream": false
       }
     ]
