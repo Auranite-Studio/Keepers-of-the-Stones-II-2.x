@@ -1,9 +1,11 @@
 package com.auranite.keepersofthestonesthree.materials;
 
 import com.auranite.abloom.init.AbloomModAttributes;
+import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
@@ -16,7 +18,6 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-import java.util.List;
 import java.util.UUID;
 
 @GameTestHolder("kots")
@@ -24,10 +25,11 @@ import java.util.UUID;
 public class PowerLockGameTests {
     @GameTest(template = "empty")
     public static void powerLockOnlyReducesStoneWeaponHits(GameTestHelper helper) {
-        for (Item weapon : List.of(Kots3Items.FIRE_SWORD.get(), Kots3Items.AIR_RAPIER.get(),
-                Kots3Items.EARTH_HAMMER.get(), Kots3Items.WATER_KATANA.get(), Kots3Items.ETHER_GLAIVE.get(),
-                Kots3Items.ICE_SPEAR.get())) {
-            compareDamage(helper, weapon, false, 0.25F);
+        var weapons = helper.getLevel().registryAccess().registryOrThrow(Registries.ITEM)
+                .getTagOrEmpty(ElementalStoneCuriosHandler.BOUND_WEAPONS);
+        helper.assertTrue(weapons.iterator().hasNext(), "bound weapons tag must not be empty");
+        for (var weapon : weapons) {
+            compareDamage(helper, weapon.value(), false, 0.25F);
         }
         compareDamage(helper, Items.DIAMOND_SWORD, false, 1);
         compareDamage(helper, Items.AIR, false, 1);

@@ -30,7 +30,7 @@ import java.util.function.Supplier;
 
 /** Reconciles all stone sets in two passes, so changing elements never saves elemental armor. */
 public class ElementalStoneCuriosHandler {
-    private static final TagKey<Item> BOUND_WEAPONS = TagKey.create(Registries.ITEM,
+    public static final TagKey<Item> BOUND_WEAPONS = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath("kots", "bound_weapons"));
     private static final EquipmentSlot[] ARMOR_SLOTS = {
             EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
