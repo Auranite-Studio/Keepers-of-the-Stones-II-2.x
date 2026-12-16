@@ -125,8 +125,8 @@ public class IceStoneAbilityHandler {
         if (!state.startFrostBeam()) return false;
         saveState(player, state);
         AbilityAnimation.FROST_BEAM.play(player);
-        player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.POWDER_SNOW_PLACE,
-                SoundSource.PLAYERS, 1.0F, 0.7F);
+        player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.BREEZE_SHOOT,
+                SoundSource.PLAYERS, 1.0F, 1.2F);
         return true;
     }
 
@@ -200,10 +200,12 @@ public class IceStoneAbilityHandler {
             level.sendParticles(ParticleTypes.SNOWFLAKE, point.x, point.y, point.z, 2, 0.12, 0.12, 0.12, 0.01);
         }
         if (!damagePulse) return;
+        LivingEntity firstHit = null;
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class,
                 new AABB(origin, end).inflate(BEAM_RADIUS), entity -> entity.isAlive() && canHit(player, entity))) {
             AABB hitbox = target.getBoundingBox().inflate(BEAM_RADIUS);
             if ((!hitbox.contains(origin) && hitbox.clip(origin, end).isEmpty()) || !player.hasLineOfSight(target)) continue;
+            if (firstHit == null) firstHit = target;
             BeamDamage previous = BEAM_DAMAGE.get();
             BEAM_DAMAGE.set(new BeamDamage(target, player));
             try {
@@ -213,6 +215,10 @@ public class IceStoneAbilityHandler {
                 if (previous == null) BEAM_DAMAGE.remove();
                 else BEAM_DAMAGE.set(previous);
             }
+        }
+        if (firstHit != null) {
+            level.playSound(null, firstHit.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK,
+                    SoundSource.PLAYERS, 0.8F, 1.2F);
         }
     }
 
@@ -232,6 +238,10 @@ public class IceStoneAbilityHandler {
         }
         boolean pulse = state.tickAbility();
         if (pulse || player.tickCount % 2 == 0) emitFrostBeam(player, pulse);
+        if (player.tickCount % 10 == 0) {
+            player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                    SoundSource.PLAYERS, 0.5F, 1.8F);
+        }
         if (!state.isAbilityActive()) AbilityAnimation.FROST_BEAM.stop(player);
     }
 
