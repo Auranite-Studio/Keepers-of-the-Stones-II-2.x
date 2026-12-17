@@ -3,12 +3,17 @@ package com.auranite.keepersofthestonesthree.equipment.item;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.fml.loading.FMLEnvironment;
+import com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler;
 
 import java.util.List;
 
@@ -20,6 +25,11 @@ public class ElementalStoneItem extends Item {
         super(properties);
         this.element = element;
         this.ability = ability;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        return ElementalStoneCuriosHandler.useHeldStone(level, player, hand);
     }
 
     @Override

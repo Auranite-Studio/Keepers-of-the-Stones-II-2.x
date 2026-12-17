@@ -96,6 +96,34 @@ public class MaterialGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void rightClickEquipsStoneIntoEmptySlot(GameTestHelper helper) {
+        var player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "KotsRightClickStone"));
+        var stacks = CuriosApi.getCuriosInventory(player).orElseThrow().getStacksHandler("stone").orElseThrow().getStacks();
+        var equipment = new ElementalStoneCuriosHandler();
+
+        for (Item stone : new Item[]{Kots3Items.FIRE_STONE.get(), item("lightning_stone")}) {
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(stone));
+            var result = stone.use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+            helper.assertTrue(result.getResult().consumesAction(), "Right-click did not consume for " + stone);
+            helper.assertTrue(stacks.getStackInSlot(0).is(stone), "Stone was not placed into empty slot: " + stone);
+            helper.assertTrue(player.getMainHandItem().isEmpty(), "Stone remained in hand after equip: " + stone);
+            equipment.onPlayerTick(new PlayerTickEvent.Post(player));
+            stacks.setStackInSlot(0, ItemStack.EMPTY);
+            equipment.onPlayerTick(new PlayerTickEvent.Post(player));
+        }
+
+        stacks.setStackInSlot(0, new ItemStack(Kots3Items.FIRE_STONE.get()));
+        var held = new ItemStack(Kots3Items.WATER_STONE.get());
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
+        var occupied = Kots3Items.WATER_STONE.get().use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        helper.assertFalse(occupied.getResult().consumesAction(), "Right-click consumed with occupied stone slot");
+        helper.assertTrue(stacks.getStackInSlot(0).is(Kots3Items.FIRE_STONE.get()), "Occupied slot was replaced");
+        helper.assertTrue(player.getMainHandItem().is(Kots3Items.WATER_STONE.get()), "Held stone was removed for occupied slot");
+        player.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void amplifierRingFitsTheRingSlot(GameTestHelper helper) {
         var player = FakePlayerFactory.get(helper.getLevel(), new GameProfile(UUID.randomUUID(), "KotsAmplifierRing"));
         var handler = CuriosApi.getCuriosInventory(player).orElseThrow();

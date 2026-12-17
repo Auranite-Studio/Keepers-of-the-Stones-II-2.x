@@ -18,7 +18,11 @@ import com.auranite.keepersofthestonesthree.elements.ice.item.IceArmorItem;
 import com.auranite.keepersofthestonesthree.KeepersOfTheStonesIIIMod;
 import com.auranite.keepersofthestonesthree.materials.AmplifierRingItem;
 import com.auranite.keepersofthestonesthree.materials.MaterialItem;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -133,6 +137,12 @@ public class Kots3Items {
         for (String element : ELEMENTS.subList(5, ELEMENTS.size())) {
             if (element.equals("ice")) continue;
             REGISTRY.register(element + "_stone", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)) {
+                @Override
+                public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+                    return com.auranite.keepersofthestonesthree.equipment.ElementalStoneCuriosHandler
+                            .useHeldStone(level, player, hand);
+                }
+
                 @Override
                 public void appendHoverText(ItemStack stack, TooltipContext context, List<net.minecraft.network.chat.Component> lines,
                                             net.minecraft.world.item.TooltipFlag flag) {

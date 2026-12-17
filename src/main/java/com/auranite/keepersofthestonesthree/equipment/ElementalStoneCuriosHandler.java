@@ -16,11 +16,14 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -29,6 +32,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.SlotContext;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -162,6 +166,39 @@ public class ElementalStoneCuriosHandler {
 
     public static boolean isBoundWeapon(ItemStack stack) {
         return stack.is(BOUND_WEAPONS);
+    }
+
+    /** Right-click equips a held stone only when the single Curios stone slot is empty. */
+    public static InteractionResultHolder<ItemStack> useHeldStone(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!hasEmptyStoneSlot(player, stack)) return InteractionResultHolder.pass(stack);
+        if (!level.isClientSide) equipHeldStone(player, hand);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    private static boolean hasEmptyStoneSlot(Player player, ItemStack stack) {
+        return CuriosApi.getCuriosInventory(player)
+                .flatMap(handler -> handler.getStacksHandler("stone"))
+                .map(stacksHandler -> {
+                    var stacks = stacksHandler.getStacks();
+                    return stacks.getSlots() > 0 && stacks.getStackInSlot(0).isEmpty()
+                            && CuriosApi.isStackValid(new SlotContext("stone", player, 0, false, true), stack);
+                }).orElse(false);
+    }
+
+    private static void equipHeldStone(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (stack.isEmpty()) return;
+        CuriosApi.getCuriosInventory(player).ifPresent(inventory ->
+                inventory.getStacksHandler("stone").ifPresent(stacksHandler -> {
+                    var stacks = stacksHandler.getStacks();
+                    if (stacks.getSlots() <= 0 || !stacks.getStackInSlot(0).isEmpty()) return;
+                    SlotContext slot = new SlotContext("stone", player, 0, false, true);
+                    if (!CuriosApi.isStackValid(slot, stack)) return;
+                    inventory.setEquippedCurio("stone", 0, stack.copyWithCount(1));
+                    stack.shrink(1);
+                    if (stack.isEmpty()) player.setItemInHand(hand, ItemStack.EMPTY);
+                }));
     }
 
     @SubscribeEvent
