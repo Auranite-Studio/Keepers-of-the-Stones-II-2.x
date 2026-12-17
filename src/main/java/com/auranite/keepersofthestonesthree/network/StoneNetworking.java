@@ -17,6 +17,8 @@ public final class StoneNetworking {
         PayloadRegistrar registrar = event.registrar(KeepersOfTheStonesIIIMod.MODID);
         registrar.playToClient(SyncIceStatePayload.TYPE, SyncIceStatePayload.STREAM_CODEC,
                 (payload, context) -> payload.handle(context));
+        registrar.playToClient(StoneGlowPayload.TYPE, StoneGlowPayload.STREAM_CODEC,
+                (payload, context) -> payload.handle(context));
         registrar.playToClient(PlayerAnimationPayload.TYPE, PlayerAnimationPayload.CODEC, PlayerAnimationPayload::handle);
         registrar.playToClient(CurseProgressPayload.TYPE, CurseProgressPayload.CODEC, CurseProgressPayload::handle);
         registrar.playToClient(SyncFlamePointsPayload.TYPE, SyncFlamePointsPayload.STREAM_CODEC,

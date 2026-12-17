@@ -480,6 +480,41 @@ public class FireStoneGameTests {
     }
 
     @GameTest(template = "empty", batch = "fire_stone")
+    public static void stoneGlowLastsForTransformationAnimation(GameTestHelper helper) {
+        ServerPlayer player = createPlayer(helper);
+        ElementalStoneCuriosHandler equipment = new ElementalStoneCuriosHandler();
+        try {
+            equipment.onPlayerTick(new PlayerTickEvent.Post(player));
+            helper.assertTrue(player.hasGlowingTag(), "activation animation should apply the colored glow");
+            helper.assertTrue(player.getPersistentData().getBoolean("Kots3StoneGlowActive"),
+                    "timed glow should be tracked in player data");
+            for (int tick = 0; tick < 39; tick++) {
+                equipment.onPlayerTick(new PlayerTickEvent.Post(player));
+            }
+            helper.assertTrue(player.hasGlowingTag(), "glow should remain for the two-second transformation animation");
+            equipment.onPlayerTick(new PlayerTickEvent.Post(player));
+            helper.assertFalse(player.hasGlowingTag(), "glow should end when the transformation animation finishes");
+            helper.assertFalse(player.getPersistentData().contains("Kots3StoneGlowActive"),
+                    "finished glow should clear its marker");
+            equipment.onPlayerTick(new PlayerTickEvent.Post(player));
+            helper.assertFalse(player.hasGlowingTag(), "active stone without animation should not keep glowing");
+
+            CuriosApi.getCuriosInventory(player).orElseThrow().getStacksHandler("stone").orElseThrow()
+                    .getStacks().setStackInSlot(0, ItemStack.EMPTY);
+            equipment.onPlayerTick(new PlayerTickEvent.Post(player));
+            helper.assertFalse(player.hasGlowingTag(), "deactivation animation should not apply the stone glow");
+            for (int tick = 0; tick < 40; tick++) {
+                equipment.onPlayerTick(new PlayerTickEvent.Post(player));
+                helper.assertFalse(player.hasGlowingTag(), "deactivation animation should stay without glow");
+            }
+            helper.succeed();
+        } finally {
+            equipment.onPlayerLogout(new PlayerEvent.PlayerLoggedOutEvent(player));
+            removePlayer(player);
+        }
+    }
+
+    @GameTest(template = "empty", batch = "fire_stone")
     public static void swordCannotBeTossedOrPlacedInExternalContainers(GameTestHelper helper) {
         ServerPlayer player = createPlayer(helper);
         ElementalStoneCuriosHandler equipment = new ElementalStoneCuriosHandler();

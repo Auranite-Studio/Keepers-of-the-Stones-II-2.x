@@ -3,9 +3,11 @@ package com.auranite.keepersofthestonesthree.equipment;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
 import com.auranite.keepersofthestonesthree.registry.Kots3Sounds;
 import com.auranite.keepersofthestonesthree.network.PlayerAnimationPayload;
+import com.auranite.keepersofthestonesthree.network.StoneGlowPayload;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -25,10 +27,14 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.function.Supplier;
 
 /** Reconciles all stone sets in two passes, so changing elements never saves elemental armor. */
@@ -38,40 +44,49 @@ public class ElementalStoneCuriosHandler {
     private static final EquipmentSlot[] ARMOR_SLOTS = {
             EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
     private static final String[] SLOT_NAMES = {"Head", "Chest", "Legs", "Feet"};
+    private static final String GLOW_ACTIVE_TAG = "Kots3StoneGlowActive";
+    private static final int GLOW_DURATION_TICKS = 40;
+    private static final Map<UUID, Integer> SENT_GLOW_COLORS = new HashMap<>();
+    private static final Map<UUID, TimedGlow> ACTIVE_GLOWS = new HashMap<>();
+
+    private record TimedGlow(int color, int ticksLeft) {}
 
     private enum StoneSet {
         FIRE("Kots3FireSetGranted", "Kots3OriginalArmor", Kots3Items.FIRE_STONE, Kots3Items.FIRE_SWORD,
                 Kots3Items.FIRE_ARMOR_HELMET, Kots3Items.FIRE_ARMOR_CHESTPLATE,
-                Kots3Items.FIRE_ARMOR_LEGGINGS, Kots3Items.FIRE_ARMOR_BOOTS),
+                Kots3Items.FIRE_ARMOR_LEGGINGS, Kots3Items.FIRE_ARMOR_BOOTS, 0xFF5500),
         WIND("Kots3WindSetGranted", "Kots3WindOriginalArmor", Kots3Items.AIR_STONE, Kots3Items.AIR_RAPIER,
                 Kots3Items.AIR_ARMOR_HELMET, Kots3Items.AIR_ARMOR_CHESTPLATE,
-                Kots3Items.AIR_ARMOR_LEGGINGS, Kots3Items.AIR_ARMOR_BOOTS),
+                Kots3Items.AIR_ARMOR_LEGGINGS, Kots3Items.AIR_ARMOR_BOOTS, 0x00FFFF),
         EARTH("Kots3EarthSetGranted", "Kots3EarthOriginalArmor", Kots3Items.EARTH_STONE, Kots3Items.EARTH_HAMMER,
                 Kots3Items.EARTH_ARMOR_HELMET, Kots3Items.EARTH_ARMOR_CHESTPLATE,
-                Kots3Items.EARTH_ARMOR_LEGGINGS, Kots3Items.EARTH_ARMOR_BOOTS),
+                Kots3Items.EARTH_ARMOR_LEGGINGS, Kots3Items.EARTH_ARMOR_BOOTS, 0x8B4513),
         WATER("Kots3WaterSetGranted", "Kots3WaterOriginalArmor", Kots3Items.WATER_STONE, Kots3Items.WATER_KATANA,
                 Kots3Items.WATER_ARMOR_HELMET, Kots3Items.WATER_ARMOR_CHESTPLATE,
-                Kots3Items.WATER_ARMOR_LEGGINGS, Kots3Items.WATER_ARMOR_BOOTS),
+                Kots3Items.WATER_ARMOR_LEGGINGS, Kots3Items.WATER_ARMOR_BOOTS, 0x0080FF),
         ETHER("Kots3EtherSetGranted", "Kots3EtherOriginalArmor", Kots3Items.ETHER_STONE, Kots3Items.ETHER_GLAIVE,
                 Kots3Items.ETHER_ARMOR_HELMET, Kots3Items.ETHER_ARMOR_CHESTPLATE,
-                Kots3Items.ETHER_ARMOR_LEGGINGS, Kots3Items.ETHER_ARMOR_BOOTS),
+                Kots3Items.ETHER_ARMOR_LEGGINGS, Kots3Items.ETHER_ARMOR_BOOTS, 0x24B3A7),
         ICE("Kots3IceSetGranted", "Kots3IceOriginalArmor", Kots3Items.ICE_STONE, Kots3Items.ICE_SPEAR,
                 Kots3Items.ICE_ARMOR_HELMET, Kots3Items.ICE_ARMOR_CHESTPLATE,
-                Kots3Items.ICE_ARMOR_LEGGINGS, Kots3Items.ICE_ARMOR_BOOTS);
+                Kots3Items.ICE_ARMOR_LEGGINGS, Kots3Items.ICE_ARMOR_BOOTS, 0x00BFFF);
 
         final String grantedTag;
         final String armorTag;
         final Supplier<Item> stone;
         final Supplier<Item> weapon;
         final List<Supplier<Item>> armor;
+        final int glowColor;
 
         StoneSet(String grantedTag, String armorTag, Supplier<Item> stone, Supplier<Item> weapon,
-                 Supplier<Item> helmet, Supplier<Item> chestplate, Supplier<Item> leggings, Supplier<Item> boots) {
+                 Supplier<Item> helmet, Supplier<Item> chestplate, Supplier<Item> leggings, Supplier<Item> boots,
+                 int glowColor) {
             this.grantedTag = grantedTag;
             this.armorTag = armorTag;
             this.stone = stone;
             this.weapon = weapon;
             this.armor = List.of(helmet, chestplate, leggings, boots);
+            this.glowColor = glowColor;
         }
 
         boolean isArmor(ItemStack stack) {
@@ -178,6 +193,7 @@ public class ElementalStoneCuriosHandler {
         // Always restore an outgoing set before saving the armor for an incoming set.
         boolean removed = false;
         boolean equipped = false;
+        StoneSet activeSet = null;
         for (StoneSet set : StoneSet.values()) {
             if (hasSetState(player, set) && !hasStoneEquipped(player, set)) {
                 removeSet(player, set);
@@ -188,7 +204,15 @@ public class ElementalStoneCuriosHandler {
             if (hasStoneEquipped(player, set)) {
                 equipped |= !player.getPersistentData().getBoolean(set.grantedTag);
                 grantSet(player, set);
+                activeSet = set;
             }
+        }
+        if (equipped) {
+            startStoneGlow(player, activeSet.glowColor);
+        } else if (removed) {
+            clearStoneGlow(player);
+        } else {
+            tickStoneGlow(player);
         }
         if (equipped || removed) {
             SoundEvent sound = equipped ? Kots3Sounds.STONE_ACTIVATION.get()
@@ -203,6 +227,7 @@ public class ElementalStoneCuriosHandler {
     @SubscribeEvent
     public void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        clearStoneGlow(player);
         player.getPersistentData().remove("Kots3TemporaryPowers");
         for (StoneSet set : StoneSet.values()) {
             if (!hasStoneEquipped(player, set)) removeSet(player, set);
@@ -216,12 +241,20 @@ public class ElementalStoneCuriosHandler {
             }
             grantSet(player, set);
         }
+        syncStoneGlowSnapshot(player);
+    }
+
+    @SubscribeEvent
+    public void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        clearStoneGlow(player);
     }
 
     @SubscribeEvent
     public void onPlayerDeath(LivingDropsEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)
-                || player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        clearStoneGlow(player);
+        if (player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
 
         CompoundTag data = player.getPersistentData();
         Collection<ItemEntity> drops = event.getDrops();
@@ -267,6 +300,9 @@ public class ElementalStoneCuriosHandler {
                 || !(event.getEntity() instanceof ServerPlayer clone)) return;
         boolean preserve = !event.isWasDeath()
                 || original.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY);
+        clearStoneGlow(original);
+        clone.getPersistentData().remove(GLOW_ACTIVE_TAG);
+        clone.setGlowingTag(false);
         for (StoneSet set : StoneSet.values()) {
             clone.getPersistentData().remove(set.grantedTag);
             clone.getPersistentData().remove(set.armorTag);
@@ -277,6 +313,58 @@ public class ElementalStoneCuriosHandler {
             }
             if (oldData.contains(set.armorTag)) {
                 clone.getPersistentData().put(set.armorTag, oldData.getCompound(set.armorTag).copy());
+            }
+        }
+    }
+
+    private static void startStoneGlow(ServerPlayer player, int color) {
+        CompoundTag data = player.getPersistentData();
+        if (!player.hasGlowingTag()) player.setGlowingTag(true);
+        if (!data.getBoolean(GLOW_ACTIVE_TAG)) data.putBoolean(GLOW_ACTIVE_TAG, true);
+        ACTIVE_GLOWS.put(player.getUUID(), new TimedGlow(color, GLOW_DURATION_TICKS));
+
+        Integer previous = SENT_GLOW_COLORS.put(player.getUUID(), color);
+        if (previous == null || previous != color) broadcastStoneGlow(player, color);
+    }
+
+    private static void tickStoneGlow(ServerPlayer player) {
+        TimedGlow glow = ACTIVE_GLOWS.get(player.getUUID());
+        if (glow == null) {
+            if (player.getPersistentData().getBoolean(GLOW_ACTIVE_TAG)) clearStoneGlow(player);
+            return;
+        }
+        int remaining = glow.ticksLeft() - 1;
+        if (remaining <= 0) {
+            clearStoneGlow(player);
+        } else {
+            ACTIVE_GLOWS.put(player.getUUID(), new TimedGlow(glow.color(), remaining));
+        }
+    }
+
+    private static void clearStoneGlow(ServerPlayer player) {
+        ACTIVE_GLOWS.remove(player.getUUID());
+        CompoundTag data = player.getPersistentData();
+        boolean wasActive = data.getBoolean(GLOW_ACTIVE_TAG);
+        if (wasActive) {
+            player.setGlowingTag(false);
+            data.remove(GLOW_ACTIVE_TAG);
+        }
+        Integer previous = SENT_GLOW_COLORS.remove(player.getUUID());
+        if (wasActive || previous != null) broadcastStoneGlow(player, -1);
+    }
+
+    private static void broadcastStoneGlow(ServerPlayer player, int color) {
+        PacketDistributor.sendToAllPlayers(new StoneGlowPayload(player.getUUID(), color));
+    }
+
+    private static void syncStoneGlowSnapshot(ServerPlayer joining) {
+        MinecraftServer server = joining.getServer();
+        if (server == null) return;
+        for (ServerPlayer other : server.getPlayerList().getPlayers()) {
+            if (other == joining) continue;
+            TimedGlow glow = ACTIVE_GLOWS.get(other.getUUID());
+            if (glow != null) {
+                PacketDistributor.sendToPlayer(joining, new StoneGlowPayload(other.getUUID(), glow.color()));
             }
         }
     }
