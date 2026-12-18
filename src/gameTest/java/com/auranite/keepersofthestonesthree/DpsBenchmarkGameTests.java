@@ -116,7 +116,16 @@ public class DpsBenchmarkGameTests {
                              double critDamage, double resonanceDamage,
                              int critHits, int doubleCritHits, double critTotalDamage,
                              int resonanceExplosions, int shatteredResonances,
-                             int attacks, int abilityUses) {}
+                             int attacks, int abilityUses,
+                             double abilityCritDamage, double abilityResonanceDamage) {
+        double ordinaryAttackDamage() {
+            return normalWeaponDamage + critDamage - abilityCritDamage;
+        }
+
+        double directAbilityDamage() {
+            return normalAbilityDamage + abilityCritDamage;
+        }
+    }
 
     private static StoneProfile profile(String element) {
         return switch (element) {
@@ -134,7 +143,7 @@ public class DpsBenchmarkGameTests {
 
     private static DpsResult emptyResult(String element, String itemId) {
         return new DpsResult(element, itemId, false, DURATION_SECONDS,
-                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
 
     private record BenchmarkCase(String label, String element, ResourceKey<Level> dimension) {}
@@ -184,6 +193,17 @@ public class DpsBenchmarkGameTests {
                         + result.critDamage() + result.resonanceDamage() + result.otherDamage();
                 helper.assertTrue(Math.abs(chartPartition - result.totalDamage()) < 0.05,
                         result.element() + " crit/resonance partition must equal measured health loss");
+                helper.assertTrue(Math.abs(result.normalAbilityDamage() + result.abilityCritDamage()
+                                + result.abilityResonanceDamage() - result.abilityDamage()) < 0.05,
+                        result.element() + " ability partition must include critical and resonance ability hits");
+                double ordinaryAttacks = result.ordinaryAttackDamage();
+                double directAbilityDamage = result.directAbilityDamage();
+                double sourceChartPartition = ordinaryAttacks + directAbilityDamage
+                        + result.resonanceDamage() + result.otherDamage();
+                helper.assertTrue(Math.abs(sourceChartPartition - result.totalDamage()) < 0.05,
+                        result.element() + " source chart must not count ability damage twice");
+                helper.assertTrue(Math.abs(directAbilityDamage - (result.abilityDamage() - result.abilityResonanceDamage())) < 0.05,
+                        result.element() + " direct ability damage must exclude all resonance hits");
                 helper.assertTrue(result.critHits() > 0 && result.critTotalDamage() > 0,
                         result.element() + " must include critical hits");
                 helper.assertTrue(result.critTotalDamage() >= result.critDamage() - 0.05,
@@ -194,6 +214,11 @@ public class DpsBenchmarkGameTests {
                 if (List.of("fire", "air", "earth", "ether", "ice", "lightning").contains(stone)) {
                     helper.assertTrue(result.abilityDamage() > 0,
                             result.element() + " must include damage from its ability");
+                }
+                if (stone.equals("ether")) {
+                    helper.assertTrue(directAbilityDamage < 0.05, "ether's shattered resonance belongs only in resonance damage");
+                } else if (stone.equals("lightning")) {
+                    helper.assertTrue(directAbilityDamage > 0, "lightning's critical discharge belongs in ability damage");
                 }
             } else {
                 helper.assertTrue(result.totalDamage() == 0 && result.dps() == 0,
@@ -357,7 +382,7 @@ public class DpsBenchmarkGameTests {
                 tracker.critDamage, tracker.resonanceDamage,
                 tracker.critHits, tracker.doubleCritHits, tracker.critTotalDamage,
                 tracker.resonanceExplosions, tracker.shatteredResonances,
-                attacks, abilityUses);
+                attacks, abilityUses, tracker.abilityCritDamage, tracker.abilityResonanceDamage);
     }
 
     /**
@@ -512,6 +537,8 @@ public class DpsBenchmarkGameTests {
         double normalAbilityDamage;
         double critDamage;
         double resonanceDamage;
+        double abilityCritDamage;
+        double abilityResonanceDamage;
         int critHits;
         int doubleCritHits;
         double critTotalDamage;
@@ -669,8 +696,10 @@ public class DpsBenchmarkGameTests {
                 // Already counted as otherDamage above; resonance/crit stats still overlap it.
             } else if (info.resonance) {
                 resonanceDamage += damage;
+                if (info.category == DamageCategory.ABILITY) abilityResonanceDamage += damage;
             } else if (info.critical) {
                 critDamage += damage;
+                if (info.category == DamageCategory.ABILITY) abilityCritDamage += damage;
             } else if (info.category == DamageCategory.WEAPON) {
                 normalWeaponDamage += damage;
             } else {
@@ -685,7 +714,8 @@ public class DpsBenchmarkGameTests {
                 .append("weapon_damage,ability_damage,other_damage,")
                 .append("normal_weapon_damage,normal_ability_damage,crit_damage,resonance_damage,")
                 .append("crit_hits,double_crit_hits,crit_total_damage,")
-                .append("resonance_explosions,shattered_resonances,attacks,ability_uses\n");
+                .append("resonance_explosions,shattered_resonances,attacks,ability_uses,")
+                .append("ability_crit_damage,ability_resonance_damage,ordinary_attack_damage,direct_ability_damage\n");
         for (DpsResult result : results) {
             csv.append(result.element()).append(',')
                     .append(result.itemId()).append(',')
@@ -706,11 +736,15 @@ public class DpsBenchmarkGameTests {
                     .append(result.resonanceExplosions()).append(',')
                     .append(result.shatteredResonances()).append(',')
                     .append(result.attacks()).append(',')
-                    .append(result.abilityUses()).append('\n');
+                    .append(result.abilityUses()).append(',')
+                    .append(format(result.abilityCritDamage())).append(',')
+                    .append(format(result.abilityResonanceDamage())).append(',')
+                    .append(format(result.ordinaryAttackDamage())).append(',')
+                    .append(format(result.directAbilityDamage())).append('\n');
             System.out.println("KOTS_DPS|" + result.element() + "|dps=" + format(result.dps())
                     + "|total=" + format(result.totalDamage())
-                    + "|weapon=" + format(result.weaponDamage())
-                    + "|ability=" + format(result.abilityDamage())
+                    + "|ordinaryAttacks=" + format(result.ordinaryAttackDamage())
+                    + "|ability=" + format(result.directAbilityDamage())
                     + "|other=" + format(result.otherDamage())
                     + "|normalWeapon=" + format(result.normalWeaponDamage())
                     + "|normalAbility=" + format(result.normalAbilityDamage())

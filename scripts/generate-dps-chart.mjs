@@ -13,12 +13,16 @@ const lines = text.split(/\r?\n/).filter(Boolean);
 if (lines.length < 2) throw new Error(`No data rows in ${input}`);
 
 const header = lines[0].split(",");
+const hasAbilityBreakdown = header.includes("ability_crit_damage") && header.includes("ability_resonance_damage");
 const rows = lines.slice(1).map((line) => {
     const cells = line.split(",");
     const row = {};
     header.forEach((name, index) => {
         row[name] = cells[index] ?? "";
     });
+    if (!hasAbilityBreakdown && Math.abs(Number(row.ability_damage) - Number(row.normal_ability_damage)) > 0.001) {
+        throw new Error(`CSV lacks the critical/resonance ability breakdown for ${row.element}. Run the benchmark again.`);
+    }
     return {
         element: row.element,
         itemId: row.item_id,
@@ -26,12 +30,9 @@ const rows = lines.slice(1).map((line) => {
         duration: Number(row.duration_seconds),
         total: Number(row.total_damage),
         dps: Number(row.dps),
-        weapon: Number(row.weapon_damage),
-        ability: Number(row.ability_damage),
+        ordinaryAttacks: Number(row.ordinary_attack_damage ?? (Number(row.normal_weapon_damage) + Number(row.crit_damage) - Number(row.ability_crit_damage ?? 0))),
+        directAbility: Number(row.direct_ability_damage ?? (Number(row.normal_ability_damage) + Number(row.ability_crit_damage ?? 0))),
         other: Number(row.other_damage),
-        normalWeapon: Number(row.normal_weapon_damage),
-        normalAbility: Number(row.normal_ability_damage),
-        crit: Number(row.crit_damage),
         resonance: Number(row.resonance_damage),
         critHits: Number(row.crit_hits),
         doubleCritHits: Number(row.double_crit_hits),
@@ -57,7 +58,6 @@ const scale = plotWidth / maxDps;
 const colors = {
     weapon: "#3b82f6",
     ability: "#f97316",
-    crit: "#eab308",
     resonance: "#a855f7",
     other: "#64748b",
     placeholder: "#cbd5e1",
@@ -87,18 +87,17 @@ function formatDps(value) {
 const parts = [];
 parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`);
 parts.push(`<rect width="${width}" height="${height}" fill="#ffffff"/>`);
-parts.push(`<text x="${left}" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Keepers of the Stones II — DPS по камням (криты и резонанс)</text>`);
-parts.push(`<text x="${left}" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">${rows[0]?.duration ?? 60} с боя по нейтральной корове (0 брони, 0 сопротивлений): оружие, способности, криты, резонанс и доп. пассивки.</text>`);
-parts.push(`<text x="${left}" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Доп. пассивки активны; эфир измерен отдельно в Верхнем мире, Незере и Крае. Крит+резонанс отнесены к резонансу.</text>`);
+parts.push(`<text x="${left}" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Keepers of the Stones II — DPS by Stone</text>`);
+parts.push(`<text x="${left}" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">${rows[0]?.duration ?? 60} seconds of combat against a neutral cow (0 armor, 0 resistances); extra passives active.</text>`);
+parts.push(`<text x="${left}" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Critical hits are included in their source's damage. All resonance hits, including shattered ones, are shown separately.</text>`);
 
 const legendY = 112;
 const legendItems = [
-    ["Оружие", colors.weapon],
-    ["Способности", colors.ability],
-    ["Криты", colors.crit],
-    ["Взрыв резонанса", colors.resonance],
-    ["Прочее", colors.other],
-    ["Заглушки (0 DPS)", colors.placeholder],
+    ["Normal Attacks", colors.weapon],
+    ["Abilities", colors.ability],
+    ["Resonance", colors.resonance],
+    ["Other", colors.other],
+    ["Placeholders (0 DPS)", colors.placeholder],
 ];
 let legendX = left;
 for (const [label, color] of legendItems) {
@@ -131,16 +130,16 @@ rows.forEach((row, index) => {
 
     let cursor = left;
     const segments = [
-        [row.normalWeapon, colors.weapon, "оружие"],
-        [row.normalAbility, colors.ability, "способности"],
-        [row.crit, colors.crit, "криты"],
-        [row.resonance, colors.resonance, "резонанс"],
-        [row.other, colors.other, "прочее"],
+        [row.ordinaryAttacks, colors.weapon, "normal attacks"],
+        [row.directAbility, colors.ability, "abilities"],
+        [row.resonance, colors.resonance, "resonance"],
+        [row.other, colors.other, "other"],
     ];
     const tooltip = `${row.element}: ${formatDps(row.dps)} DPS\n` +
         segments.map(([damage, , name]) => `${name}: ${formatDps(damage / row.duration)} DPS`).join("\n") +
-        `\nкритов: ${row.critHits}${row.doubleCritHits > 0 ? ` (двойных: ${row.doubleCritHits})` : ""}` +
-        `\nрезонансов: ${row.resonanceExplosions} пороговых, ${row.shatteredResonances} расколотых`;
+        `\nability uses: ${row.abilityUses}` +
+        `\ncrits: ${row.critHits}${row.doubleCritHits > 0 ? ` (double crits: ${row.doubleCritHits})` : ""}` +
+        `\nresonances: ${row.resonanceExplosions} threshold, ${row.shatteredResonances} shattered`;
     parts.push(`<g><title>${esc(tooltip)}</title>`);
     for (const [damage, color] of segments) {
         if (damage <= 0) continue;
@@ -153,7 +152,7 @@ rows.forEach((row, index) => {
 });
 
 const footerY = height - 28;
-parts.push(`<text x="${left}" y="${footerY}" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Источник: ${esc(path.basename(input))}; замеров: ${rows.length}; реализовано: ${rows.filter((row) => row.implemented).length}; цель без сопротивлений; фиксированный seed для воспроизводимости.</text>`);
+parts.push(`<text x="${left}" y="${footerY}" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Source: ${esc(path.basename(input))}; measurements: ${rows.length}; implemented: ${rows.filter((row) => row.implemented).length}; target has no resistances; fixed seed for reproducibility.</text>`);
 parts.push("</svg>");
 
 fs.mkdirSync(path.dirname(output), { recursive: true });

@@ -1,20 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1530" viewBox="0 0 1240 1530">
 <rect width="1240" height="1530" fill="#ffffff"/>
-<text x="170" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Keepers of the Stones II — DPS по камням (криты и резонанс)</text>
-<text x="170" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">60 с боя по нейтральной корове (0 брони, 0 сопротивлений): оружие, способности, криты, резонанс и доп. пассивки.</text>
-<text x="170" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Доп. пассивки активны; эфир измерен отдельно в Верхнем мире, Незере и Крае. Крит+резонанс отнесены к резонансу.</text>
+<text x="170" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Keepers of the Stones II — DPS by Stone</text>
+<text x="170" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">60 seconds of combat against a neutral cow (0 armor, 0 resistances); extra passives active.</text>
+<text x="170" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Critical hits are included in their source's damage. All resonance hits, including shattered ones, are shown separately.</text>
 <rect x="170" y="102" width="14" height="14" rx="2" fill="#3b82f6"/>
-<text x="190" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Оружие</text>
-<rect x="259.2" y="102" width="14" height="14" rx="2" fill="#f97316"/>
-<text x="279.2" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Способности</text>
-<rect x="384.4" y="102" width="14" height="14" rx="2" fill="#eab308"/>
-<text x="404.4" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Криты</text>
-<rect x="466.4" y="102" width="14" height="14" rx="2" fill="#a855f7"/>
-<text x="486.4" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Взрыв резонанса</text>
-<rect x="620.4" y="102" width="14" height="14" rx="2" fill="#64748b"/>
-<text x="640.4" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Прочее</text>
-<rect x="709.6" y="102" width="14" height="14" rx="2" fill="#cbd5e1"/>
-<text x="729.6" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Заглушки (0 DPS)</text>
+<text x="190" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Normal Attacks</text>
+<rect x="316.8" y="102" width="14" height="14" rx="2" fill="#f97316"/>
+<text x="336.8" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Abilities</text>
+<rect x="427.6" y="102" width="14" height="14" rx="2" fill="#a855f7"/>
+<text x="447.6" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Resonance</text>
+<rect x="538.4" y="102" width="14" height="14" rx="2" fill="#64748b"/>
+<text x="558.4" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Other</text>
+<rect x="620.4" y="102" width="14" height="14" rx="2" fill="#cbd5e1"/>
+<text x="640.4" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Placeholders (0 DPS)</text>
 <line x1="170" y1="136" x2="170" y2="1468" stroke="#e2e8f0" stroke-width="1"/>
 <text x="170" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0.00</text>
 <line x1="362" y1="136" x2="362" y2="1468" stroke="#e2e8f0" stroke-width="1"/>
@@ -29,131 +27,124 @@
 <text x="1130" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">17.69</text>
 <text x="158" y="163" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">fire</text>
 <g><title>fire: 17.69 DPS
-оружие: 8.27 DPS
-способности: 1.22 DPS
-криты: 6.93 DPS
-резонанс: 1.22 DPS
-прочее: 0.05 DPS
-критов: 20
-резонансов: 3 пороговых, 0 расколотых</title>
-<rect x="170.00" y="152" width="448.81" height="13" fill="#3b82f6"/>
-<rect x="618.81" y="152" width="66.09" height="13" fill="#f97316"/>
-<rect x="684.90" y="152" width="376.03" height="13" fill="#eab308"/>
+normal attacks: 13.88 DPS
+abilities: 2.54 DPS
+resonance: 1.22 DPS
+other: 0.05 DPS
+ability uses: 4
+crits: 20
+resonances: 3 threshold, 0 shattered</title>
+<rect x="170.00" y="152" width="753.21" height="13" fill="#3b82f6"/>
+<rect x="923.21" y="152" width="137.71" height="13" fill="#f97316"/>
 <rect x="1060.92" y="152" width="66.37" height="13" fill="#a855f7"/>
 <rect x="1127.29" y="152" width="2.71" height="13" fill="#64748b"/>
 <text x="1138.00" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.69 DPS</text>
 </g>
 <text x="158" y="188" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">air</text>
 <g><title>air: 17.08 DPS
-оружие: 4.16 DPS
-способности: 2.02 DPS
-криты: 6.39 DPS
-резонанс: 4.52 DPS
-прочее: 0.00 DPS
-критов: 37
-резонансов: 6 пороговых, 9 расколотых</title>
-<rect x="170.00" y="177" width="225.45" height="13" fill="#3b82f6"/>
-<rect x="395.45" y="177" width="109.39" height="13" fill="#f97316"/>
-<rect x="504.84" y="177" width="346.74" height="13" fill="#eab308"/>
+normal attacks: 9.34 DPS
+abilities: 3.23 DPS
+resonance: 4.52 DPS
+other: 0.00 DPS
+ability uses: 9
+crits: 37
+resonances: 6 threshold, 9 shattered</title>
+<rect x="170.00" y="177" width="506.56" height="13" fill="#3b82f6"/>
+<rect x="676.56" y="177" width="175.02" height="13" fill="#f97316"/>
 <rect x="851.58" y="177" width="245.31" height="13" fill="#a855f7"/>
 <text x="1104.90" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.08 DPS</text>
 </g>
 <text x="158" y="213" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">earth</text>
 <g><title>earth: 17.07 DPS
-оружие: 7.88 DPS
-способности: 1.54 DPS
-криты: 6.97 DPS
-резонанс: 0.68 DPS
-прочее: 0.00 DPS
-критов: 9
-резонансов: 1 пороговых, 0 расколотых</title>
-<rect x="170.00" y="202" width="427.57" height="13" fill="#3b82f6"/>
-<rect x="597.57" y="202" width="83.34" height="13" fill="#f97316"/>
-<rect x="680.92" y="202" width="378.16" height="13" fill="#eab308"/>
+normal attacks: 12.51 DPS
+abilities: 3.88 DPS
+resonance: 0.68 DPS
+other: 0.00 DPS
+ability uses: 3
+crits: 9
+resonances: 1 threshold, 0 shattered</title>
+<rect x="170.00" y="202" width="678.63" height="13" fill="#3b82f6"/>
+<rect x="848.63" y="202" width="210.44" height="13" fill="#f97316"/>
 <rect x="1059.07" y="202" width="36.92" height="13" fill="#a855f7"/>
 <text x="1103.99" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.07 DPS</text>
 </g>
 <text x="158" y="238" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">water</text>
 <g><title>water: 17.11 DPS
-оружие: 8.62 DPS
-способности: 0.00 DPS
-криты: 5.20 DPS
-резонанс: 3.29 DPS
-прочее: 0.00 DPS
-критов: 22
-резонансов: 6 пороговых, 0 расколотых</title>
-<rect x="170.00" y="227" width="467.83" height="13" fill="#3b82f6"/>
-<rect x="637.83" y="227" width="282.26" height="13" fill="#eab308"/>
+normal attacks: 13.82 DPS
+abilities: 0.00 DPS
+resonance: 3.29 DPS
+other: 0.00 DPS
+ability uses: 0
+crits: 22
+resonances: 6 threshold, 0 shattered</title>
+<rect x="170.00" y="227" width="750.10" height="13" fill="#3b82f6"/>
 <rect x="920.10" y="227" width="178.49" height="13" fill="#a855f7"/>
 <text x="1106.59" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.11 DPS</text>
 </g>
 <text x="158" y="263" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ether_overworld</text>
 <g><title>ether_overworld: 16.77 DPS
-оружие: 7.04 DPS
-способности: 0.00 DPS
-криты: 3.97 DPS
-резонанс: 5.76 DPS
-прочее: 0.00 DPS
-критов: 10
-резонансов: 2 пороговых, 4 расколотых</title>
-<rect x="170.00" y="252" width="381.82" height="13" fill="#3b82f6"/>
-<rect x="551.82" y="252" width="215.65" height="13" fill="#eab308"/>
+normal attacks: 11.01 DPS
+abilities: 0.00 DPS
+resonance: 5.76 DPS
+other: 0.00 DPS
+ability uses: 4
+crits: 10
+resonances: 2 threshold, 4 shattered</title>
+<rect x="170.00" y="252" width="597.47" height="13" fill="#3b82f6"/>
 <rect x="767.47" y="252" width="312.57" height="13" fill="#a855f7"/>
 <text x="1088.04" y="263" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">16.77 DPS</text>
 </g>
 <text x="158" y="288" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ether_nether</text>
 <g><title>ether_nether: 16.96 DPS
-оружие: 6.77 DPS
-способности: 0.00 DPS
-криты: 5.90 DPS
-резонанс: 4.29 DPS
-прочее: 0.00 DPS
-критов: 15
-резонансов: 1 пороговых, 3 расколотых</title>
-<rect x="170.00" y="277" width="367.46" height="13" fill="#3b82f6"/>
-<rect x="537.46" y="277" width="319.92" height="13" fill="#eab308"/>
+normal attacks: 12.67 DPS
+abilities: 0.00 DPS
+resonance: 4.29 DPS
+other: 0.00 DPS
+ability uses: 3
+crits: 15
+resonances: 1 threshold, 3 shattered</title>
+<rect x="170.00" y="277" width="687.38" height="13" fill="#3b82f6"/>
 <rect x="857.38" y="277" width="232.72" height="13" fill="#a855f7"/>
 <text x="1098.10" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">16.96 DPS</text>
 </g>
 <text x="158" y="313" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ether_end</text>
 <g><title>ether_end: 16.96 DPS
-оружие: 6.77 DPS
-способности: 0.00 DPS
-криты: 5.90 DPS
-резонанс: 4.29 DPS
-прочее: 0.00 DPS
-критов: 15
-резонансов: 1 пороговых, 3 расколотых</title>
-<rect x="170.00" y="302" width="367.46" height="13" fill="#3b82f6"/>
-<rect x="537.46" y="302" width="319.92" height="13" fill="#eab308"/>
+normal attacks: 12.67 DPS
+abilities: 0.00 DPS
+resonance: 4.29 DPS
+other: 0.00 DPS
+ability uses: 3
+crits: 15
+resonances: 1 threshold, 3 shattered</title>
+<rect x="170.00" y="302" width="687.38" height="13" fill="#3b82f6"/>
 <rect x="857.38" y="302" width="232.72" height="13" fill="#a855f7"/>
 <text x="1098.10" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">16.96 DPS</text>
 </g>
 <text x="158" y="338" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ice</text>
 <g><title>ice: 17.18 DPS
-оружие: 7.17 DPS
-способности: 0.80 DPS
-криты: 7.01 DPS
-резонанс: 2.20 DPS
-прочее: 0.00 DPS
-критов: 17
-резонансов: 4 пороговых, 0 расколотых</title>
-<rect x="170.00" y="327" width="389.05" height="13" fill="#3b82f6"/>
-<rect x="559.05" y="327" width="43.57" height="13" fill="#f97316"/>
-<rect x="602.62" y="327" width="380.16" height="13" fill="#eab308"/>
+normal attacks: 12.22 DPS
+abilities: 2.76 DPS
+resonance: 2.20 DPS
+other: 0.00 DPS
+ability uses: 9
+crits: 17
+resonances: 4 threshold, 0 shattered</title>
+<rect x="170.00" y="327" width="663.06" height="13" fill="#3b82f6"/>
+<rect x="833.06" y="327" width="149.72" height="13" fill="#f97316"/>
 <rect x="982.78" y="327" width="119.37" height="13" fill="#a855f7"/>
 <text x="1110.16" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.18 DPS</text>
 </g>
 <text x="158" y="363" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">lightning</text>
 <g><title>lightning: 17.35 DPS
-оружие: 0.00 DPS
-способности: 0.00 DPS
-криты: 15.79 DPS
-резонанс: 1.55 DPS
-прочее: 0.00 DPS
-критов: 97 (двойных: 25)
-резонансов: 5 пороговых, 0 расколотых</title>
-<rect x="170.00" y="352" width="856.96" height="13" fill="#eab308"/>
+normal attacks: 14.51 DPS
+abilities: 1.28 DPS
+resonance: 1.55 DPS
+other: 0.00 DPS
+ability uses: 2
+crits: 97 (double crits: 25)
+resonances: 5 threshold, 0 shattered</title>
+<rect x="170.00" y="352" width="787.29" height="13" fill="#3b82f6"/>
+<rect x="957.29" y="352" width="69.67" height="13" fill="#f97316"/>
 <rect x="1026.96" y="352" width="84.23" height="13" fill="#a855f7"/>
 <text x="1119.19" y="363" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.35 DPS</text>
 </g>
@@ -286,5 +277,5 @@
 <text x="158" y="1438" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">destruction</text>
 <rect x="170" y="1427" width="960" height="13" fill="#f8fafc"/>
 <text x="176" y="1438" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
-<text x="170" y="1502" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Источник: dps-benchmark.csv; замеров: 52; реализовано: 9; цель без сопротивлений; фиксированный seed для воспроизводимости.</text>
+<text x="170" y="1502" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Source: dps-benchmark.csv; measurements: 52; implemented: 9; target has no resistances; fixed seed for reproducibility.</text>
 </svg>
