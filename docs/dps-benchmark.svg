@@ -82,43 +82,43 @@ resonances: 6 threshold, 0 shattered</title>
 <text x="1106.59" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.11 DPS</text>
 </g>
 <text x="158" y="263" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ether_overworld</text>
-<g><title>ether_overworld: 16.77 DPS
-normal attacks: 11.01 DPS
+<g><title>ether_overworld: 16.94 DPS
+normal attacks: 11.18 DPS
 abilities: 0.00 DPS
 resonance: 5.76 DPS
 other: 0.00 DPS
 ability uses: 4
 crits: 10
 resonances: 2 threshold, 4 shattered</title>
-<rect x="170.00" y="252" width="597.47" height="13" fill="#3b82f6"/>
-<rect x="767.47" y="252" width="312.57" height="13" fill="#a855f7"/>
-<text x="1088.04" y="263" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">16.77 DPS</text>
+<rect x="170.00" y="252" width="606.45" height="13" fill="#3b82f6"/>
+<rect x="776.45" y="252" width="312.57" height="13" fill="#a855f7"/>
+<text x="1097.03" y="263" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">16.94 DPS</text>
 </g>
 <text x="158" y="288" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ether_nether</text>
-<g><title>ether_nether: 16.96 DPS
-normal attacks: 12.67 DPS
+<g><title>ether_nether: 17.20 DPS
+normal attacks: 12.91 DPS
 abilities: 0.00 DPS
 resonance: 4.29 DPS
 other: 0.00 DPS
 ability uses: 3
 crits: 15
 resonances: 1 threshold, 3 shattered</title>
-<rect x="170.00" y="277" width="687.38" height="13" fill="#3b82f6"/>
-<rect x="857.38" y="277" width="232.72" height="13" fill="#a855f7"/>
-<text x="1098.10" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">16.96 DPS</text>
+<rect x="170.00" y="277" width="700.71" height="13" fill="#3b82f6"/>
+<rect x="870.71" y="277" width="232.72" height="13" fill="#a855f7"/>
+<text x="1111.43" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.20 DPS</text>
 </g>
 <text x="158" y="313" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ether_end</text>
-<g><title>ether_end: 16.96 DPS
-normal attacks: 12.67 DPS
+<g><title>ether_end: 17.20 DPS
+normal attacks: 12.91 DPS
 abilities: 0.00 DPS
 resonance: 4.29 DPS
 other: 0.00 DPS
 ability uses: 3
 crits: 15
 resonances: 1 threshold, 3 shattered</title>
-<rect x="170.00" y="302" width="687.38" height="13" fill="#3b82f6"/>
-<rect x="857.38" y="302" width="232.72" height="13" fill="#a855f7"/>
-<text x="1098.10" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">16.96 DPS</text>
+<rect x="170.00" y="302" width="700.71" height="13" fill="#3b82f6"/>
+<rect x="870.71" y="302" width="232.72" height="13" fill="#a855f7"/>
+<text x="1111.43" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.20 DPS</text>
 </g>
 <text x="158" y="338" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ice</text>
 <g><title>ice: 17.18 DPS

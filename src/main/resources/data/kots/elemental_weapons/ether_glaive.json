@@ -2,7 +2,7 @@
   "item": "kots:ether_glaive",
   "base_element": "ETHER",
   "crit_chance": 0.14,
-  "crit_damage": 1.4,
+  "crit_damage": 1.5,
   "resonance_frequency": 220,
   "stages": {
     "1": { "element": "PHYSICAL", "accumulation_multiplier": 2.0, "damage_multiplier": 0.45 },
