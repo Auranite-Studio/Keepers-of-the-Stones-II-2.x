@@ -73,7 +73,10 @@ public class ElementalStoneCuriosHandler {
                 Kots3Items.ETHER_ARMOR_LEGGINGS, Kots3Items.ETHER_ARMOR_BOOTS, 0x24B3A7),
         ICE("Kots3IceSetGranted", "Kots3IceOriginalArmor", Kots3Items.ICE_STONE, Kots3Items.ICE_SPEAR,
                 Kots3Items.ICE_ARMOR_HELMET, Kots3Items.ICE_ARMOR_CHESTPLATE,
-                Kots3Items.ICE_ARMOR_LEGGINGS, Kots3Items.ICE_ARMOR_BOOTS, 0x00BFFF);
+                Kots3Items.ICE_ARMOR_LEGGINGS, Kots3Items.ICE_ARMOR_BOOTS, 0x00BFFF),
+        LIGHTNING("Kots3LightningSetGranted", "Kots3LightningOriginalArmor", Kots3Items.LIGHTNING_STONE, Kots3Items.LIGHTNING_FALCHION,
+                Kots3Items.LIGHTNING_ARMOR_HELMET, Kots3Items.LIGHTNING_ARMOR_CHESTPLATE,
+                Kots3Items.LIGHTNING_ARMOR_LEGGINGS, Kots3Items.LIGHTNING_ARMOR_BOOTS, 0xD86DF5);
 
         final String grantedTag;
         final String armorTag;
@@ -122,6 +125,10 @@ public class ElementalStoneCuriosHandler {
         return player.getPersistentData().getBoolean(StoneSet.ICE.grantedTag);
     }
 
+    public static boolean hasLightningSetGranted(ServerPlayer player) {
+        return player.getPersistentData().getBoolean(StoneSet.LIGHTNING.grantedTag);
+    }
+
     public static boolean hasFireStoneEquipped(ServerPlayer player) {
         return hasStoneEquipped(player, StoneSet.FIRE);
     }
@@ -144,6 +151,10 @@ public class ElementalStoneCuriosHandler {
 
     public static boolean hasIceStoneEquipped(ServerPlayer player) {
         return hasStoneEquipped(player, StoneSet.ICE);
+    }
+
+    public static boolean hasLightningStoneEquipped(ServerPlayer player) {
+        return hasStoneEquipped(player, StoneSet.LIGHTNING);
     }
 
     public static boolean hasAnyActiveStone(ServerPlayer player) {

@@ -1,6 +1,9 @@
 {
   "credit": "Made with Blockbench",
-  "parent": "lightning_falchion",
+  "textures": {
+    "0": "kots:block/lightning_falchion",
+    "particle": "kots:block/lightning_falchion"
+  },
   "texture_size": [
     32,
     32

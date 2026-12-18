@@ -14,6 +14,8 @@ import com.auranite.keepersofthestonesthree.elements.ether.item.EtherGlaiveItem;
 import com.auranite.keepersofthestonesthree.elements.ether.item.EtherArmorItem;
 import com.auranite.keepersofthestonesthree.elements.ice.item.IceSpearItem;
 import com.auranite.keepersofthestonesthree.elements.ice.item.IceArmorItem;
+import com.auranite.keepersofthestonesthree.elements.lightning.item.LightningFalchionItem;
+import com.auranite.keepersofthestonesthree.elements.lightning.item.LightningArmorItem;
 
 import com.auranite.keepersofthestonesthree.KeepersOfTheStonesIIIMod;
 import com.auranite.keepersofthestonesthree.materials.AmplifierRingItem;
@@ -76,6 +78,12 @@ public class Kots3Items {
     public static final DeferredItem<Item> ICE_ARMOR_CHESTPLATE;
     public static final DeferredItem<Item> ICE_ARMOR_LEGGINGS;
     public static final DeferredItem<Item> ICE_ARMOR_BOOTS;
+    public static final DeferredItem<Item> LIGHTNING_STONE;
+    public static final DeferredItem<Item> LIGHTNING_FALCHION;
+    public static final DeferredItem<Item> LIGHTNING_ARMOR_HELMET;
+    public static final DeferredItem<Item> LIGHTNING_ARMOR_CHESTPLATE;
+    public static final DeferredItem<Item> LIGHTNING_ARMOR_LEGGINGS;
+    public static final DeferredItem<Item> LIGHTNING_ARMOR_BOOTS;
 
     private static final Item.Properties STONE_PROPS = new Item.Properties()
             .stacksTo(1)
@@ -123,6 +131,13 @@ public class Kots3Items {
         ICE_ARMOR_CHESTPLATE = REGISTRY.register("ice_armor_chestplate", IceArmorItem.Chestplate::new);
         ICE_ARMOR_LEGGINGS = REGISTRY.register("ice_armor_leggings", IceArmorItem.Leggings::new);
         ICE_ARMOR_BOOTS = REGISTRY.register("ice_armor_boots", IceArmorItem.Boots::new);
+        LIGHTNING_STONE = REGISTRY.register("lightning_stone", () -> new ElementalStoneItem(
+                new Item.Properties().stacksTo(1).rarity(Rarity.RARE), "lightning", "discharge"));
+        LIGHTNING_FALCHION = REGISTRY.register("lightning_falchion", LightningFalchionItem::new);
+        LIGHTNING_ARMOR_HELMET = REGISTRY.register("lightning_armor_helmet", LightningArmorItem.Helmet::new);
+        LIGHTNING_ARMOR_CHESTPLATE = REGISTRY.register("lightning_armor_chestplate", LightningArmorItem.Chestplate::new);
+        LIGHTNING_ARMOR_LEGGINGS = REGISTRY.register("lightning_armor_leggings", LightningArmorItem.Leggings::new);
+        LIGHTNING_ARMOR_BOOTS = REGISTRY.register("lightning_armor_boots", LightningArmorItem.Boots::new);
     }
 
     public static final DeferredRegister<ArmorMaterial> ARMOR = DeferredRegister.create(Registries.ARMOR_MATERIAL, "kots");
@@ -135,7 +150,7 @@ public class Kots3Items {
 
     static {
         for (String element : ELEMENTS.subList(5, ELEMENTS.size())) {
-            if (element.equals("ice")) continue;
+            if (element.equals("ice") || element.equals("lightning")) continue;
             REGISTRY.register(element + "_stone", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)) {
                 @Override
                 public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {

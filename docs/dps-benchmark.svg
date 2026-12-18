@@ -144,9 +144,19 @@
 <rect x="982.78" y="327" width="119.37" height="13" fill="#a855f7"/>
 <text x="1110.16" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.18 DPS</text>
 </g>
-<text x="158" y="363" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">lightning</text>
-<rect x="170" y="352" width="960" height="13" fill="#f8fafc"/>
-<text x="176" y="363" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="363" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">lightning</text>
+<g><title>lightning: 17.35 DPS
+оружие: 0.00 DPS
+способности: 0.00 DPS
+криты: 15.79 DPS
+резонанс: 1.55 DPS
+прочее: 0.00 DPS
+критов: 97 (двойных: 25)
+резонансов: 5 пороговых, 0 расколотых</title>
+<rect x="170.00" y="352" width="856.96" height="13" fill="#eab308"/>
+<rect x="1026.96" y="352" width="84.23" height="13" fill="#a855f7"/>
+<text x="1119.19" y="363" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.35 DPS</text>
+</g>
 <text x="158" y="388" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">energy</text>
 <rect x="170" y="377" width="960" height="13" fill="#f8fafc"/>
 <text x="176" y="388" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
@@ -276,5 +286,5 @@
 <text x="158" y="1438" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">destruction</text>
 <rect x="170" y="1427" width="960" height="13" fill="#f8fafc"/>
 <text x="176" y="1438" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
-<text x="170" y="1502" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Источник: dps-benchmark.csv; замеров: 52; реализовано: 8; цель без сопротивлений; фиксированный seed для воспроизводимости.</text>
+<text x="170" y="1502" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Источник: dps-benchmark.csv; замеров: 52; реализовано: 9; цель без сопротивлений; фиксированный seed для воспроизводимости.</text>
 </svg>

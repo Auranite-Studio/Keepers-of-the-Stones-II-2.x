@@ -10,6 +10,7 @@ import com.auranite.keepersofthestonesthree.elements.earth.server.EarthStoneAbil
 import com.auranite.keepersofthestonesthree.elements.ether.server.EtherStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.elements.fire.server.FireStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.elements.ice.server.IceStoneAbilityHandler;
+import com.auranite.keepersofthestonesthree.elements.lightning.server.LightningStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.elements.water.server.WaterStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.elements.wind.server.WindStoneAbilityHandler;
 import com.auranite.keepersofthestonesthree.registry.Kots3Items;
@@ -68,7 +69,7 @@ import java.util.function.Supplier;
 /**
  * Measures sustained single-target DPS for every registered stone.
  *
- * <p>The six implemented stones fight a high-health training dummy in a neutral open-sky
+ * <p>The seven implemented stones fight a high-health training dummy in a neutral open-sky
  * overworld arena for 60 seconds. The dummy is a cow: it has no armor and is absent from every
  * elemental resistance/weakness tag, so its resistance to all damage elements is zero. Weapon attacks use the equipped weapon's real attack
  * damage and attack-speed cadence; damaging abilities are used whenever their own
@@ -77,8 +78,8 @@ import java.util.function.Supplier;
  * stone so the report is reproducible. The arena also satisfies each stone's additional
  * passive environment condition for the duration of its measurement (a lit campfire for
  * fire, open sky for wind, a roof for earth, nearby water for water, and a frozen biome for
- * ice), and restores the arena afterwards. Ether is measured separately in the Overworld,
- * Nether and End because its additional passive differs by dimension. The 44 placeholder
+ * ice, rain for lightning), and restores the arena afterwards. Ether is measured separately in the Overworld,
+ * Nether and End because its additional passive differs by dimension. The 43 placeholder
  * stones have no weapon or ability and are reported with zero damage.</p>
  */
 @GameTestHolder("kots")
@@ -97,6 +98,7 @@ public class DpsBenchmarkGameTests {
     private static final WaterStoneAbilityHandler WATER_HANDLER = new WaterStoneAbilityHandler();
     private static final EtherStoneAbilityHandler ETHER_HANDLER = new EtherStoneAbilityHandler();
     private static final IceStoneAbilityHandler ICE_HANDLER = new IceStoneAbilityHandler();
+    private static final LightningStoneAbilityHandler LIGHTNING_HANDLER = new LightningStoneAbilityHandler();
 
     private static final BenchmarkObserver OBSERVER = new BenchmarkObserver();
     private static volatile DamageTracker activeTracker;
@@ -124,6 +126,7 @@ public class DpsBenchmarkGameTests {
             case "water" -> new StoneProfile(Kots3Items.WATER_STONE.get(), Kots3Items.WATER_KATANA.get());
             case "ether" -> new StoneProfile(Kots3Items.ETHER_STONE.get(), Kots3Items.ETHER_GLAIVE.get());
             case "ice" -> new StoneProfile(Kots3Items.ICE_STONE.get(), Kots3Items.ICE_SPEAR.get());
+            case "lightning" -> new StoneProfile(Kots3Items.LIGHTNING_STONE.get(), Kots3Items.LIGHTNING_FALCHION.get());
             default -> new StoneProfile(BuiltInRegistries.ITEM.get(
                     ResourceLocation.fromNamespaceAndPath("kots", element + "_stone")), null);
         };
@@ -188,7 +191,7 @@ public class DpsBenchmarkGameTests {
                 helper.assertTrue(result.resonanceDamage() >= 0,
                         result.element() + " resonance damage must not be negative");
                 String stone = result.element().startsWith("ether") ? "ether" : result.element();
-                if (List.of("fire", "air", "earth", "ether", "ice").contains(stone)) {
+                if (List.of("fire", "air", "earth", "ether", "ice", "lightning").contains(stone)) {
                     helper.assertTrue(result.abilityDamage() > 0,
                             result.element() + " must include damage from its ability");
                 }
@@ -319,6 +322,9 @@ public class DpsBenchmarkGameTests {
                             abilityUses++;
                         }
                     }
+                    case "lightning" -> {
+                        if (LightningStoneAbilityHandler.tryUseDischarge(player, target)) abilityUses++;
+                    }
                     default -> {
                         // Water's ability is healing and deals no damage.
                     }
@@ -365,6 +371,7 @@ public class DpsBenchmarkGameTests {
         private BlockState originalState;
         private LevelChunk biomeChunk;
         private Holder<Biome> originalBiome;
+        private Float originalRainLevel;
 
         ArenaEnvironment(ServerLevel level) {
             this.level = level;
@@ -386,6 +393,10 @@ public class DpsBenchmarkGameTests {
                     var frozen = level.holderOrThrow(Biomes.FROZEN_OCEAN);
                     biomeChunk.fillBiomesFromNoise((x, y, z, climate) -> frozen, sampler);
                 }
+                case "lightning" -> {
+                    originalRainLevel = level.getRainLevel(1.0F);
+                    level.setRainLevel(1.0F);
+                }
                 default -> {
                     // Wind's open-sky and ether's per-dimension conditions are handled separately.
                 }
@@ -399,6 +410,7 @@ public class DpsBenchmarkGameTests {
         }
 
         void restore() {
+            if (originalRainLevel != null) level.setRainLevel(originalRainLevel);
             if (modifiedPos != null) {
                 level.setBlockAndUpdate(modifiedPos, originalState);
                 modifiedPos = null;
@@ -423,6 +435,7 @@ public class DpsBenchmarkGameTests {
             case "water" -> WATER_HANDLER.onPlayerTick(event);
             case "ether" -> ETHER_HANDLER.onPlayerTick(event);
             case "ice" -> ICE_HANDLER.onPlayerTick(event);
+            case "lightning" -> LIGHTNING_HANDLER.onPlayerTick(event);
             default -> { }
         }
     }
@@ -436,6 +449,7 @@ public class DpsBenchmarkGameTests {
             case "water" -> WATER_HANDLER.onPlayerLogout(event);
             case "ether" -> ETHER_HANDLER.onPlayerLogout(event);
             case "ice" -> ICE_HANDLER.onPlayerLogout(event);
+            case "lightning" -> LIGHTNING_HANDLER.onPlayerLogout(event);
             default -> { }
         }
     }
@@ -546,6 +560,7 @@ public class DpsBenchmarkGameTests {
                 case "earth" -> EarthStoneAbilityHandler.isApplyingEarthquake(target, attacker);
                 case "ether" -> EtherStoneAbilityHandler.isApplyingEtherStrike(target, attacker);
                 case "ice" -> IceStoneAbilityHandler.isApplyingFrostBeam(target, attacker);
+                case "lightning" -> LightningStoneAbilityHandler.isApplyingDischarge(target, attacker);
                 default -> false;
             };
             return ability ? DamageCategory.ABILITY : DamageCategory.WEAPON;

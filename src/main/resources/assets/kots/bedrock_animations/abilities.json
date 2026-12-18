@@ -1,6 +1,13 @@
 {
   "format_version": "1.8.0",
   "animations": {
+    "animation.player.ability.discharge": {
+      "animation_length": 0.55,
+      "bones": {
+        "right_arm": {"rotation": {"0.0": [-25, 0, 8], "0.08": [-156, -8, 18], "0.18": [-86, -12, 5], "0.32": [-91, -12, 5], "0.55": [-25, 0, 8]}},
+        "left_arm": {"rotation": {"0.0": [0, 0, -5], "0.08": [-35, 18, -16], "0.18": [-68, 25, -8], "0.55": [0, 0, -5]}}
+      }
+    },
     "animation.player.ability.frost_beam": {
       "animation_length": 3,
       "bones": {

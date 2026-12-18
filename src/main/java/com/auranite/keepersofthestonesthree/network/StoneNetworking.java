@@ -6,6 +6,7 @@ import com.auranite.keepersofthestonesthree.elements.ether.network.SyncEtherEner
 import com.auranite.keepersofthestonesthree.elements.fire.network.SyncFlamePointsPayload;
 import com.auranite.keepersofthestonesthree.elements.water.network.SyncPureWaterPayload;
 import com.auranite.keepersofthestonesthree.elements.ice.network.SyncIceStatePayload;
+import com.auranite.keepersofthestonesthree.elements.lightning.network.SyncLightningStatePayload;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -15,6 +16,8 @@ public final class StoneNetworking {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(KeepersOfTheStonesIIIMod.MODID);
+        registrar.playToClient(SyncLightningStatePayload.TYPE, SyncLightningStatePayload.STREAM_CODEC,
+                (payload, context) -> payload.handle(context));
         registrar.playToClient(SyncIceStatePayload.TYPE, SyncIceStatePayload.STREAM_CODEC,
                 (payload, context) -> payload.handle(context));
         registrar.playToClient(StoneGlowPayload.TYPE, StoneGlowPayload.STREAM_CODEC,
