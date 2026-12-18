@@ -4,8 +4,8 @@
   "crit_chance": 0.14,
   "crit_damage": 1.5,
   "stages": {
-    "1": { "element": "PHYSICAL", "accumulation_multiplier": 4.0, "damage_multiplier": 0.2 },
-    "2": { "element": "PHYSICAL", "accumulation_multiplier": 6.0, "damage_multiplier": 0.4 },
+    "1": { "element": "PHYSICAL", "accumulation_multiplier": 4.0, "damage_multiplier": 0.6 },
+    "2": { "element": "PHYSICAL", "accumulation_multiplier": 6.0, "damage_multiplier": 0.8 },
     "3": { "element": "ICE", "accumulation_multiplier": 12.0, "damage_multiplier": 1.0 }
   }
 }

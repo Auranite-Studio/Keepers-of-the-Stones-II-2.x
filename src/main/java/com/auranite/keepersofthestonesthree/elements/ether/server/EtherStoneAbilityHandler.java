@@ -104,10 +104,10 @@ public class EtherStoneAbilityHandler {
     private static void updateModifiers(ServerPlayer player, boolean active) {
         boolean overworld = player.level().dimension().equals(Level.OVERWORLD);
         setModifier(player, AbloomModAttributes.RESONANCE_FREQUENCY_BONUS, FREQUENCY_ID, 45, active);
-        setModifier(player, AbloomModAttributes.ETHER_DMG_BONUS, OVERWORLD_DAMAGE_ID, 0.20, active && overworld);
-        setModifier(player, AbloomModAttributes.ETHER_DMG_BONUS, OTHER_DAMAGE_ID, 0.40, active && !overworld);
+        setModifier(player, AbloomModAttributes.ETHER_DMG_BONUS, OVERWORLD_DAMAGE_ID, 0.25, active && overworld);
+        setModifier(player, AbloomModAttributes.ETHER_DMG_BONUS, OTHER_DAMAGE_ID, 0.30, active && !overworld);
         setModifier(player, AbloomModAttributes.RESONANCE_ACCUMULATION_BUILDUP, BUILDUP_ID, 0.40, active && overworld);
-        setModifier(player, AbloomModAttributes.CRIT_CHANCE, CRIT_CHANCE_ID, 0.12, active && !overworld);
+        setModifier(player, AbloomModAttributes.CRIT_CHANCE, CRIT_CHANCE_ID, 0.08, active && !overworld);
     }
 
     /** Keep the resolved Abloom element until the corresponding Post event confirms health damage. */

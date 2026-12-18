@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1530" viewBox="0 0 1240 1530">
+<rect width="1240" height="1530" fill="#ffffff"/>
+<text x="170" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Keepers of the Stones II — DPS по камням (криты и резонанс)</text>
+<text x="170" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">60 с боя по нейтральной корове (0 брони, 0 сопротивлений): оружие, способности, криты, резонанс и доп. пассивки.</text>
+<text x="170" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">Доп. пассивки активны; эфир измерен отдельно в Верхнем мире, Незере и Крае. Крит+резонанс отнесены к резонансу.</text>
+<rect x="170" y="102" width="14" height="14" rx="2" fill="#3b82f6"/>
+<text x="190" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Оружие</text>
+<rect x="259.2" y="102" width="14" height="14" rx="2" fill="#f97316"/>
+<text x="279.2" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Способности</text>
+<rect x="384.4" y="102" width="14" height="14" rx="2" fill="#eab308"/>
+<text x="404.4" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Криты</text>
+<rect x="466.4" y="102" width="14" height="14" rx="2" fill="#a855f7"/>
+<text x="486.4" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Взрыв резонанса</text>
+<rect x="620.4" y="102" width="14" height="14" rx="2" fill="#64748b"/>
+<text x="640.4" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Прочее</text>
+<rect x="709.6" y="102" width="14" height="14" rx="2" fill="#cbd5e1"/>
+<text x="729.6" y="113" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Заглушки (0 DPS)</text>
+<line x1="170" y1="136" x2="170" y2="1468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="170" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0.00</text>
+<line x1="362" y1="136" x2="362" y2="1468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="362" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">3.54</text>
+<line x1="554" y1="136" x2="554" y2="1468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="554" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">7.08</text>
+<line x1="746" y1="136" x2="746" y2="1468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="746" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">10.62</text>
+<line x1="938" y1="136" x2="938" y2="1468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="938" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">14.15</text>
+<line x1="1130" y1="136" x2="1130" y2="1468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1130" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">17.69</text>
+<text x="158" y="163" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">fire</text>
+<g><title>fire: 17.69 DPS
+оружие: 8.27 DPS
+способности: 1.22 DPS
+криты: 6.93 DPS
+резонанс: 1.22 DPS
+прочее: 0.05 DPS
+критов: 20
+резонансов: 3 пороговых, 0 расколотых</title>
+<rect x="170.00" y="152" width="448.81" height="13" fill="#3b82f6"/>
+<rect x="618.81" y="152" width="66.09" height="13" fill="#f97316"/>
+<rect x="684.90" y="152" width="376.03" height="13" fill="#eab308"/>
+<rect x="1060.92" y="152" width="66.37" height="13" fill="#a855f7"/>
+<rect x="1127.29" y="152" width="2.71" height="13" fill="#64748b"/>
+<text x="1138.00" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.69 DPS</text>
+</g>
+<text x="158" y="188" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">air</text>
+<g><title>air: 17.08 DPS
+оружие: 4.16 DPS
+способности: 2.02 DPS
+криты: 6.39 DPS
+резонанс: 4.52 DPS
+прочее: 0.00 DPS
+критов: 37
+резонансов: 6 пороговых, 9 расколотых</title>
+<rect x="170.00" y="177" width="225.45" height="13" fill="#3b82f6"/>
+<rect x="395.45" y="177" width="109.39" height="13" fill="#f97316"/>
+<rect x="504.84" y="177" width="346.74" height="13" fill="#eab308"/>
+<rect x="851.58" y="177" width="245.31" height="13" fill="#a855f7"/>
+<text x="1104.90" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.08 DPS</text>
+</g>
+<text x="158" y="213" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">earth</text>
+<g><title>earth: 17.07 DPS
+оружие: 7.88 DPS
+способности: 1.54 DPS
+криты: 6.97 DPS
+резонанс: 0.68 DPS
+прочее: 0.00 DPS
+критов: 9
+резонансов: 1 пороговых, 0 расколотых</title>
+<rect x="170.00" y="202" width="427.57" height="13" fill="#3b82f6"/>
+<rect x="597.57" y="202" width="83.34" height="13" fill="#f97316"/>
+<rect x="680.92" y="202" width="378.16" height="13" fill="#eab308"/>
+<rect x="1059.07" y="202" width="36.92" height="13" fill="#a855f7"/>
+<text x="1103.99" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.07 DPS</text>
+</g>
+<text x="158" y="238" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">water</text>
+<g><title>water: 17.11 DPS
+оружие: 8.62 DPS
+способности: 0.00 DPS
+криты: 5.20 DPS
+резонанс: 3.29 DPS
+прочее: 0.00 DPS
+критов: 22
+резонансов: 6 пороговых, 0 расколотых</title>
+<rect x="170.00" y="227" width="467.83" height="13" fill="#3b82f6"/>
+<rect x="637.83" y="227" width="282.26" height="13" fill="#eab308"/>
+<rect x="920.10" y="227" width="178.49" height="13" fill="#a855f7"/>
+<text x="1106.59" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.11 DPS</text>
+</g>
+<text x="158" y="263" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ether_overworld</text>
+<g><title>ether_overworld: 16.77 DPS
+оружие: 7.04 DPS
+способности: 0.00 DPS
+криты: 3.97 DPS
+резонанс: 5.76 DPS
+прочее: 0.00 DPS
+критов: 10
+резонансов: 2 пороговых, 4 расколотых</title>
+<rect x="170.00" y="252" width="381.82" height="13" fill="#3b82f6"/>
+<rect x="551.82" y="252" width="215.65" height="13" fill="#eab308"/>
+<rect x="767.47" y="252" width="312.57" height="13" fill="#a855f7"/>
+<text x="1088.04" y="263" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">16.77 DPS</text>
+</g>
+<text x="158" y="288" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ether_nether</text>
+<g><title>ether_nether: 16.96 DPS
+оружие: 6.77 DPS
+способности: 0.00 DPS
+криты: 5.90 DPS
+резонанс: 4.29 DPS
+прочее: 0.00 DPS
+критов: 15
+резонансов: 1 пороговых, 3 расколотых</title>
+<rect x="170.00" y="277" width="367.46" height="13" fill="#3b82f6"/>
+<rect x="537.46" y="277" width="319.92" height="13" fill="#eab308"/>
+<rect x="857.38" y="277" width="232.72" height="13" fill="#a855f7"/>
+<text x="1098.10" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">16.96 DPS</text>
+</g>
+<text x="158" y="313" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ether_end</text>
+<g><title>ether_end: 16.96 DPS
+оружие: 6.77 DPS
+способности: 0.00 DPS
+криты: 5.90 DPS
+резонанс: 4.29 DPS
+прочее: 0.00 DPS
+критов: 15
+резонансов: 1 пороговых, 3 расколотых</title>
+<rect x="170.00" y="302" width="367.46" height="13" fill="#3b82f6"/>
+<rect x="537.46" y="302" width="319.92" height="13" fill="#eab308"/>
+<rect x="857.38" y="302" width="232.72" height="13" fill="#a855f7"/>
+<text x="1098.10" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">16.96 DPS</text>
+</g>
+<text x="158" y="338" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">ice</text>
+<g><title>ice: 17.18 DPS
+оружие: 7.17 DPS
+способности: 0.80 DPS
+криты: 7.01 DPS
+резонанс: 2.20 DPS
+прочее: 0.00 DPS
+критов: 17
+резонансов: 4 пороговых, 0 расколотых</title>
+<rect x="170.00" y="327" width="389.05" height="13" fill="#3b82f6"/>
+<rect x="559.05" y="327" width="43.57" height="13" fill="#f97316"/>
+<rect x="602.62" y="327" width="380.16" height="13" fill="#eab308"/>
+<rect x="982.78" y="327" width="119.37" height="13" fill="#a855f7"/>
+<text x="1110.16" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">17.18 DPS</text>
+</g>
+<text x="158" y="363" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">lightning</text>
+<rect x="170" y="352" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="363" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="388" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">energy</text>
+<rect x="170" y="377" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="388" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="413" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">light</text>
+<rect x="170" y="402" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="413" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="438" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">darkness</text>
+<rect x="170" y="427" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="438" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="463" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">plants</text>
+<rect x="170" y="452" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="463" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="488" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">animals</text>
+<rect x="170" y="477" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="488" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="513" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">mushrooms</text>
+<rect x="170" y="502" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="513" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="538" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">poison</text>
+<rect x="170" y="527" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="563" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">plague</text>
+<rect x="170" y="552" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="563" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="588" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">blood</text>
+<rect x="170" y="577" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="588" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="613" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">spirit</text>
+<rect x="170" y="602" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="613" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="638" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">mind</text>
+<rect x="170" y="627" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="638" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="663" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">shadow</text>
+<rect x="170" y="652" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="663" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="688" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">form</text>
+<rect x="170" y="677" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="688" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="713" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">sand</text>
+<rect x="170" y="702" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="713" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="738" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">metal</text>
+<rect x="170" y="727" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="738" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="763" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">magnet</text>
+<rect x="170" y="752" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="763" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="788" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">mercury</text>
+<rect x="170" y="777" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="788" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="813" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">crystal</text>
+<rect x="170" y="802" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="813" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="838" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">amber</text>
+<rect x="170" y="827" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="838" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="863" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">golden_dust</text>
+<rect x="170" y="852" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="863" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="888" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">lava</text>
+<rect x="170" y="877" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="888" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="913" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">heat</text>
+<rect x="170" y="902" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="913" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="938" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">blue_flame</text>
+<rect x="170" y="927" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="938" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="963" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">ocean</text>
+<rect x="170" y="952" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="963" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="988" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">rain</text>
+<rect x="170" y="977" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="988" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1013" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">mist</text>
+<rect x="170" y="1002" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1013" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1038" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">smoke</text>
+<rect x="170" y="1027" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1038" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1063" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">tornado</text>
+<rect x="170" y="1052" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1063" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1088" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">vacuum</text>
+<rect x="170" y="1077" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1088" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1113" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">sound</text>
+<rect x="170" y="1102" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1113" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1138" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">music</text>
+<rect x="170" y="1127" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1138" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1163" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">colors</text>
+<rect x="170" y="1152" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1163" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1188" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">shockwave</text>
+<rect x="170" y="1177" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1188" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1213" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">sun</text>
+<rect x="170" y="1202" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1213" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1238" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">moon</text>
+<rect x="170" y="1227" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1238" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1263" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">gravity</text>
+<rect x="170" y="1252" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1263" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1288" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">space</text>
+<rect x="170" y="1277" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1288" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1313" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">time</text>
+<rect x="170" y="1302" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1313" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1338" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">teleportation</text>
+<rect x="170" y="1327" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1338" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1363" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">speed</text>
+<rect x="170" y="1352" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1363" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1388" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">technology</text>
+<rect x="170" y="1377" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1388" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1413" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">creation</text>
+<rect x="170" y="1402" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1413" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="158" y="1438" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b">destruction</text>
+<rect x="170" y="1427" width="960" height="13" fill="#f8fafc"/>
+<text x="176" y="1438" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">0</text>
+<text x="170" y="1502" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Источник: dps-benchmark.csv; замеров: 52; реализовано: 8; цель без сопротивлений; фиксированный seed для воспроизводимости.</text>
+</svg>

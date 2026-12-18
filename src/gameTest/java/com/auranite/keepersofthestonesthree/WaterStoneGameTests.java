@@ -114,11 +114,11 @@ public class WaterStoneGameTests {
         helper.assertValueEqual(stages.stream().map(stage -> stage.element()).toList(),
                 List.of(ElementType.WATER, ElementType.WATER, ElementType.WATER), "water elements");
         helper.assertValueEqual(stages.stream().map(stage -> stage.accumulation()).toList(), List.of(3.0F, 5.0F, 7.0F), "water RP");
-        helper.assertValueEqual(stages.stream().map(stage -> stage.damageMultiplier()).toList(), List.of(0.5F, 0.75F, 1.0F), "water damage multipliers");
+        helper.assertValueEqual(stages.stream().map(stage -> stage.damageMultiplier()).toList(), List.of(0.4F, 0.75F, 1.0F), "water damage multipliers");
         ServerPlayer player = createPlayer(helper);
         try {
             Villager target = createTarget(helper);
-            double[] damage = {4.5, 6.75, 9, 4.5};
+            double[] damage = {3.6, 6.75, 9, 3.6};
             int[] rp = {3, 8, 15, 18};
             for (int stage = 0; stage < damage.length; stage++) {
                 float health = target.getHealth();
@@ -154,7 +154,7 @@ public class WaterStoneGameTests {
         helper.getLevel().addNewPlayer(player);
         Villager target = createTarget(helper);
         for (int tick = 1; tick <= 60; tick++) helper.runAtTickTime(tick, player::doTick);
-        double[] damage = {4.5, 11.25, 20.25, 24.75};
+        double[] damage = {3.6, 10.35, 19.35, 22.95};
         for (int stage = 0; stage < damage.length; stage++) {
             final int hit = stage;
             helper.runAtTickTime(15 + stage * 15, () -> {
@@ -508,7 +508,7 @@ public class WaterStoneGameTests {
             BlockPos edge = new BlockPos(9, 1, 1);
             helper.setBlock(edge, Blocks.WATER);
             reload(player);
-            assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0.3, "eight block boundary");
+            assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0.20, "eight block boundary");
             helper.setBlock(edge, Blocks.AIR);
             BlockPos corner = new BlockPos(7, 1, 7);
             helper.setBlock(corner, Blocks.WATER);
@@ -536,8 +536,8 @@ public class WaterStoneGameTests {
                     Blocks.OAK_SLAB.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true))) {
                 helper.setBlock(nearby, water);
                 reload(player);
-                assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0.3, "water fluid state " + water);
-                assertClose(helper, player.getAttributeValue(AbloomModAttributes.RESONANCE_ACCUMULATION_BUILDUP), 0.25, "water buildup " + water);
+                assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0.20, "water fluid state " + water);
+                assertClose(helper, player.getAttributeValue(AbloomModAttributes.RESONANCE_ACCUMULATION_BUILDUP), 0, "water does not add buildup " + water);
             }
             helper.setBlock(nearby, Blocks.LAVA);
             reload(player);
@@ -545,7 +545,7 @@ public class WaterStoneGameTests {
             helper.setBlock(nearby, Blocks.AIR);
             helper.setBlock(new BlockPos(1, 1, 1), Blocks.WATER);
             reload(player);
-            assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0.3, "water at player's feet");
+            assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0.20, "water at player's feet");
             helper.succeed();
         } finally {
             removePlayer(player);
@@ -559,17 +559,17 @@ public class WaterStoneGameTests {
             Villager target = createTarget(helper);
             helper.setBlock(new BlockPos(3, 1, 1), Blocks.WATER);
             target.hurt(player.damageSources().playerAttack(player), 9);
-            assertClose(helper, 1000 - target.getHealth(), 4.5 * 1.3, "first hit sees new water without a tick");
-            helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.WATER), 4, "first hit gets 3 * 1.25 rounded RP");
+            assertClose(helper, 1000 - target.getHealth(), 3.6 * 1.20, "first hit sees new water without a tick");
+            helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.WATER), 3, "first hit gets 3 RP without buildup");
             target.invulnerableTime = 0;
             target.hurt(player.damageSources().playerAttack(player), 9);
-            helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.WATER), 10, "second hit gets 5 * 1.25 rounded RP");
+            helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.WATER), 8, "second hit reaches 8 RP without buildup");
             player.getAttribute(AbloomModAttributes.WATER_DMG_BONUS).setBaseValue(0.1);
             player.getAttribute(AbloomModAttributes.RESONANCE_ACCUMULATION_BUILDUP).setBaseValue(0.2);
             player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.STICK));
             for (int tick = 0; tick < 30; tick++) HANDLER.onPlayerTick(new PlayerTickEvent.Post(player));
-            assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0.4, "water bonus does not stack and works without katana");
-            assertClose(helper, player.getAttributeValue(AbloomModAttributes.RESONANCE_ACCUMULATION_BUILDUP), 0.45, "buildup preserves other sources");
+            assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0.30, "water bonus does not stack and works without katana");
+            assertClose(helper, player.getAttributeValue(AbloomModAttributes.RESONANCE_ACCUMULATION_BUILDUP), 0.2, "water does not change buildup");
             WindStoneGameTests.setStone(player, Items.AIR);
             HANDLER.onPlayerTick(new PlayerTickEvent.Post(player));
             assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0.1, "removal preserves base damage bonus");
@@ -607,7 +607,7 @@ public class WaterStoneGameTests {
         helper.runAfterDelay(20, () -> {
             try {
                 HANDLER.onPlayerTick(new PlayerTickEvent.Post(player));
-                assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0.3, "stationary player notices water");
+                assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0.20, "stationary player notices water");
                 helper.setBlock(water, Blocks.AIR);
             } catch (RuntimeException | Error failure) {
                 removePlayer(player);
@@ -678,7 +678,6 @@ public class WaterStoneGameTests {
                 HANDLER.onPlayerDeath(new LivingDeathEvent(player, player.damageSources().generic()));
                 helper.assertFalse(player.getPersistentData().contains("Kots3WaterState"), "death clears saved reserve");
                 assertClose(helper, player.getAttributeValue(AbloomModAttributes.WATER_DMG_BONUS), 0, "death clears water damage bonus");
-                assertClose(helper, player.getAttributeValue(AbloomModAttributes.RESONANCE_ACCUMULATION_BUILDUP), 0, "death clears buildup");
                 HANDLER.onPlayerClone(new PlayerEvent.Clone(clone, player, true));
                 WindStoneGameTests.setStone(clone, Kots3Items.WATER_STONE.get());
                 HANDLER.onPlayerTick(new PlayerTickEvent.Post(clone));

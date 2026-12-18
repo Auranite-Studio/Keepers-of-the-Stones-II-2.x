@@ -2,28 +2,28 @@
   "item": "kots:earth_hammer",
   "base_element": "EARTH",
   "crit_chance": 0.14,
-  "crit_damage": 1.8,
+  "crit_damage": 1.75,
   "resonance_frequency": 115,
   "stages": {
     "1": {
       "element": "PHYSICAL",
       "accumulation_multiplier": 2.0,
-      "damage_multiplier": 0.6
+      "damage_multiplier": 0.5
     },
     "2": {
       "element": "PHYSICAL",
       "accumulation_multiplier": 4.0,
-      "damage_multiplier": 0.8
+      "damage_multiplier": 0.75
     },
     "3": {
       "element": "EARTH",
       "accumulation_multiplier": 3.0,
-      "damage_multiplier": 1.0
+      "damage_multiplier": 0.9
     },
     "4": {
       "element": "EARTH",
       "accumulation_multiplier": 6.0,
-      "damage_multiplier": 1.2
+      "damage_multiplier": 1.0
     }
   }
 }

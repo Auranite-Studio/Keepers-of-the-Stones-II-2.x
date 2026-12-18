@@ -165,7 +165,7 @@ public class IceStoneGameTests {
         helper.assertValueEqual(stages.stream().map(stage -> stage.element()).toList(),
                 List.of(ElementType.PHYSICAL, ElementType.PHYSICAL, ElementType.ICE), "stage elements");
         helper.assertValueEqual(stages.stream().map(stage -> stage.accumulation()).toList(), List.of(4F, 6F, 12F), "RP");
-        helper.assertValueEqual(stages.stream().map(stage -> stage.damageMultiplier()).toList(), List.of(0.2F, 0.4F, 1F), "stage multipliers");
+        helper.assertValueEqual(stages.stream().map(stage -> stage.damageMultiplier()).toList(), List.of(0.6F, 0.8F, 1F), "stage multipliers");
         ServerPlayer player = createPlayer(helper);
         try {
             Villager target = createTarget(helper);
@@ -173,7 +173,7 @@ public class IceStoneGameTests {
                 target.invulnerableTime = 0;
                 target.hurt(player.damageSources().playerAttack(player), 10);
             }
-            assertClose(helper, 1000 - target.getHealth(), 2 + 4 + 10 * 1.075, "stage damage and ice shred");
+            assertClose(helper, 1000 - target.getHealth(), 6 + 8 + 10 * 1.075, "stage damage and ice shred");
             helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.PHYSICAL), 10, "physical RP");
             helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.ICE), 13,
                     "12 base ice RP increased by 7.5% resistance shred and rounded by Abloom");
@@ -343,7 +343,7 @@ public class IceStoneGameTests {
             assertClose(helper, 1000 - target.getHealth(), 39.6 * 1.075 * 0.25, "suppressed beam");
             target.invulnerableTime = 0;
             target.hurt(player.damageSources().playerAttack(player), 10);
-            assertClose(helper, 1000 - target.getHealth(), 39.6 * 1.075 * 0.25 + 2 * 0.25, "suppressed physical spear stage");
+            assertClose(helper, 1000 - target.getHealth(), 39.6 * 1.075 * 0.25 + 6 * 0.25, "suppressed physical spear stage");
             helper.succeed();
         } finally { removePlayer(player); }
     }
@@ -514,7 +514,7 @@ public class IceStoneGameTests {
                     1.0 - ElementalWeaponRegistry.getCritChance(player.getMainHandItem()));
             Villager target = createTarget(helper);
             target.hurt(player.damageSources().playerAttack(player), 10);
-            assertClose(helper, 1000 - target.getHealth(), 2 * 2.5, "critical first stage");
+            assertClose(helper, 1000 - target.getHealth(), 6 * 2.5, "critical first stage");
             target.setHealth(1000);
             target.getAttribute(AbloomModAttributes.ICE_RESIST_MOD).setBaseValue(0.275);
             PowerLock.apply(player, 200);
@@ -647,7 +647,7 @@ public class IceStoneGameTests {
         helper.getLevel().addNewPlayer(player);
         Villager target = createTarget(helper);
         for (int tick = 1; tick <= 75; tick++) helper.runAtTickTime(tick, player::doTick);
-        double[] expected = {2.4, 7.2, 20.1};
+        double[] expected = {7.2, 16.8, 29.7};
         for (int stage = 0; stage < 3; stage++) {
             final int hit = stage;
             helper.runAtTickTime(25 + stage * 25, () -> {

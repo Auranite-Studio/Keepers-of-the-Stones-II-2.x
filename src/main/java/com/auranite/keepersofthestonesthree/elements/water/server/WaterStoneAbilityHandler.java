@@ -46,7 +46,6 @@ import java.util.UUID;
 public class WaterStoneAbilityHandler {
     private static final String TAG_STATE = "Kots3WaterState";
     private static final ResourceLocation WATER_DAMAGE_ID = ResourceLocation.parse("kots:water_stone_damage");
-    private static final ResourceLocation BUILDUP_ID = ResourceLocation.parse("kots:water_stone_buildup");
     private static final int WATER_RADIUS = 8;
     private static final Map<UUID, WaterStoneState> STATES = new HashMap<>();
     private static final Map<UUID, SyncPureWaterPayload> LAST_SYNCED = new HashMap<>();
@@ -89,8 +88,7 @@ public class WaterStoneAbilityHandler {
 
     private static void updateModifiers(ServerPlayer player, boolean active, boolean refreshEnvironment) {
         boolean nearWater = active && isNearWater(player, refreshEnvironment);
-        setModifier(player, AbloomModAttributes.WATER_DMG_BONUS, WATER_DAMAGE_ID, 0.30, nearWater);
-        setModifier(player, AbloomModAttributes.RESONANCE_ACCUMULATION_BUILDUP, BUILDUP_ID, 0.25, nearWater);
+        setModifier(player, AbloomModAttributes.WATER_DMG_BONUS, WATER_DAMAGE_ID, 0.20, nearWater);
         if (!active) WATER_SEARCHES.remove(player.getUUID());
     }
 

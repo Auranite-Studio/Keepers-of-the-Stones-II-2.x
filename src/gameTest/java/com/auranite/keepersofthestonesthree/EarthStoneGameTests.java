@@ -171,7 +171,7 @@ public class EarthStoneGameTests {
             for (int stage = 0; stage < 4; stage++) hit(player, target);
             helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.PHYSICAL), 6, "physical RP");
             helper.assertValueEqual(ElementDamageHandler.getElementPoints(target, ElementType.EARTH), 9, "earth RP");
-            assertClose(helper, 1000 - target.getHealth(), 3.6, "ordinary stage multipliers");
+            assertClose(helper, 1000 - target.getHealth(), 3.15, "ordinary stage multipliers");
             helper.assertValueEqual(charges(player), 0, "activation must not grant free Crushing");
             helper.succeed();
         } finally {
@@ -186,7 +186,7 @@ public class EarthStoneGameTests {
             Villager target = createTarget(helper, player, 0, 0, 3);
             player.getAttribute(AbloomModAttributes.CRIT_CHANCE).setBaseValue(0.86);
             hit(player, target);
-            assertClose(helper, 1000 - target.getHealth(), 0.6 * (1 + 1.8 + 0.3), "critical hit with stone bonus");
+            assertClose(helper, 1000 - target.getHealth(), 0.5 * (1 + 1.75 + 0.3), "critical hit with stone bonus");
             helper.assertValueEqual(charges(player), 1, "critical charge");
             long deadline = state(player).getLong("NextCrushingTick");
             helper.assertValueEqual(deadline, player.server.overworld().getGameTime() + 300,
@@ -267,7 +267,7 @@ public class EarthStoneGameTests {
             helper.assertValueEqual(nearby.getHealth(), 1000.0F, "first three stages must not trigger area damage");
             helper.assertTrue(state(player).getBoolean("EarthquakeArmed"), "enhancement waits for stage four");
             hit(player, target);
-            assertClose(helper, 1000 - target.getHealth(), 3.6 + 38.4, "primary target receives the full separate quake damage");
+            assertClose(helper, 1000 - target.getHealth(), 3.15 + 38.4, "primary target receives the full separate quake damage");
             assertClose(helper, 1000 - nearby.getHealth(), 28.8, "nearby target's resistance is used");
             assertClose(helper, 1000 - edge.getHealth(), 38.4, "eight block boundary");
             helper.assertValueEqual(corner.getHealth(), 1000.0F, "radius is spherical, not a cube");
@@ -295,7 +295,7 @@ public class EarthStoneGameTests {
             PowerLock.apply(player, 200);
             helper.assertTrue(EarthStoneAbilityHandler.tryToggleEarthquake(player), "quake prepares");
             for (int stage = 0; stage < 4; stage++) hit(player, target);
-            assertClose(helper, 1000 - target.getHealth(), (3.6 + 38.4) * 0.25, "hammer and quake");
+            assertClose(helper, 1000 - target.getHealth(), (3.15 + 38.4) * 0.25, "hammer and quake");
             assertClose(helper, 1000 - nearby.getHealth(), 38.4 * 0.25, "quake only");
             helper.succeed();
         } finally {
@@ -316,7 +316,7 @@ public class EarthStoneGameTests {
                 for (int stage = 0; stage < 4; stage++) hit(player, target);
                 var targetNumbers = observer.packets.stream().filter(packet -> packet.entityId() == target.getId()).toList();
                 helper.assertValueEqual(targetNumbers.size(), 5, "four weapon hits and one earthquake must be displayed");
-                assertClose(helper, targetNumbers.getFirst().damage(), 0.6, "first hammer stage damage");
+                assertClose(helper, targetNumbers.getFirst().damage(), 0.5, "first hammer stage damage");
                 var quakeNumber = targetNumbers.getLast();
                 assertClose(helper, quakeNumber.damage(), 38.4, "earthquake number contains full 320% ability damage from a 12-damage hammer");
                 helper.assertValueEqual(quakeNumber.elementType(), ElementType.EARTH, "earthquake number element");
@@ -326,7 +326,7 @@ public class EarthStoneGameTests {
                 var nearbyNumber = observer.packets.stream().filter(packet -> packet.entityId() == nearby.getId()).findFirst().orElseThrow();
                 assertClose(helper, nearbyNumber.damage(), 28.8, "nearby earthquake number includes target resistance");
                 assertClose(helper, nearbyNumber.resistancePercent(), 25, "nearby earthquake number resistance metadata");
-                assertClose(helper, 1000 - target.getHealth(), 42.0, "display fix preserves primary target health damage");
+                assertClose(helper, 1000 - target.getHealth(), 3.15 + 38.4, "display fix preserves primary target health damage");
                 assertClose(helper, 1000 - nearby.getHealth(), 28.8, "display fix preserves nearby target health damage");
                 hit(player, target);
                 helper.assertValueEqual(observer.packets.size(), 7, "one more ordinary damage number after quake");
@@ -483,7 +483,7 @@ public class EarthStoneGameTests {
             helper.assertTrue(state(player).getBoolean("EarthquakeArmed"), "another target's first stage is not a fourth stage");
             hit(player, first);
             helper.assertFalse(state(player).getBoolean("EarthquakeArmed"), "actual fourth stage consumes prepared quake");
-            assertClose(helper, 1000 - second.getHealth(), 0.6 + 38.4, "quake reaches the other target");
+            assertClose(helper, 1000 - second.getHealth(), 0.5 + 38.4, "quake reaches the other target");
             helper.succeed();
         } finally {
             removePlayer(player);
@@ -513,13 +513,13 @@ public class EarthStoneGameTests {
                 hit(player, target);
                 var quakeNumber = observer.packets.stream().filter(packet -> packet.entityId() == target.getId()).toList();
                 helper.assertValueEqual(quakeNumber.size(), 2, "fourth hit and critical quake both displayed");
-                assertClose(helper, quakeNumber.getLast().damage(), 38.4 * 3.1, "critical quake number damage");
+                assertClose(helper, quakeNumber.getLast().damage(), 38.4 * 3.05, "critical quake number damage");
                 helper.assertTrue(quakeNumber.getLast().isCrit(), "critical quake number flag");
                 helper.assertFalse(quakeNumber.getLast().isMultiCrit(), "single critical quake number flag");
             } finally {
                 NeoForge.EVENT_BUS.unregister(enableQuakeCritical);
             }
-            assertClose(helper, 1000 - nearby.getHealth(), 38.4 * 3.1, "confirmed critical quake damage");
+            assertClose(helper, 1000 - nearby.getHealth(), 38.4 * 3.05, "confirmed critical quake damage");
             helper.assertValueEqual(charges(player), 0, "critical quake must not grant a new stack");
             helper.assertFalse(state(player).getBoolean("EarthquakeArmed"), "quake triggers only once");
             helper.assertFalse(EarthStoneAbilityHandler.tryToggleEarthquake(player), "quake cannot pay for another quake");

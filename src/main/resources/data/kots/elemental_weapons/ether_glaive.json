@@ -5,9 +5,9 @@
   "crit_damage": 1.4,
   "resonance_frequency": 220,
   "stages": {
-    "1": { "element": "PHYSICAL", "accumulation_multiplier": 2.0, "damage_multiplier": 0.3 },
-    "2": { "element": "PHYSICAL", "accumulation_multiplier": 3.0, "damage_multiplier": 0.5 },
-    "3": { "element": "ETHER", "accumulation_multiplier": 3.0, "damage_multiplier": 0.7 },
+    "1": { "element": "PHYSICAL", "accumulation_multiplier": 2.0, "damage_multiplier": 0.45 },
+    "2": { "element": "PHYSICAL", "accumulation_multiplier": 3.0, "damage_multiplier": 0.6 },
+    "3": { "element": "ETHER", "accumulation_multiplier": 3.0, "damage_multiplier": 0.85 },
     "4": { "element": "ETHER", "accumulation_multiplier": 7.0, "damage_multiplier": 1.0 }
   }
 }
